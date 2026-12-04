@@ -147,7 +147,7 @@ Declarative 8-stage Jenkinsfile (`Checkout`, `Environment Setup`, `Selenium Buil
 cd selenium-automation
 mvn clean test
 ```
-*(Optional non-headless run: `mvn clean test -Dheadless=false`)*
+*(Runs with a visible Chrome browser window by default so you can watch the test steps live. Use `mvn clean test -Dheadless=true` for headless CI execution.)*
 
 ### Cypress
 ```bash
