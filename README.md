@@ -153,9 +153,9 @@ mvn clean test
 ```bash
 cd cypress-automation
 npm install
-unset ELECTRON_RUN_AS_NODE && npx cypress run
+npm test
 ```
-*(Or simply run `npm test`, which unsets `ELECTRON_RUN_AS_NODE` and writes JUnit XML results to `reports/cypress-reports/`.)*
+*(Runs visibly in Chrome via `--headed --browser chrome`. Use `npm run cy:open` for the interactive Cypress Test Runner UI, or `npm run cy:run:headless` / `npx cypress run` for headless execution.)*
 
 ### JMeter (Non-GUI with HTML Dashboards)
 ```bash
