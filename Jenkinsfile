@@ -53,6 +53,10 @@ pipeline {
             steps {
                 sh '''
                     set -e
+                    if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                        export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+                        export PATH="$JAVA_HOME/bin:$PATH"
+                    fi
                     echo "=== Verifying Build & Test Tools ==="
                     java -version
                     mvn -version
@@ -73,7 +77,13 @@ pipeline {
         stage('Stage 3: Selenium Build') {
             steps {
                 dir('selenium-automation') {
-                    sh 'mvn -B test-compile dependency:resolve'
+                    sh '''
+                        if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                            export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+                            export PATH="$JAVA_HOME/bin:$PATH"
+                        fi
+                        mvn -B test-compile dependency:resolve
+                    '''
                 }
             }
         }
@@ -83,7 +93,13 @@ pipeline {
                 script {
                     try {
                         dir('selenium-automation') {
-                            sh "mvn -B clean test -Dapp.url=${APP_URL} -Dheadless=${SELENIUM_HEADLESS}"
+                            sh """
+                                if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                                    export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+                                    export PATH="\$JAVA_HOME/bin:\$PATH"
+                                fi
+                                mvn -B clean test -Dapp.url=${APP_URL} -Dheadless=${SELENIUM_HEADLESS}
+                            """
                         }
                         env.SELENIUM_STATUS = 'PASSED'
                     } catch (err) {
@@ -101,6 +117,7 @@ pipeline {
                     try {
                         dir('cypress-automation') {
                             sh '''
+                                unset ELECTRON_RUN_AS_NODE
                                 if [ -f package-lock.json ]; then
                                     npm ci
                                 else
@@ -125,6 +142,10 @@ pipeline {
                     try {
                         sh '''
                             set -e
+                            if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                                export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+                                export PATH="$JAVA_HOME/bin:$PATH"
+                            fi
                             rm -rf jmeter/results/load-report jmeter/results/stress-report jmeter/results/spike-report
                             rm -f jmeter/results/load-results.jtl jmeter/results/stress-results.jtl jmeter/results/spike-results.jtl
                             mkdir -p jmeter/results reports/jmeter-reports

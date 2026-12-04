@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "Cypress E2E automation framework for FixMyFlat apartment maintenance management system",
   "scripts": {
-    "cy:open": "cypress open",
-    "cy:run": "cypress run",
-    "test": "cypress run --reporter junit --reporter-options mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
+    "cy:open": "unset ELECTRON_RUN_AS_NODE && cypress open",
+    "cy:run": "unset ELECTRON_RUN_AS_NODE && cypress run",
+    "test": "unset ELECTRON_RUN_AS_NODE && cypress run --reporter junit --reporter-options mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
   },
   "devDependencies": {
-    "cypress": "^14.3.0"
+    "cypress": "^14.3.0",
+    "mocha-junit-reporter": "^2.2.1"
   }
 }

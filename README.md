@@ -131,6 +131,7 @@ All three plans target the 13 actual static HTML/CSS/JS assets served from `http
 Declarative 8-stage Jenkinsfile (`Checkout`, `Environment Setup`, `Selenium Build`, `Selenium Automation`, `Cypress Automation`, `JMeter Performance Testing`, `Publish Reports and Artifacts`, `Final Build Status`).
 - **Required Jenkins Plugins:** `Pipeline`, `Git`, `JUnit` (built-in / standard), `Timestamper` (optional if `timestamps()` option is used).
 - Ensures any suite failure marks the overall build as `FAILURE` while still archiving all reports and artifacts via `post { always { archiveArtifacts ... } }`.
+- Includes macOS Homebrew `openjdk@21` fallback and `unset ELECTRON_RUN_AS_NODE` in Stage 5 for reliable Cypress execution.
 
 ## 18. Installation Instructions
 1. Install **Java 21**, **Maven 3.8+**, **Node.js 20+**, **Google Chrome**, and **Apache JMeter 5.6.3**.
@@ -139,7 +140,6 @@ Declarative 8-stage Jenkinsfile (`Checkout`, `Environment Setup`, `Selenium Buil
    export JAVA_HOME=/opt/homebrew/opt/openjdk@21
    export PATH="$JAVA_HOME/bin:$PATH"
    ```
-3. Ensure at least **2–3 GB free disk space** before installing Cypress and JMeter.
 
 ## 19. Execution Commands
 ### Selenium
@@ -153,8 +153,9 @@ mvn clean test
 ```bash
 cd cypress-automation
 npm install
-npx cypress run
+unset ELECTRON_RUN_AS_NODE && npx cypress run
 ```
+*(Or simply run `npm test`, which unsets `ELECTRON_RUN_AS_NODE` and writes JUnit XML results to `reports/cypress-reports/`.)*
 
 ### JMeter (Non-GUI with HTML Dashboards)
 ```bash
@@ -174,10 +175,10 @@ jmeter -n -t jmeter/FixMyFlat_SpikeTest.jmx -l jmeter/results/spike-results.jtl 
 ## 21. Known Limitations
 1. **Client-Side `localStorage` Only:** Data does not synchronize across independent browser sessions; multi-role workflows (`SEL-005`, `SEL-006`) prepare and transition data within an isolated Chrome session.
 2. **Static Hosting Performance Scope:** JMeter tests evaluate Vercel static HTTP asset delivery rather than backend API or database concurrency.
-3. **Host Disk Space Blocker:** During local evaluation on 2026-12-04, `/System/Volumes/Data` had only ~147–189 MiB free (`100%` capacity), preventing local installation/execution of Cypress `14.5.4` and Apache JMeter `5.6.3`.
+3. **Jenkins Execution Status:** `jenkins-lts` (`2.580.2`) is installed locally, while `~/.jenkins` is not yet initialized as a configured controller, so the `Jenkinsfile` was verified structurally but not triggered inside a Jenkins server job.
 
 ## 22. Final Test Execution Summary
-- **Selenium:** **6 / 6 Passed** (`0` Failed, `0` Skipped) against `https://fixmyflat-software.vercel.app/` (`SEL-001` to `SEL-006`).
-- **Cypress:** **0 / 1 Executed** (`CYP-001` implemented; `npm install` blocked by local disk space).
-- **JMeter:** **0 / 3 Executed** (`PERF-001` to `PERF-003` implemented; `brew install jmeter` blocked by local disk space).
+- **Selenium:** **6 / 6 Passed** (`0` Failed, `0` Skipped) against `https://fixmyflat-software.vercel.app/` (`SEL-001` to `SEL-006`, `45.85 s`).
+- **Cypress:** **1 / 1 Passed** (`0` Failed, `0` Skipped) against `https://fixmyflat-software.vercel.app/` (`CYP-001`, `5 s`).
+- **JMeter:** **3 / 3 Passed** (`PERF-001`: 921 samples / 94.90 ms avg / 0% err; `PERF-002`: 4,030 samples / 77.05 ms avg / 0% err; `PERF-003`: 2,627 samples / 53.71 ms avg / 0% err).
 - **Defects Found:** `1` (`BUG-001` – Toast notification overlaps top-right CTA buttons).
