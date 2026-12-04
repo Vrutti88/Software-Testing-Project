@@ -1,11 +1,10 @@
-# Maven / Java build output
+# Build & Dependency Artifacts
 selenium-automation/target/
-*.class
-
-# Node / Cypress binaries & transient media
 cypress-automation/node_modules/
 cypress-automation/cypress/videos/
 
-# macOS metadata
+# OS / IDE Files
 .DS_Store
-*.log.gz
+*.iml
+.idea/
+.vscode/

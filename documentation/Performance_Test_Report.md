@@ -1,72 +1,85 @@
 # FixMyFlat — Performance Test Report (Apache JMeter)
 
+**Application Under Test:** FixMyFlat (Static Frontend hosted on Vercel)  
 **Target Host:** `https://fixmyflat-software.vercel.app/`  
-**JMX Directory:** `jmeter/`  
-**Execution Status:** Implemented — Not Executed Locally (Blocked by Host Disk Capacity: 147–189 MiB free prevented installing Apache JMeter `5.6.3`)
+**Test Plans Directory:** `jmeter/`
 
 ---
 
-## 1. Architectural Scope & Important Disclaimer
+## 1. Scope & Architectural Disclaimer
 
-FixMyFlat is a **client-side static web application** (HTML5, CSS3, Vanilla JavaScript, and browser `localStorage`) deployed on Vercel without a backend application server or database.
+> [!IMPORTANT]
+> FixMyFlat is built with **HTML5, CSS3, Vanilla JavaScript, and browser `localStorage`** without a backend application server or database.  
+> Therefore, these JMeter scenarios evaluate **static website HTTP delivery and Vercel CDN/edge performance** (HTML, CSS, and JavaScript files) — **not** backend API processing, database query latency, or concurrent maintenance request transactions (which occur solely inside each user's browser `localStorage`).
 
-Accordingly, all three JMeter test plans accurately target **static HTTP GET resources** served by Vercel:
-- `/` (`index.html`, verified with `FixMyFlat` body assertion)
-- `/css/style.css`, `/css/animations.css`, `/css/responsive.css`
-- `/js/mock-data.js`, `/js/state.js`, `/js/components.js`, `/js/resident.js`, `/js/technician.js`, `/js/manager.js`, `/js/committee.js`, `/js/navigation.js`, `/js/app.js`
+### Target HTTP Resources Inspected from `index.html`
+Every JMeter test plan executes HTTP `GET` requests against the 13 actual Vercel-hosted static resources:
 
-**Important:** These JMeter scenarios evaluate **static website HTTP/CDN delivery performance** (latency, throughput, and HTTP 200 reliability). They do **not** test backend API processing, database transactions, or client-side `localStorage` mutations (which execute strictly in the browser).
+1. `/` (`index.html`) — includes Response Assertion checking HTTP `200` and body text `FixMyFlat`
+2. `/css/style.css`
+3. `/css/animations.css`
+4. `/css/responsive.css`
+5. `/js/mock-data.js`
+6. `/js/state.js`
+7. `/js/components.js`
+8. `/js/resident.js`
+9. `/js/technician.js`
+10. `/js/manager.js`
+11. `/js/committee.js`
+12. `/js/navigation.js`
+13. `/js/app.js`
+
+All plans include `HTTP Request Defaults`, `HTTP Header Manager`, `HTTP Cache Manager`, `HTTP Cookie Manager`, global `HTTP 200` Response Assertion, `Constant Timer` think time, `Summary Report`, and `Aggregate Report`.
 
 ---
 
-## 2. Implemented JMeter Test Plans
+## 2. Test Plan Configurations
 
 ### PERF-001: Load Testing (`jmeter/FixMyFlat_LoadTest.jmx`)
-- **Objective:** Measure response time, throughput, and error percentage under normal steady concurrent traffic.
-- **Configuration (Configurable via `-J` flags):**
+- **Objective:** Measure static asset response time, throughput, and error rate under normal concurrent traffic.
+- **Default Configuration (Configurable via `-J`):**
   - Virtual Users (`load_threads`): `10`
-  - Ramp-Up (`load_rampup`): `10` seconds
+  - Ramp-Up Period (`load_rampup`): `10` seconds
   - Duration (`load_duration`): `60` seconds
-  - Think Time: `500 ms` per iteration
-- **Components:** `HTTP Request Defaults`, `HTTP Header Manager`, `HTTP Cache Manager`, `HTTP Cookie Manager`, `Global HTTP 200 Response Assertion`, HTML body assertion on `/`, `Summary Report`, and `Aggregate Report`.
-- **Execution Command:**
+  - Think Time: `500` ms between page loads
+- **CLI Execution Command:**
   ```bash
   jmeter -n -t jmeter/FixMyFlat_LoadTest.jmx -l jmeter/results/load-results.jtl -e -o jmeter/results/load-report
   ```
 
 ### PERF-002: Stress Testing (`jmeter/FixMyFlat_StressTest.jmx`)
-- **Objective:** Evaluate response degradation and error rate as concurrent user load increases across sequential stepped stages (`serialize_threadgroups = true`).
-- **User Profile:**
-  - Stage 1: `10` virtual users (`5s` ramp-up, `15s` duration)
-  - Stage 2: `25` virtual users (`5s` ramp-up, `15s` duration)
-  - Stage 3: `50` virtual users (`10s` ramp-up, `15s` duration)
-  - Stage 4: `100` virtual users (`10s` ramp-up, `15s` duration)
-- **Execution Command:**
+- **Objective:** Evaluate response time degradation and error thresholds across stepped concurrency levels using sequential Thread Groups (`serialize_threadgroups=true`).
+- **Default Stepped User Profile (Configurable via `-J`):**
+  - Stage 1: `10` virtual users (ramp-up `5s`, duration `15s`)
+  - Stage 2: `25` virtual users (ramp-up `5s`, duration `15s`)
+  - Stage 3: `50` virtual users (ramp-up `10s`, duration `15s`)
+  - Stage 4: `100` virtual users (ramp-up `10s`, duration `15s`)
+- **CLI Execution Command:**
   ```bash
   jmeter -n -t jmeter/FixMyFlat_StressTest.jmx -l jmeter/results/stress-results.jtl -e -o jmeter/results/stress-report
   ```
 
 ### PERF-003: Spike Testing (`jmeter/FixMyFlat_SpikeTest.jmx`)
-- **Objective:** Evaluate latency, error rate, and recovery behavior when traffic surges suddenly and drops back to baseline.
-- **Traffic Profile (`serialize_threadgroups = true`):**
-  - Phase 1 (Baseline): `5` virtual users (`5s` ramp-up, `15s` duration)
-  - Phase 2 (Spike): `60` virtual users (`2s` sharp ramp-up, `15s` duration)
-  - Phase 3 (Recovery): `5` virtual users (`3s` ramp-up, `15s` duration)
-- **Execution Command:**
+- **Objective:** Evaluate how Vercel static hosting responds to a sudden traffic surge and whether latency returns to baseline afterward.
+- **Default Spike Profile (Configurable via `-J`):**
+  - Phase 1 (Baseline): `5` virtual users (ramp-up `5s`, duration `15s`)
+  - Phase 2 (Sudden Spike): `60` virtual users (sharp ramp-up `2s`, duration `15s`)
+  - Phase 3 (Recovery): `5` virtual users (ramp-up `3s`, duration `15s`)
+- **CLI Execution Command:**
   ```bash
   jmeter -n -t jmeter/FixMyFlat_SpikeTest.jmx -l jmeter/results/spike-results.jtl -e -o jmeter/results/spike-report
   ```
 
 ---
 
-## 3. Observed Metrics Status
+## 3. Execution Status & Observed Metrics
 
-Because Apache JMeter `5.6.3` could not be installed on the host machine due to disk exhaustion (`147–189 MiB` available), **no performance test metrics are fabricated here**.
+| Scenario ID | JMX File | Execution Status | Avg Response Time | Min / Max | Throughput | Error % |
+|---|---|---|---:|---:|---:|---:|
+| `PERF-001` | `jmeter/FixMyFlat_LoadTest.jmx` | **Not Executed (Blocked)** | N/A | N/A | N/A | N/A |
+| `PERF-002` | `jmeter/FixMyFlat_StressTest.jmx` | **Not Executed (Blocked)** | N/A | N/A | N/A | N/A |
+| `PERF-003` | `jmeter/FixMyFlat_SpikeTest.jmx` | **Not Executed (Blocked)** | N/A | N/A | N/A | N/A |
 
-| Test Plan | Target Host | Status | Average RT (ms) | Min / Max RT (ms) | Throughput (req/s) | Error % | Output Directory |
-|---|---|---|---|---|---|---|---|
-| **PERF-001 (Load)** | `fixmyflat-software.vercel.app` | Not Executed (Disk Space) | Pending Execution | Pending Execution | Pending Execution | Pending Execution | `jmeter/results/load-report/` |
-| **PERF-002 (Stress)** | `fixmyflat-software.vercel.app` | Not Executed (Disk Space) | Pending Execution | Pending Execution | Pending Execution | Pending Execution | `jmeter/results/stress-report/` |
-| **PERF-003 (Spike)** | `fixmyflat-software.vercel.app` | Not Executed (Disk Space) | Pending Execution | Pending Execution | Pending Execution | Pending Execution | `jmeter/results/spike-report/` |
-
-Once Apache JMeter is available (after freeing ≥ 2 GB disk space or via Jenkins CI), run the three commands above to generate raw `.jtl` logs and full HTML Dashboards.
+### Blocking Reason
+Apache JMeter (`jmeter 5.6.3`) was not pre-installed on the evaluation machine, and installing it via `brew install jmeter` failed because `/System/Volumes/Data` had only **147–189 MiB** of free disk space (`curl: (23) Failure writing output to destination`).  
+Once >= 1 GB of disk space is freed (or executed on a CI agent with JMeter installed), running the three commands above will populate `.jtl` files and generate the JMeter HTML Dashboards in `jmeter/results/load-report/`, `jmeter/results/stress-report/`, and `jmeter/results/spike-report/`.
