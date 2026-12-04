@@ -1,0 +1,13 @@
+{
+  "name": "fixmyflat-cypress-automation",
+  "version": "1.0.0",
+  "description": "Cypress E2E automation framework for FixMyFlat apartment maintenance management system",
+  "scripts": {
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "test": "cypress run --reporter junit --reporter-options mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
+  },
+  "devDependencies": {
+    "cypress": "^14.3.0"
+  }
+}

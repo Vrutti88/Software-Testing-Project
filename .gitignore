@@ -1,0 +1,11 @@
+# Maven / Java build output
+selenium-automation/target/
+*.class
+
+# Node / Cypress binaries & transient media
+cypress-automation/node_modules/
+cypress-automation/cypress/videos/
+
+# macOS metadata
+.DS_Store
+*.log.gz

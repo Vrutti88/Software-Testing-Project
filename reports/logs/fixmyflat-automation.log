@@ -1,0 +1,435 @@
+2026-12-04 17:08:48.214 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-04 17:08:48.215 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:08:48.225 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-04 17:08:48.228 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:09:05.104 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:09:25.471 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat login and role-selection screen is displayed.
+2026-12-04 17:09:25.527 [main] INFO  tests.FixMyFlatTest - Selecting Resident demo role and verifying pre-filled demo contact.
+2026-12-04 17:09:25.527 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:09:25.611 [main] INFO  tests.FixMyFlatTest - Submitting demo login form.
+2026-12-04 17:09:25.611 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:09:25.798 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-04 17:09:25.929 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-04 17:09:25.930 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-04 17:09:25.931 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-04 17:09:25.931 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:09:27.937 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:09:28.481 [main] INFO  tests.FixMyFlatTest - Selecting Resident role and logging in.
+2026-12-04 17:09:28.488 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:09:28.522 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:09:28.617 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:09:28.692 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-04 17:09:28.795 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-04 17:09:28.795 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-04 17:09:28.796 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-04 17:09:28.796 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:09:29.402 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:09:29.928 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:09:29.971 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:09:30.067 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:09:30.078 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 5
+2026-12-04 17:09:30.078 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:09:31.136 [main] ERROR base.BaseTest - FAILED: SEL_003_verifyEmptyMaintenanceRequestSubmission - element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [7e430adcd4e858e7435b7a3bc5464d72, clickElement {id=f.EB7C28441A77B685193E682E7EB8BF32.d.96F102C8C60ACE5F96C00F5C9C343B5B.e.83}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56683}, goog:processID: 72986, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56683/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (7e430adcd4e858e7435b7a3bc5464d72)] -> id: btn-open-raise-request]
+Session ID: 7e430adcd4e858e7435b7a3bc5464d72
+org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [7e430adcd4e858e7435b7a3bc5464d72, clickElement {id=f.EB7C28441A77B685193E682E7EB8BF32.d.96F102C8C60ACE5F96C00F5C9C343B5B.e.83}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56683}, goog:processID: 72986, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56683/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (7e430adcd4e858e7435b7a3bc5464d72)] -> id: btn-open-raise-request]
+Session ID: 7e430adcd4e858e7435b7a3bc5464d72
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:215)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:557)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at pages.BasePage.click(BasePage.java:51)
+	at pages.ResidentDashboardPage.openNewMaintenanceRequestForm(ResidentDashboardPage.java:62)
+	at tests.FixMyFlatTest.SEL_003_verifyEmptyMaintenanceRequestSubmission(FixMyFlatTest.java:117)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-04 17:09:31.211 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_003_verifyEmptyMaintenanceRequestSubmission_20261204_170931_140.png
+2026-12-04 17:09:31.315 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-04 17:09:31.315 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-04 17:09:31.316 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-04 17:09:31.316 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:09:31.989 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:09:32.805 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:09:32.847 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:09:32.952 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:09:32.952 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:09:34.020 [main] ERROR base.BaseTest - FAILED: SEL_004_verifyMaintenanceRequestCreation - element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [34ae14f2a2ac055346d15bab65413ae0, clickElement {id=f.E95C49145CC16714C4B38FB13CAEC3F4.d.C55890D2EF7B4AA1F7C2A1FD3063C668.e.26}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56692}, goog:processID: 73085, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56692/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (34ae14f2a2ac055346d15bab65413ae0)] -> id: btn-open-raise-request]
+Session ID: 34ae14f2a2ac055346d15bab65413ae0
+org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [34ae14f2a2ac055346d15bab65413ae0, clickElement {id=f.E95C49145CC16714C4B38FB13CAEC3F4.d.C55890D2EF7B4AA1F7C2A1FD3063C668.e.26}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56692}, goog:processID: 73085, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56692/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (34ae14f2a2ac055346d15bab65413ae0)] -> id: btn-open-raise-request]
+Session ID: 34ae14f2a2ac055346d15bab65413ae0
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:215)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:557)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at pages.BasePage.click(BasePage.java:51)
+	at pages.ResidentDashboardPage.openNewMaintenanceRequestForm(ResidentDashboardPage.java:62)
+	at tests.FixMyFlatTest.SEL_004_verifyMaintenanceRequestCreation(FixMyFlatTest.java:150)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-04 17:09:34.090 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_004_verifyMaintenanceRequestCreation_20261204_170934_023.png
+2026-12-04 17:09:34.175 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-04 17:09:34.175 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-04 17:09:34.176 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-04 17:09:34.176 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:09:34.876 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:09:36.243 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-04 17:09:36.256 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:09:36.297 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:09:36.394 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:09:36.415 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:09:37.448 [main] ERROR base.BaseTest - FAILED: SEL_005_verifyManagerTechnicianAssignment - element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [563d321bf795c6202c8844328012f5b2, clickElement {id=f.B5B906D0C84235A9CE387B4D72FA46FD.d.5CA73703DB513AEE17D3DD8529FB907D.e.27}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56702}, goog:processID: 73183, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56702/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (563d321bf795c6202c8844328012f5b2)] -> id: btn-open-raise-request]
+Session ID: 563d321bf795c6202c8844328012f5b2
+org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [563d321bf795c6202c8844328012f5b2, clickElement {id=f.B5B906D0C84235A9CE387B4D72FA46FD.d.5CA73703DB513AEE17D3DD8529FB907D.e.27}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56702}, goog:processID: 73183, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56702/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (563d321bf795c6202c8844328012f5b2)] -> id: btn-open-raise-request]
+Session ID: 563d321bf795c6202c8844328012f5b2
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:215)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:557)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at pages.BasePage.click(BasePage.java:51)
+	at pages.ResidentDashboardPage.openNewMaintenanceRequestForm(ResidentDashboardPage.java:62)
+	at tests.FixMyFlatTest.prepareUniqueMaintenanceRequest(FixMyFlatTest.java:41)
+	at tests.FixMyFlatTest.SEL_005_verifyManagerTechnicianAssignment(FixMyFlatTest.java:187)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-04 17:09:37.500 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_005_verifyManagerTechnicianAssignment_20261204_170937_450.png
+2026-12-04 17:09:37.600 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-04 17:09:37.600 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-04 17:09:37.601 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-04 17:09:37.601 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:09:38.178 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:09:38.612 [main] INFO  tests.FixMyFlatTest - Preparing and assigning request to Technician Rahul Verma
+2026-12-04 17:09:38.626 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:09:38.680 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:09:38.781 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:09:38.802 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:09:39.852 [main] ERROR base.BaseTest - FAILED: SEL_006_verifyTechnicianStatusUpdate - element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [79d9bd64ba579e868e00af58326d8488, clickElement {id=f.FBC54301896F0533F393D5AAEF9CF4FD.d.E53059311EC6F89E265ECD6389EC6C1F.e.27}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56711}, goog:processID: 73386, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56711/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (79d9bd64ba579e868e00af58326d8488)] -> id: btn-open-raise-request]
+Session ID: 79d9bd64ba579e868e00af58326d8488
+org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element <button type="button" class="btn btn-primary" id="btn-open-raise-request" data-testid="new-request-btn">...</button> is not clickable at point (1252, 48). Other element would receive the click: <span class="toast-message">...</span>
+  (Session info: chrome=158.0.8127.108)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '21.0.13.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [79d9bd64ba579e868e00af58326d8488, clickElement {id=f.FBC54301896F0533F393D5AAEF9CF4FD.d.E53059311EC6F89E265ECD6389EC6C1F.e.27}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:56711}, goog:processID: 73386, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:56711/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on mac (79d9bd64ba579e868e00af58326d8488)] -> id: btn-open-raise-request]
+Session ID: 79d9bd64ba579e868e00af58326d8488
+	at java.base/jdk.internal.reflect.DirectConstructorHandleAccessor.newInstance(DirectConstructorHandleAccessor.java:62)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:502)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:486)
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:215)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:557)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at pages.BasePage.click(BasePage.java:51)
+	at pages.ResidentDashboardPage.openNewMaintenanceRequestForm(ResidentDashboardPage.java:62)
+	at tests.FixMyFlatTest.prepareUniqueMaintenanceRequest(FixMyFlatTest.java:41)
+	at tests.FixMyFlatTest.SEL_006_verifyTechnicianStatusUpdate(FixMyFlatTest.java:217)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-04 17:09:39.928 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_006_verifyTechnicianStatusUpdate_20261204_170939_853.png
+2026-12-04 17:09:40.087 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-04 17:09:40.087 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-04 17:09:40.264 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-04 17:09:40.264 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-04 17:10:59.425 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-04 17:10:59.426 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:10:59.437 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-04 17:10:59.439 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:11:08.652 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:11:09.246 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat login and role-selection screen is displayed.
+2026-12-04 17:11:09.286 [main] INFO  tests.FixMyFlatTest - Selecting Resident demo role and verifying pre-filled demo contact.
+2026-12-04 17:11:09.286 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:11:09.380 [main] INFO  tests.FixMyFlatTest - Submitting demo login form.
+2026-12-04 17:11:09.381 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:09.596 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-04 17:11:09.705 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-04 17:11:09.705 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-04 17:11:09.706 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-04 17:11:09.706 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:11:10.601 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:11:11.301 [main] INFO  tests.FixMyFlatTest - Selecting Resident role and logging in.
+2026-12-04 17:11:11.309 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:11:11.348 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:11.450 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:11:11.537 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-04 17:11:11.626 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-04 17:11:11.627 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-04 17:11:11.627 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-04 17:11:11.628 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:11:12.182 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:11:13.131 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:11:13.172 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:13.286 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:11:13.299 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 5
+2026-12-04 17:11:13.300 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:11:17.045 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-04 17:11:17.046 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-04 17:11:17.130 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-04 17:11:17.350 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-04 17:11:17.351 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-04 17:11:17.431 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-04 17:11:17.555 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-04 17:11:17.555 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-04 17:11:17.557 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-04 17:11:17.557 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:11:18.374 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:11:18.944 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:11:18.977 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:19.079 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:11:19.079 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:11:22.828 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title: Kitchen Pipe Leak SEL004 1796384482825
+2026-12-04 17:11:22.830 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796384482825).
+2026-12-04 17:11:23.073 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-04 17:11:23.165 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-1049 appears.
+2026-12-04 17:11:23.253 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify LocalStorage persistence.
+2026-12-04 17:11:23.340 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-04 17:11:23.447 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-04 17:11:23.447 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-04 17:11:23.448 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-04 17:11:23.448 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:11:24.458 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:11:25.048 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-04 17:11:25.058 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:11:25.094 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:25.195 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:11:25.215 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:11:28.909 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796384488909).
+2026-12-04 17:11:29.179 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-04 17:11:29.257 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049 (SEL005 Pipe Repair 1796384488909)
+2026-12-04 17:11:29.312 [main] INFO  pages.LoginPage - Signing out of current demo session.
+2026-12-04 17:11:29.422 [main] INFO  tests.FixMyFlatTest - Logging in as Facility Manager.
+2026-12-04 17:11:29.429 [main] INFO  pages.LoginPage - Selecting demo role: manager
+2026-12-04 17:11:29.464 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:29.508 [main] INFO  pages.LoginPage - Logged in successfully as role: manager
+2026-12-04 17:11:29.523 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-04 17:11:33.281 [main] INFO  tests.FixMyFlatTest - Assigning Technician Rahul Verma (TECH-1) to #FMF-1049
+2026-12-04 17:11:33.281 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-1049
+2026-12-04 17:11:33.327 [main] INFO  pages.ManagerDashboardPage - Selecting technician ID: TECH-1
+2026-12-04 17:11:33.356 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-04 17:11:33.971 [main] INFO  base.BaseTest - PASSED: SEL_005_verifyManagerTechnicianAssignment
+2026-12-04 17:11:34.085 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-04 17:11:34.085 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-04 17:11:34.086 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-04 17:11:34.086 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-04 17:11:35.042 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-04 17:11:35.724 [main] INFO  tests.FixMyFlatTest - Preparing and assigning request to Technician Rahul Verma
+2026-12-04 17:11:35.735 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-04 17:11:35.772 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:35.863 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-04 17:11:35.885 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-04 17:11:39.635 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL006 Valve Replacement 1796384499634).
+2026-12-04 17:11:39.883 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-04 17:11:39.974 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049 (SEL006 Valve Replacement 1796384499634)
+2026-12-04 17:11:40.028 [main] INFO  pages.LoginPage - Signing out of current demo session.
+2026-12-04 17:11:40.149 [main] INFO  pages.LoginPage - Selecting demo role: manager
+2026-12-04 17:11:40.177 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:40.229 [main] INFO  pages.LoginPage - Logged in successfully as role: manager
+2026-12-04 17:11:40.229 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-04 17:11:43.750 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-1049
+2026-12-04 17:11:43.838 [main] INFO  pages.ManagerDashboardPage - Selecting technician ID: TECH-1
+2026-12-04 17:11:43.879 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-04 17:11:43.950 [main] INFO  tests.FixMyFlatTest - Logging out Manager and logging in as Technician (Rahul Verma).
+2026-12-04 17:11:43.951 [main] INFO  pages.LoginPage - Signing out of current demo session.
+2026-12-04 17:11:44.052 [main] INFO  pages.LoginPage - Selecting demo role: technician
+2026-12-04 17:11:44.087 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-04 17:11:44.125 [main] INFO  pages.LoginPage - Logged in successfully as role: technician
+2026-12-04 17:11:44.166 [main] INFO  tests.FixMyFlatTest - Opening request #FMF-1049 details and stepping through supported status transitions.
+2026-12-04 17:11:44.166 [main] INFO  pages.TechnicianDashboardPage - Opening Technician request details for #FMF-1049
+2026-12-04 17:11:44.228 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Assigned -> Accepted.
+2026-12-04 17:11:44.288 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Accepted -> In Progress.
+2026-12-04 17:11:44.334 [main] INFO  pages.TechnicianDashboardPage - Updating request status: In Progress -> Completed.
+2026-12-04 17:11:44.437 [main] INFO  tests.FixMyFlatTest - Refreshing application to verify updated status persistence.
+2026-12-04 17:11:44.565 [main] INFO  base.BaseTest - PASSED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-04 17:11:44.679 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-04 17:11:44.679 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-04 17:11:44.837 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-04 17:11:44.837 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.

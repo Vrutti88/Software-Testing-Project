@@ -1,0 +1,10 @@
+{
+  "expectedValidationMessages": {
+    "category": "Please select a maintenance category.",
+    "title": "Please enter an issue title (e.g., Kitchen tap leaking).",
+    "location": "Please enter your apartment number or location.",
+    "description": "Please provide a detailed description of the issue.",
+    "toast": "Please complete all required fields before submitting."
+  },
+  "residentRole": "resident"
+}
