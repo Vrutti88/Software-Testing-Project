@@ -53,7 +53,8 @@ pipeline {
             steps {
                 sh '''
                     set -e
-                    if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                    [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
+                    if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
                         export JAVA_HOME=/opt/homebrew/opt/openjdk@21
                         export PATH="$JAVA_HOME/bin:$PATH"
                     fi
@@ -78,7 +79,8 @@ pipeline {
             steps {
                 dir('selenium-automation') {
                     sh '''
-                        if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                        [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
+                        if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
                             export JAVA_HOME=/opt/homebrew/opt/openjdk@21
                             export PATH="$JAVA_HOME/bin:$PATH"
                         fi
@@ -94,7 +96,8 @@ pipeline {
                     try {
                         dir('selenium-automation') {
                             sh """
-                                if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                                [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:\$PATH"
+                                if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
                                     export JAVA_HOME=/opt/homebrew/opt/openjdk@21
                                     export PATH="\$JAVA_HOME/bin:\$PATH"
                                 fi
@@ -117,12 +120,14 @@ pipeline {
                     try {
                         dir('cypress-automation') {
                             sh '''
+                                [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
                                 unset ELECTRON_RUN_AS_NODE
                                 if [ -f package-lock.json ]; then
                                     npm ci
                                 else
                                     npm install
                                 fi
+                                rm -f ../reports/cypress-reports/cypress-junit-*.xml
                                 CYPRESS_baseUrl="${APP_URL}" npx cypress run --reporter junit --reporter-options "mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
                             '''
                         }
@@ -142,27 +147,31 @@ pipeline {
                     try {
                         sh '''
                             set -e
-                            if ! command -v java >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
+                            [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
+                            if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
                                 export JAVA_HOME=/opt/homebrew/opt/openjdk@21
                                 export PATH="$JAVA_HOME/bin:$PATH"
                             fi
                             rm -rf jmeter/results/load-report jmeter/results/stress-report jmeter/results/spike-report
                             rm -f jmeter/results/load-results.jtl jmeter/results/stress-results.jtl jmeter/results/spike-results.jtl
-                            mkdir -p jmeter/results reports/jmeter-reports
+                            mkdir -p jmeter/results reports/jmeter-reports reports/logs
 
                             echo "=== Executing PERF-001: Load Test ==="
                             ${JMETER_BIN} -n -t jmeter/FixMyFlat_LoadTest.jmx \
+                                -j reports/logs/jmeter.log \
                                 -Jload_threads=${LOAD_THREADS} -Jload_duration=${LOAD_DURATION} \
                                 -l jmeter/results/load-results.jtl \
                                 -e -o jmeter/results/load-report
 
                             echo "=== Executing PERF-002: Stress Test ==="
                             ${JMETER_BIN} -n -t jmeter/FixMyFlat_StressTest.jmx \
+                                -j reports/logs/jmeter.log \
                                 -l jmeter/results/stress-results.jtl \
                                 -e -o jmeter/results/stress-report
 
                             echo "=== Executing PERF-003: Spike Test ==="
                             ${JMETER_BIN} -n -t jmeter/FixMyFlat_SpikeTest.jmx \
+                                -j reports/logs/jmeter.log \
                                 -l jmeter/results/spike-results.jtl \
                                 -e -o jmeter/results/spike-report
 
