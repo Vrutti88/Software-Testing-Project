@@ -190,7 +190,7 @@ pipeline {
         stage('Stage 7: Publish Reports and Artifacts') {
             steps {
                 echo 'Collecting and publishing Extent, TestNG, Cypress, JMeter, and QA documentation artifacts...'
-                junit allowEmptyResults: true, testResults: 'selenium-automation/target/surefire-reports/*.xml,reports/cypress-reports/*.xml'
+                junit allowEmptyResults: true, skipPublishingChecks: true, testResults: 'selenium-automation/target/surefire-reports/TEST-*.xml,reports/cypress-reports/*.xml'
                 archiveArtifacts artifacts: 'reports/**/*,cypress-automation/cypress/screenshots/**/*,jmeter/results/**/*,documentation/**/*', allowEmptyArchive: true
             }
         }
