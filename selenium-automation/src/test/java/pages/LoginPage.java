@@ -113,6 +113,7 @@ public class LoginPage extends BasePage {
         clickLoginSubmit();
         waitForVisible(APP_MAIN_LAYOUT);
         waitForCloudSync();
+        waitForToastMessageContaining("Signed in as");
     }
 
     public void signUpAsRole(String name, String email, String password, String roleKey, String flatOrSpecialty) {
@@ -134,6 +135,7 @@ public class LoginPage extends BasePage {
         click(SIGNUP_SUBMIT_BTN);
         waitForVisible(APP_MAIN_LAYOUT);
         waitForCloudSync();
+        waitForToastMessageContaining("Account created");
     }
 
     public boolean isApplicationShellDisplayed() {
