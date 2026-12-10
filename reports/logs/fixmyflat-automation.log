@@ -2150,3 +2150,1125 @@ Session ID: fbd9e9fee030c6b15a1735f4cb0895c0
 2026-12-11 00:30:58.783 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
 2026-12-11 00:31:01.439 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
 2026-12-11 00:31:01.441 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:31:04.679 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 00:31:04.680 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 00:31:04.799 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:31:05.024 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 00:31:05.024 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 00:31:05.165 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:31:05.799 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:31:05.799 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:31:05.800 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:31:05.800 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:31:08.361 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:31:08.905 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:31:09.063 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:31:11.229 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:31:14.910 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796929274910
+2026-12-11 00:31:14.911 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796929274910).
+2026-12-11 00:31:15.124 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:31:15.786 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104951 appears.
+2026-12-11 00:31:15.894 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 00:31:16.515 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:31:16.706 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:31:16.706 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:31:16.707 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:31:16.707 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:31:18.323 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:31:18.621 [main] INFO  tests.FixMyFlatTest - Skipping SEL-005: Elevated Manager credentials (FMF_MANAGER_EMAIL / FMF_MANAGER_PASSWORD) are not configured.
+2026-12-11 00:31:18.630 [main] WARN  base.BaseTest - SKIPPED: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:31:18.735 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:31:18.735 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:31:18.737 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:31:18.737 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:31:19.521 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:31:19.820 [main] INFO  tests.FixMyFlatTest - Skipping SEL-006: Elevated Manager and Technician credentials are not configured.
+2026-12-11 00:31:19.821 [main] WARN  base.BaseTest - SKIPPED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:31:19.918 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:31:19.918 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:31:20.081 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 00:31:20.081 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 00:31:49.126 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 00:31:49.127 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:31:49.136 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:31:49.138 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:31:52.395 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:31:54.032 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 00:31:54.092 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 00:31:54.093 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 00:31:54.490 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:31:57.949 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:32:05.366 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:32:05.489 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:32:07.697 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 00:32:08.025 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 00:32:08.025 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:32:08.027 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:32:08.027 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:32:09.924 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:32:10.315 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 00:32:10.315 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:32:10.488 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 00:32:10.559 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:32:10.771 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:32:13.522 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:32:13.678 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:32:13.679 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:32:13.680 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:32:13.680 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:32:15.331 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:32:15.741 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:32:15.923 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:32:19.161 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 00:32:19.164 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:32:22.876 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 00:32:22.876 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 00:32:22.957 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:32:23.155 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 00:32:23.155 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 00:32:23.258 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:32:23.482 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:32:23.483 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:32:23.484 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:32:23.484 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:32:24.979 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:32:25.440 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:32:25.588 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:32:27.769 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:32:31.460 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796929351459
+2026-12-11 00:32:31.461 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796929351459).
+2026-12-11 00:32:31.638 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:32:32.274 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104923 appears.
+2026-12-11 00:32:32.375 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 00:32:33.004 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:32:33.278 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:32:33.278 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:32:33.279 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:32:33.279 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:32:34.744 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:32:35.110 [main] INFO  tests.FixMyFlatTest - Skipping SEL-005: Elevated Manager credentials (FMF_MANAGER_EMAIL / FMF_MANAGER_PASSWORD) are not configured.
+2026-12-11 00:32:35.116 [main] WARN  base.BaseTest - SKIPPED: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:32:35.217 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:32:35.221 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:32:35.223 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:32:35.223 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:32:36.026 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:32:36.294 [main] INFO  tests.FixMyFlatTest - Skipping SEL-006: Elevated Manager and Technician credentials are not configured.
+2026-12-11 00:32:36.295 [main] WARN  base.BaseTest - SKIPPED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:32:36.508 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:32:36.508 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:32:37.012 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 00:32:37.012 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 00:42:04.692 [main] INFO  tests.FixMyFlatTest - Loaded local staff test configuration from /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/selenium-automation/test-credentials.properties
+2026-12-11 00:42:04.809 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 00:42:04.810 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:42:04.821 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:42:04.823 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:42:08.245 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:42:08.969 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 00:42:09.022 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 00:42:09.022 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 00:42:09.348 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:42:12.715 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:42:20.114 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:42:20.235 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:42:22.975 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 00:42:23.206 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 00:42:23.206 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:42:23.209 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:42:23.209 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:42:25.197 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:42:27.335 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 00:42:27.343 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:42:27.516 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 00:42:27.595 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:42:27.784 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:42:30.550 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:42:30.726 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:42:30.726 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:42:30.727 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:42:30.728 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:42:32.309 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:42:32.969 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:42:33.134 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:42:36.895 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 00:42:36.895 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:42:40.138 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 00:42:40.141 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 00:42:40.250 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:42:40.476 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 00:42:40.476 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 00:42:40.591 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:42:40.744 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:42:40.744 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:42:40.744 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:42:40.745 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:42:41.779 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:42:42.310 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:42:42.449 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:42:45.129 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:42:48.281 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796929968281
+2026-12-11 00:42:48.282 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796929968281).
+2026-12-11 00:42:48.465 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:42:49.108 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104976 appears.
+2026-12-11 00:42:49.212 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 00:42:49.983 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:42:50.170 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:42:50.170 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:42:50.172 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:42:50.172 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:42:51.184 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:42:51.636 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-11 00:42:51.636 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:42:51.804 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:42:55.041 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:42:58.201 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796929978200).
+2026-12-11 00:42:58.393 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:42:59.005 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-10497741 (SEL005 Pipe Repair 1796929978200)
+2026-12-11 00:42:59.070 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:43:05.894 [main] INFO  tests.FixMyFlatTest - Signing in as provisioned Facility Manager.
+2026-12-11 00:43:05.900 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:43:06.000 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:43:21.213 [main] ERROR base.BaseTest - FAILED: SEL_005_verifyManagerTechnicianAssignment - Expected condition failed: waiting for visibility of element located by By.id: app-main-layout (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '27.0.1.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54397}, goog:processID: 62893, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54397/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 77e1b7ad24899863bf97e246b27e14ed
+org.openqa.selenium.TimeoutException: Expected condition failed: waiting for visibility of element located by By.id: app-main-layout (tried for 15 second(s) with 500 milliseconds interval)
+Build info: version: '4.38.0', revision: '6b412e825c*'
+System info: os.name: 'Mac OS X', os.arch: 'aarch64', os.version: '26.6.2', java.version: '27.0.1.1'
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 158.0.8127.108, chrome: {chromedriverVersion: 158.0.8127.107 (03768130ff0..., userDataDir: /var/folders/s7/3vjbnl8j6d7...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:54397}, goog:processID: 62893, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: mac, proxy: Proxy(), se:cdp: ws://localhost:54397/devtoo..., se:cdpVersion: 158.0.8127.108, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, userAgent: Mozilla/5.0 (Macintosh; Int..., webauthn:extension:cmtgKey: true, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 77e1b7ad24899863bf97e246b27e14ed
+	at org.openqa.selenium.support.ui.WebDriverWait.timeoutException(WebDriverWait.java:84)
+	at org.openqa.selenium.support.ui.FluentWait.until(FluentWait.java:228)
+	at pages.BasePage.waitForVisible(BasePage.java:39)
+	at pages.LoginPage.loginWithEmail(LoginPage.java:114)
+	at tests.FixMyFlatTest.SEL_005_verifyManagerTechnicianAssignment(FixMyFlatTest.java:277)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 00:43:21.347 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_005_verifyManagerTechnicianAssignment_20261211_004321_217.png
+2026-12-11 00:43:28.572 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:43:28.574 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:43:28.583 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:43:28.584 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:43:30.813 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:43:31.628 [main] INFO  tests.FixMyFlatTest - Skipping SEL-006: Elevated Manager and Technician credentials are not configured.
+2026-12-11 00:43:31.631 [main] WARN  base.BaseTest - SKIPPED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:43:31.739 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:43:31.739 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:43:31.964 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 00:43:31.964 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 00:45:13.318 [main] INFO  tests.FixMyFlatTest - Loaded local staff test configuration from /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/selenium-automation/test-credentials.properties
+2026-12-11 00:45:13.522 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 00:45:13.522 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:45:13.532 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:45:13.535 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:45:17.009 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:45:17.617 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 00:45:17.669 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 00:45:17.669 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 00:45:17.974 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:45:22.906 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:45:30.262 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:45:30.383 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:45:33.159 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 00:45:33.365 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 00:45:33.365 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:45:33.366 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:45:33.367 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:45:34.970 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:45:35.684 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 00:45:35.684 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:45:35.851 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 00:45:35.908 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:45:36.037 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:45:38.794 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:45:38.903 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:45:38.903 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:45:38.904 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:45:38.904 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:45:39.585 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:45:40.127 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:45:40.290 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:45:42.477 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 00:45:42.478 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:45:46.159 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 00:45:46.160 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 00:45:46.274 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:45:46.474 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 00:45:46.474 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 00:45:46.567 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:45:46.707 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:45:46.707 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:45:46.708 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:45:46.708 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:45:47.595 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:45:48.282 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:45:48.522 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:45:50.711 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:45:54.406 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796930154405
+2026-12-11 00:45:54.407 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796930154405).
+2026-12-11 00:45:54.671 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:45:55.300 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104936 appears.
+2026-12-11 00:45:55.393 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 00:45:56.013 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:45:56.186 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:45:56.186 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:45:56.187 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:45:56.187 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:45:57.646 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:45:58.380 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-11 00:45:58.380 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:45:58.560 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:46:01.477 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:46:05.099 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796930165098).
+2026-12-11 00:46:05.282 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:46:05.898 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-10493750 (SEL005 Pipe Repair 1796930165098)
+2026-12-11 00:46:06.079 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:46:12.896 [main] INFO  tests.FixMyFlatTest - Signing in as provisioned Facility Manager.
+2026-12-11 00:46:12.897 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:46:12.993 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:46:13.619 [main] ERROR base.BaseTest - FAILED: SEL_005_verifyManagerTechnicianAssignment - Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+java.lang.AssertionError: Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+	at pages.LoginPage.loginWithEmail(LoginPage.java:116)
+	at tests.FixMyFlatTest.SEL_005_verifyManagerTechnicianAssignment(FixMyFlatTest.java:277)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 00:46:13.688 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_005_verifyManagerTechnicianAssignment_20261211_004613_622.png
+2026-12-11 00:46:13.957 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:46:13.957 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:46:13.958 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:46:13.958 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:46:15.443 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:46:16.061 [main] INFO  tests.FixMyFlatTest - Skipping SEL-006: Elevated Manager and Technician credentials are not configured.
+2026-12-11 00:46:16.062 [main] WARN  base.BaseTest - SKIPPED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:46:16.152 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:46:16.156 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:46:16.311 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 00:46:16.311 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 00:48:31.304 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 00:48:31.305 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:48:31.315 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:48:31.318 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:48:34.860 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:48:35.835 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 00:48:35.890 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 00:48:35.891 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 00:48:36.228 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:48:39.590 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:48:46.954 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:48:47.036 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:48:49.839 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 00:48:50.053 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 00:48:50.054 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:48:50.056 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:48:50.056 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:48:52.011 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:48:52.591 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 00:48:52.592 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:48:52.757 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 00:48:52.842 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:48:53.019 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:48:55.298 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:48:55.444 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:48:55.444 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:48:55.445 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:48:55.445 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:48:57.005 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:48:57.584 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:48:57.779 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:49:00.509 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 00:49:00.511 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:49:03.686 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 00:49:03.687 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 00:49:03.764 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:49:03.965 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 00:49:03.966 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 00:49:04.073 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:49:04.294 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:49:04.294 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:49:04.295 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:49:04.295 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:49:05.977 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:49:06.503 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:49:06.694 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:49:08.910 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:49:12.607 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796930352607
+2026-12-11 00:49:12.608 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796930352607).
+2026-12-11 00:49:12.783 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:49:13.412 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104935 appears.
+2026-12-11 00:49:13.516 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 00:49:14.115 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:49:14.311 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:49:14.311 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:49:14.312 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:49:14.312 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:49:15.876 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:49:16.493 [main] INFO  tests.FixMyFlatTest - Skipping SEL-005: Elevated Manager credentials (FMF_MANAGER_EMAIL / FMF_MANAGER_PASSWORD) are not configured.
+2026-12-11 00:49:16.507 [main] WARN  base.BaseTest - SKIPPED: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:49:16.608 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:49:16.610 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:49:16.611 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:49:16.611 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 00:49:17.451 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:49:17.959 [main] INFO  tests.FixMyFlatTest - Skipping SEL-006: Elevated Manager and Technician credentials are not configured.
+2026-12-11 00:49:17.960 [main] WARN  base.BaseTest - SKIPPED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:49:18.056 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:49:18.056 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:49:18.237 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 00:49:18.237 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 00:53:24.577 [main] INFO  tests.FixMyFlatTest - Loaded local staff test configuration from /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/selenium-automation/test-credentials.properties
+2026-12-11 00:53:24.690 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 00:53:24.690 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:53:24.700 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:53:24.702 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:53:30.727 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:53:31.307 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 00:53:31.357 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 00:53:31.357 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 00:53:31.695 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:53:36.108 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:53:42.959 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:53:43.082 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:53:45.292 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 00:53:45.509 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 00:53:45.509 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 00:53:45.511 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:53:45.511 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:53:46.961 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:53:47.480 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 00:53:47.480 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 00:53:47.650 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 00:53:47.700 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:53:47.824 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:53:50.645 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:53:50.780 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 00:53:50.780 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 00:53:50.781 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:53:50.781 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:53:51.496 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:53:52.131 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:53:52.299 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:53:55.021 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 00:53:55.022 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:53:58.234 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 00:53:58.235 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 00:53:58.340 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:53:58.562 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 00:53:58.562 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 00:53:58.653 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:53:58.786 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 00:53:58.786 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 00:53:58.787 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:53:58.787 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:53:59.752 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:54:00.382 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:54:00.571 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:54:03.286 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:54:06.440 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796930646440
+2026-12-11 00:54:06.442 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796930646440).
+2026-12-11 00:54:06.696 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:54:07.316 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104929 appears.
+2026-12-11 00:54:07.424 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 00:54:08.521 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:54:08.652 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 00:54:08.652 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 00:54:08.653 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:54:08.653 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:54:09.777 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:54:11.574 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-11 00:54:11.575 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:54:11.821 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:54:14.039 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:54:17.707 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796930657705).
+2026-12-11 00:54:17.932 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:54:18.539 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-10493038 (SEL005 Pipe Repair 1796930657705)
+2026-12-11 00:54:18.595 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:54:25.399 [main] INFO  tests.FixMyFlatTest - Signing in as provisioned Facility Manager.
+2026-12-11 00:54:25.400 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:54:25.482 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:54:26.100 [main] ERROR base.BaseTest - FAILED: SEL_005_verifyManagerTechnicianAssignment - Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+java.lang.AssertionError: Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+	at pages.LoginPage.loginWithEmail(LoginPage.java:116)
+	at tests.FixMyFlatTest.SEL_005_verifyManagerTechnicianAssignment(FixMyFlatTest.java:280)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 00:54:26.166 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_005_verifyManagerTechnicianAssignment_20261211_005426_104.png
+2026-12-11 00:54:26.375 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 00:54:26.375 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 00:54:26.376 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:54:26.376 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=true)
+2026-12-11 00:54:27.912 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 00:54:28.560 [main] INFO  tests.FixMyFlatTest - Preparing maintenance request as Resident.
+2026-12-11 00:54:28.561 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:54:28.722 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:54:31.467 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 00:54:34.613 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL006 Valve Replacement 1796930674613).
+2026-12-11 00:54:34.811 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 00:54:35.409 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049303959 (SEL006 Valve Replacement 1796930674613)
+2026-12-11 00:54:35.455 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 00:54:42.640 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 00:54:42.790 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 00:54:43.549 [main] ERROR base.BaseTest - FAILED: SEL_006_verifyTechnicianStatusUpdate - Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+java.lang.AssertionError: Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+	at pages.LoginPage.loginWithEmail(LoginPage.java:116)
+	at tests.FixMyFlatTest.SEL_006_verifyTechnicianStatusUpdate(FixMyFlatTest.java:324)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 00:54:43.611 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_006_verifyTechnicianStatusUpdate_20261211_005443_551.png
+2026-12-11 00:54:43.843 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 00:54:43.844 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 00:54:44.043 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 00:54:44.044 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 01:17:34.745 [main] INFO  tests.FixMyFlatTest - Loaded local staff test configuration from /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/selenium-automation/test-credentials.properties
+2026-12-11 01:17:34.864 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 01:17:34.864 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:17:34.874 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:17:34.877 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:17:38.992 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:17:39.468 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 01:17:39.519 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 01:17:39.519 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 01:17:39.844 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:17:43.249 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:17:50.124 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:17:50.223 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:17:52.489 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 01:17:52.716 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 01:17:52.716 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:17:52.717 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:17:52.717 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:17:54.317 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:17:54.785 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 01:17:54.786 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:17:54.935 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 01:17:55.012 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:17:55.159 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:17:57.947 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:17:58.127 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:17:58.127 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:17:58.128 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:17:58.128 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:17:59.771 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:18:00.259 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:18:00.442 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:18:03.185 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 01:18:03.186 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:18:06.368 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 01:18:06.369 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 01:18:06.445 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:18:06.654 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 01:18:06.655 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 01:18:06.766 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:18:06.944 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:18:06.944 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:18:06.945 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:18:06.945 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:18:08.464 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:18:08.884 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:18:09.132 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:18:11.868 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:18:15.551 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796932095550
+2026-12-11 01:18:15.553 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796932095550).
+2026-12-11 01:18:15.725 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:18:16.357 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104914 appears.
+2026-12-11 01:18:16.457 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 01:18:17.612 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:18:17.801 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:18:17.801 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:18:17.802 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:18:17.803 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:18:19.547 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:18:19.933 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-11 01:18:19.934 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:18:20.131 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:18:22.845 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:18:26.011 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796932106011).
+2026-12-11 01:18:26.208 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:18:26.832 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-10491527 (SEL005 Pipe Repair 1796932106011)
+2026-12-11 01:18:26.901 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:18:33.701 [main] INFO  tests.FixMyFlatTest - Signing in as provisioned Facility Manager.
+2026-12-11 01:18:33.703 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:18:33.792 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:18:34.432 [main] ERROR base.BaseTest - FAILED: SEL_005_verifyManagerTechnicianAssignment - Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+java.lang.AssertionError: Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+	at pages.LoginPage.loginWithEmail(LoginPage.java:116)
+	at tests.FixMyFlatTest.SEL_005_verifyManagerTechnicianAssignment(FixMyFlatTest.java:280)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 01:18:34.571 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_005_verifyManagerTechnicianAssignment_20261211_011834_436.png
+2026-12-11 01:18:34.892 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 01:18:34.892 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:18:34.893 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:18:34.893 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:18:36.682 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:18:36.980 [main] INFO  tests.FixMyFlatTest - Preparing maintenance request as Resident.
+2026-12-11 01:18:36.980 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:18:37.126 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:18:39.304 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:18:42.953 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL006 Valve Replacement 1796932122953).
+2026-12-11 01:18:43.146 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:18:43.765 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049152841 (SEL006 Valve Replacement 1796932122953)
+2026-12-11 01:18:43.827 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:18:50.660 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:18:50.752 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:18:51.351 [main] ERROR base.BaseTest - FAILED: SEL_006_verifyTechnicianStatusUpdate - Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+java.lang.AssertionError: Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+	at pages.LoginPage.loginWithEmail(LoginPage.java:116)
+	at tests.FixMyFlatTest.SEL_006_verifyTechnicianStatusUpdate(FixMyFlatTest.java:324)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 01:18:51.500 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_006_verifyTechnicianStatusUpdate_20261211_011851_354.png
+2026-12-11 01:18:51.787 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 01:18:51.788 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:18:51.997 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 01:18:51.997 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 01:19:59.540 [main] INFO  tests.FixMyFlatTest - Loaded local staff test configuration from /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/selenium-automation/test-credentials.properties
+2026-12-11 01:19:59.718 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 01:19:59.719 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:19:59.728 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:19:59.730 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:20:05.092 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:20:05.578 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 01:20:05.625 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 01:20:05.625 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 01:20:05.979 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:20:09.337 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:20:16.183 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:20:16.279 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:20:18.507 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 01:20:18.736 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 01:20:18.736 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:20:18.738 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:20:18.738 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:20:20.361 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:20:20.673 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 01:20:20.674 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:20:20.843 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 01:20:20.910 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:20:21.053 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:20:23.321 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:20:23.436 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:20:23.437 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:20:23.438 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:20:23.438 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:20:24.397 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:20:24.799 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:20:24.942 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:20:27.163 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 01:20:27.164 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:20:30.882 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 01:20:30.882 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 01:20:30.962 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:20:31.215 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 01:20:31.215 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 01:20:31.325 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:20:31.503 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:20:31.503 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:20:31.504 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:20:31.504 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:20:32.642 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:20:33.099 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:20:33.253 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:20:35.466 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:20:39.141 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796932239140
+2026-12-11 01:20:39.142 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796932239140).
+2026-12-11 01:20:39.324 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:20:39.978 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104925 appears.
+2026-12-11 01:20:40.069 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 01:20:40.681 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:20:40.871 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:20:40.872 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:20:40.873 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:20:40.873 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:20:42.196 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:20:42.628 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-11 01:20:42.628 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:20:42.769 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:20:44.997 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:20:48.650 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796932248650).
+2026-12-11 01:20:48.841 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:20:49.427 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-10492653 (SEL005 Pipe Repair 1796932248650)
+2026-12-11 01:20:49.488 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:20:56.287 [main] INFO  tests.FixMyFlatTest - Signing in as provisioned Facility Manager.
+2026-12-11 01:20:56.289 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:20:56.393 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:20:57.031 [main] ERROR base.BaseTest - FAILED: SEL_005_verifyManagerTechnicianAssignment - Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+java.lang.AssertionError: Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+	at pages.LoginPage.loginWithEmail(LoginPage.java:116)
+	at tests.FixMyFlatTest.SEL_005_verifyManagerTechnicianAssignment(FixMyFlatTest.java:280)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 01:20:57.196 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_005_verifyManagerTechnicianAssignment_20261211_012057_036.png
+2026-12-11 01:20:57.563 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 01:20:57.563 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:20:57.564 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:20:57.564 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:20:59.427 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:20:59.799 [main] INFO  tests.FixMyFlatTest - Preparing maintenance request as Resident.
+2026-12-11 01:20:59.799 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:21:00.000 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:21:02.718 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:21:06.382 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL006 Valve Replacement 1796932266382).
+2026-12-11 01:21:06.556 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:21:07.169 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049265432 (SEL006 Valve Replacement 1796932266382)
+2026-12-11 01:21:07.233 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:21:14.152 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:21:14.227 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:21:14.834 [main] ERROR base.BaseTest - FAILED: SEL_006_verifyTechnicianStatusUpdate - Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+java.lang.AssertionError: Firebase Sign-In rejected for 'manager@greenwoodpalms.org': Invalid email or password. Please check your credentials and try again.
+	at pages.LoginPage.loginWithEmail(LoginPage.java:116)
+	at tests.FixMyFlatTest.SEL_006_verifyTechnicianStatusUpdate(FixMyFlatTest.java:324)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:583)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1612)
+	at org.testng.TestRunner.privateRun(TestRunner.java:741)
+	at org.testng.TestRunner.run(TestRunner.java:616)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+	at org.testng.TestNG.runSuites(TestNG.java:1112)
+	at org.testng.TestNG.run(TestNG.java:1079)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:308)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:71)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:113)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+2026-12-11 01:21:14.957 [main] INFO  utilities.ScreenshotUtility - Failure screenshot saved: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/screenshots/SEL_006_verifyTechnicianStatusUpdate_20261211_012114_836.png
+2026-12-11 01:21:15.193 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 01:21:15.193 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:21:15.431 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 01:21:15.431 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 01:39:48.885 [main] INFO  tests.FixMyFlatTest - Loaded local staff test configuration from /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/selenium-automation/test-credentials.properties
+2026-12-11 01:39:49.124 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 01:39:49.125 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:39:49.137 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:39:49.143 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:39:54.584 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:39:55.646 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 01:39:55.693 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 01:39:55.693 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 01:39:56.065 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:39:59.432 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:40:06.810 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:40:06.910 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:40:09.166 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 01:40:09.452 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 01:40:09.453 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:40:09.454 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:40:09.455 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:40:11.221 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:40:11.700 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 01:40:11.701 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:40:11.853 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 01:40:11.945 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:40:12.150 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:40:14.417 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:40:14.568 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:40:14.568 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:40:14.569 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:40:14.569 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:40:15.771 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:40:16.200 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:40:16.333 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:40:19.086 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 01:40:19.087 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:40:22.798 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 01:40:22.798 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 01:40:22.871 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:40:23.090 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 01:40:23.090 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 01:40:23.197 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:40:23.316 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:40:23.316 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:40:23.317 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:40:23.317 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:40:24.332 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:40:24.663 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:40:24.796 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:40:26.973 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:40:30.700 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796933430699
+2026-12-11 01:40:30.702 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796933430699).
+2026-12-11 01:40:30.896 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:40:31.533 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104977 appears.
+2026-12-11 01:40:31.631 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 01:40:32.788 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:40:32.958 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:40:32.958 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:40:32.959 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:40:32.959 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:40:34.874 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:40:35.194 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-11 01:40:35.195 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:40:35.417 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:40:37.672 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:40:41.327 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796933441326).
+2026-12-11 01:40:41.523 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:40:42.151 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-10497866 (SEL005 Pipe Repair 1796933441326)
+2026-12-11 01:40:42.217 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:40:49.103 [main] INFO  tests.FixMyFlatTest - Signing in as provisioned Facility Manager.
+2026-12-11 01:40:49.105 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:40:49.175 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:40:51.873 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-11 01:40:55.209 [main] INFO  tests.FixMyFlatTest - Assigning Technician Rahul Verma to #FMF-10497866
+2026-12-11 01:40:55.211 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-10497866
+2026-12-11 01:40:55.293 [main] INFO  pages.ManagerDashboardPage - Selecting technician by name: Rahul Verma
+2026-12-11 01:40:55.380 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-11 01:40:56.002 [main] INFO  base.BaseTest - PASSED: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 01:41:10.957 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 01:41:10.965 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:41:10.971 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:41:10.971 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:41:12.841 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:41:13.541 [main] INFO  tests.FixMyFlatTest - Preparing maintenance request as Resident.
+2026-12-11 01:41:13.542 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:41:13.732 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:41:15.932 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:41:19.596 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL006 Valve Replacement 1796933479595).
+2026-12-11 01:41:19.791 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:41:20.433 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049786762 (SEL006 Valve Replacement 1796933479595)
+2026-12-11 01:41:20.500 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:41:27.269 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:41:27.381 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:41:28.500 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-11 01:41:32.222 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-1049786762
+2026-12-11 01:41:32.287 [main] INFO  pages.ManagerDashboardPage - Selecting technician by name: Rahul Verma
+2026-12-11 01:41:32.340 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-11 01:41:32.933 [main] INFO  tests.FixMyFlatTest - Logging out Manager and signing in as provisioned Technician.
+2026-12-11 01:41:32.933 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:41:40.246 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:41:40.354 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:41:41.493 [main] INFO  tests.FixMyFlatTest - Opening request #FMF-1049786762 details and stepping through supported status transitions.
+2026-12-11 01:41:41.493 [main] INFO  pages.TechnicianDashboardPage - Opening Technician request details for #FMF-1049786762
+2026-12-11 01:41:41.544 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Assigned -> Accepted.
+2026-12-11 01:41:42.112 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Accepted -> In Progress.
+2026-12-11 01:41:42.667 [main] INFO  pages.TechnicianDashboardPage - Updating request status: In Progress -> Completed.
+2026-12-11 01:41:43.281 [main] INFO  tests.FixMyFlatTest - Refreshing application to verify updated status persistence in Cloud Firestore.
+2026-12-11 01:41:43.954 [main] INFO  base.BaseTest - PASSED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 01:41:48.243 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 01:41:48.244 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:41:48.470 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 01:41:48.470 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-11 01:47:49.494 [main] INFO  tests.FixMyFlatTest - Loaded local staff test configuration from /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/selenium-automation/test-credentials.properties
+2026-12-11 01:47:49.609 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-11 01:47:49.610 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:47:49.620 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:47:49.623 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:47:52.035 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:47:52.450 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.
+2026-12-11 01:47:52.495 [main] INFO  tests.FixMyFlatTest - Registering Resident account and verifying Email/Password Sign In.
+2026-12-11 01:47:52.495 [main] INFO  pages.LoginPage - Registering new Firebase account for role: resident
+2026-12-11 01:47:52.802 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:47:56.696 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:48:03.734 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:48:03.860 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:48:07.105 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-11 01:48:07.352 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-11 01:48:07.352 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-11 01:48:07.354 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:48:07.354 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:48:09.361 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:48:09.818 [main] INFO  tests.FixMyFlatTest - Verifying public Create Account restricts registration to Resident role only.
+2026-12-11 01:48:09.818 [main] INFO  pages.LoginPage - Selecting account role on Create Account tab: resident
+2026-12-11 01:48:09.977 [main] INFO  tests.FixMyFlatTest - Signing in as Resident and verifying dashboard isolation.
+2026-12-11 01:48:10.053 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:48:10.274 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:48:13.189 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:48:13.323 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-11 01:48:13.323 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-11 01:48:13.324 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:48:13.324 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:48:14.627 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:48:15.230 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:48:15.436 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:48:18.164 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 0
+2026-12-11 01:48:18.167 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:48:21.356 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-11 01:48:21.358 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-11 01:48:21.552 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:48:21.782 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-11 01:48:21.783 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-11 01:48:21.892 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:48:22.080 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-11 01:48:22.081 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-11 01:48:22.081 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:48:22.082 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:48:23.688 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:48:25.051 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:48:25.221 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:48:27.915 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:48:31.730 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title (without photo): Kitchen Pipe Leak SEL004 1796933911727
+2026-12-11 01:48:31.890 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796933911727).
+2026-12-11 01:48:32.486 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:48:33.373 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-104972 appears.
+2026-12-11 01:48:33.624 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify Cloud Firestore persistence.
+2026-12-11 01:48:34.405 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:48:34.567 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-11 01:48:34.567 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-11 01:48:34.568 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:48:34.568 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:48:36.432 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:48:36.809 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-11 01:48:36.810 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:48:37.066 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:48:39.305 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:48:43.031 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796933923028).
+2026-12-11 01:48:43.287 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:48:43.927 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-10497366 (SEL005 Pipe Repair 1796933923028)
+2026-12-11 01:48:43.996 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:48:50.839 [main] INFO  tests.FixMyFlatTest - Signing in as provisioned Facility Manager.
+2026-12-11 01:48:50.841 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:48:50.938 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:48:52.628 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-11 01:48:56.395 [main] INFO  tests.FixMyFlatTest - Assigning Technician Rahul Verma to #FMF-10497366
+2026-12-11 01:48:56.397 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-10497366
+2026-12-11 01:48:56.529 [main] INFO  pages.ManagerDashboardPage - Selecting technician by name: Rahul Verma
+2026-12-11 01:48:56.636 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-11 01:48:57.281 [main] INFO  base.BaseTest - PASSED: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 01:49:11.181 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-11 01:49:11.194 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-11 01:49:11.202 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:49:11.203 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-11 01:49:13.485 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-76a9a.web.app/
+2026-12-11 01:49:15.118 [main] INFO  tests.FixMyFlatTest - Preparing maintenance request as Resident.
+2026-12-11 01:49:15.119 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:49:15.303 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:49:19.105 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-11 01:49:22.783 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL006 Valve Replacement 1796933962783).
+2026-12-11 01:49:22.965 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-11 01:49:23.590 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049736760 (SEL006 Valve Replacement 1796933962783)
+2026-12-11 01:49:23.653 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:49:30.465 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:49:30.546 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:49:31.667 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-11 01:49:35.383 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-1049736760
+2026-12-11 01:49:35.469 [main] INFO  pages.ManagerDashboardPage - Selecting technician by name: Rahul Verma
+2026-12-11 01:49:35.522 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-11 01:49:36.117 [main] INFO  tests.FixMyFlatTest - Logging out Manager and signing in as provisioned Technician.
+2026-12-11 01:49:36.117 [main] INFO  pages.LoginPage - Signing out of current session.
+2026-12-11 01:49:43.411 [main] INFO  pages.LoginPage - Signing in with Firebase email account.
+2026-12-11 01:49:43.479 [main] INFO  pages.LoginPage - Clicking Sign In submit button.
+2026-12-11 01:49:45.162 [main] INFO  tests.FixMyFlatTest - Opening request #FMF-1049736760 details and stepping through supported status transitions.
+2026-12-11 01:49:45.162 [main] INFO  pages.TechnicianDashboardPage - Opening Technician request details for #FMF-1049736760
+2026-12-11 01:49:45.234 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Assigned -> Accepted.
+2026-12-11 01:49:45.840 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Accepted -> In Progress.
+2026-12-11 01:49:46.386 [main] INFO  pages.TechnicianDashboardPage - Updating request status: In Progress -> Completed.
+2026-12-11 01:49:47.037 [main] INFO  tests.FixMyFlatTest - Refreshing application to verify updated status persistence in Cloud Firestore.
+2026-12-11 01:49:47.823 [main] INFO  base.BaseTest - PASSED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 01:49:48.451 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-11 01:49:48.451 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-11 01:49:48.613 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-11 01:49:48.613 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
