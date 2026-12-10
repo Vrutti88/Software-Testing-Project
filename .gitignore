@@ -3,6 +3,11 @@ selenium-automation/target/
 cypress-automation/node_modules/
 cypress-automation/cypress/videos/
 
+# Local Secrets / Credentials (never commit real passwords or keys)
+selenium-automation/test-credentials.properties
+.env
+.env.local
+
 # OS / IDE Files
 .DS_Store
 *.iml

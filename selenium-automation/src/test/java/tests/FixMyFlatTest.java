@@ -13,6 +13,12 @@ import pages.TechnicianDashboardPage;
 import utilities.ExtentManager;
 import utilities.LoggerUtility;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Properties;
+
 /**
  * End-to-End Selenium TestNG Suite covering the 6 mandatory FixMyFlat scenarios (SEL-001 to SEL-006)
  * against the Firebase Authentication + Cloud Firestore application under least-privilege security rules.
@@ -30,6 +36,29 @@ public class FixMyFlatTest extends BaseTest {
     private static final String RES_PASS = "FixMyFlat#" + RUN_ID.substring(Math.max(0, RUN_ID.length() - 6));
 
     private static boolean residentCreated = false;
+    private static final Properties LOCAL_CREDENTIALS = loadLocalCredentials();
+
+    private static Properties loadLocalCredentials() {
+        Properties props = new Properties();
+        Path[] candidates = new Path[] {
+                Path.of("test-credentials.properties"),
+                Path.of("selenium-automation", "test-credentials.properties")
+        };
+        for (Path candidate : candidates) {
+            if (Files.isRegularFile(candidate)) {
+                try (InputStream in = Files.newInputStream(candidate)) {
+                    props.load(in);
+                    LoggerUtility.info(FixMyFlatTest.class,
+                            "Loaded local staff test configuration from " + candidate.toAbsolutePath().normalize());
+                } catch (IOException e) {
+                    LoggerUtility.warn(FixMyFlatTest.class,
+                            "Unable to read " + candidate + ": " + e.getMessage());
+                }
+                break;
+            }
+        }
+        return props;
+    }
 
     private void logStep(String message) {
         LoggerUtility.info(FixMyFlatTest.class, message);
@@ -43,7 +72,16 @@ public class FixMyFlatTest extends BaseTest {
         if (val == null || val.trim().isEmpty()) {
             val = System.getenv(envVar);
         }
-        return val != null ? val.trim() : "";
+        if (val == null || val.trim().isEmpty()) {
+            val = LOCAL_CREDENTIALS.getProperty(sysProp);
+        }
+        if (val != null) {
+            String trimmed = val.trim();
+            if (!trimmed.startsWith("REPLACE_WITH_")) {
+                return trimmed;
+            }
+        }
+        return "";
     }
 
     private void ensureResidentLoggedIn(LoginPage loginPage) {
