@@ -175,7 +175,7 @@ jmeter -n -t jmeter/FixMyFlat_SpikeTest.jmx -l jmeter/results/spike-results.jtl 
 ## 21. Known Limitations
 1. **Client-Side `localStorage` Only:** Data does not synchronize across independent browser sessions; multi-role workflows (`SEL-005`, `SEL-006`) prepare and transition data within an isolated Chrome session.
 2. **Static Hosting Performance Scope:** JMeter tests evaluate Vercel static HTTP asset delivery rather than backend API or database concurrency.
-3. **Jenkins Execution Status:** `jenkins-lts` (`2.580.2`) is installed locally, while `~/.jenkins` is not yet initialized as a configured controller, so the `Jenkinsfile` was verified structurally but not triggered inside a Jenkins server job.
+3. **Jenkins Execution Status:** `jenkins-lts` (`2.580.2`) was configured at `http://localhost:8080` (`FixMyFlat-QA-Pipeline`) and executed across all 8 stages, archiving reports and test results in Jenkins.
 
 ## 22. Final Test Execution Summary
 - **Selenium:** **6 / 6 Passed** (`0` Failed, `0` Skipped) against `https://fixmyflat-software.vercel.app/` (`SEL-001` to `SEL-006`, `45.85 s`).

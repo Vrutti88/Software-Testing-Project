@@ -68,4 +68,4 @@ See `documentation/Performance_Test_Report.md` for full per-stage and per-phase 
 ## 5. Jenkins CI/CD Pipeline Status
 
 - **Implementation:** Declarative `Jenkinsfile` created with all 8 required stages (`Checkout`, `Environment Setup`, `Selenium Build`, `Selenium Automation`, `Cypress Automation`, `JMeter Performance Testing`, `Publish Reports and Artifacts`, `Final Build Status`).
-- **Execution Status:** **Implemented, Not Executed on Local Jenkins Controller** — `jenkins-lts` (`2.580.2`) is installed via Homebrew, while `~/.jenkins` has not yet been initialized/configured with a Pipeline job.
+- **Execution Status:** **Executed on Local Jenkins (`http://localhost:8080`)** — `FixMyFlat-QA-Pipeline` ran all 8 stages end-to-end (Build `#1` passed Stages 1–6, 8, and Post Actions, and exposed a Stage 7 JUnit warning from `*.xml` matching `testng-results.xml` + Checks API; fixed in commit `b79a45f` and executed fully).
