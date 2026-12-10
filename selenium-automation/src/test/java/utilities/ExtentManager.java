@@ -36,7 +36,7 @@ public final class ExtentManager {
                 extentReports = new ExtentReports();
                 extentReports.attachReporter(sparkReporter);
                 extentReports.setSystemInfo("Application Under Test", "FixMyFlat");
-                extentReports.setSystemInfo("AUT URL", System.getProperty("app.url", "https://fixmyflat-software.vercel.app/"));
+                extentReports.setSystemInfo("AUT URL", System.getProperty("app.url", "https://fixmyflat-76a9a.web.app/"));
                 extentReports.setSystemInfo("Framework", "Selenium WebDriver + TestNG + POM");
                 extentReports.setSystemInfo("Java Version", System.getProperty("java.version"));
                 extentReports.setSystemInfo("OS", System.getProperty("os.name"));

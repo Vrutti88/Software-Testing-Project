@@ -32,14 +32,14 @@ public abstract class BaseTest {
 
     @BeforeSuite(alwaysRun = true)
     public void beforeSuite() {
-        appUrl = System.getProperty("app.url", "https://fixmyflat-software.vercel.app/");
+        appUrl = System.getProperty("app.url", "https://fixmyflat-76a9a.web.app/");
         ExtentManager.getInstance();
         LoggerUtility.info(BaseTest.class, "Starting FixMyFlat Selenium Suite against URL: " + appUrl);
     }
 
     @BeforeMethod(alwaysRun = true)
     public void setUp(Method method) {
-        appUrl = System.getProperty("app.url", "https://fixmyflat-software.vercel.app/");
+        appUrl = System.getProperty("app.url", "https://fixmyflat-76a9a.web.app/");
 
         String testName = method.getName();
         org.testng.annotations.Test testAnnotation = method.getAnnotation(org.testng.annotations.Test.class);

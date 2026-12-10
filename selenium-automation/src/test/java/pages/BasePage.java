@@ -3,6 +3,7 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -69,7 +70,7 @@ public abstract class BasePage {
         try {
             List<WebElement> elements = driver.findElements(locator);
             return !elements.isEmpty() && elements.get(0).isDisplayed();
-        } catch (NoSuchElementException e) {
+        } catch (NoSuchElementException | StaleElementReferenceException e) {
             return false;
         }
     }
@@ -86,7 +87,20 @@ public abstract class BasePage {
      */
     protected void waitForToastsToDismiss() {
         if (!driver.findElements(TOAST_ITEM).isEmpty()) {
-            waitForInvisible(TOAST_ITEM);
+            wait.until(d -> d.findElements(TOAST_ITEM).isEmpty());
+        }
+    }
+
+    /**
+     * Waits for initial Cloud Firestore snapshot load and any pending Firestore writes to finish.
+     */
+    public void waitForCloudSync() {
+        if (driver instanceof JavascriptExecutor js) {
+            wait.until(d -> Boolean.TRUE.equals(js.executeScript(
+                    "var ready = !window.FirebaseBackend || !window.FirebaseBackend.isCloudEnabled || window.__fmfCloudReady === true;" +
+                    "var pending = window.__fmfPendingWrites || 0;" +
+                    "return ready && pending === 0;"
+            )));
         }
     }
 
@@ -103,14 +117,39 @@ public abstract class BasePage {
     }
 
     /**
+     * Explicitly waits until a visible toast notification contains the expected text.
+     */
+    public String waitForToastMessageContaining(String expectedSubstring) {
+        try {
+            return wait.until(d -> {
+                List<WebElement> toasts = d.findElements(TOAST_MESSAGE);
+                for (int i = toasts.size() - 1; i >= 0; i--) {
+                    WebElement el = toasts.get(i);
+                    if (el.isDisplayed()) {
+                        String text = el.getText().trim();
+                        if (text.contains(expectedSubstring)) {
+                            return text;
+                        }
+                    }
+                }
+                return null;
+            });
+        } catch (TimeoutException e) {
+            return getLatestToastMessage();
+        }
+    }
+
+    /**
      * Signs out via the sidebar Sign Out button and confirmation modal.
      */
     public void logout() {
-        LoggerUtility.info(getClass(), "Signing out of current demo session.");
+        LoggerUtility.info(getClass(), "Signing out of current session.");
+        waitForToastsToDismiss();
         click(LOGOUT_BTN);
         click(CONFIRM_LOGOUT_BTN);
         waitForInvisible(MODAL_BACKDROP);
-        waitForVisible(By.id("login-demo-form"));
+        waitForVisible(By.id("login-auth-form"));
+        waitForToastsToDismiss();
     }
 
     /**

@@ -1,66 +1,55 @@
 # FixMyFlat — Comprehensive Software Testing, Automation & Performance Testing Framework
 
 ## 1. Project Introduction
-**FixMyFlat-Software-Testing** is an end-to-end Software Testing, Test Automation, Performance Testing, and CI/CD project built for the **FixMyFlat** apartment maintenance management web application. It is designed with clean architecture, beginner-friendly Java and JavaScript code, and industry-standard reporting for B.Tech Computer Science academic evaluation.
+**FixMyFlat-Software-Testing** is an end-to-end Software Testing, Test Automation, Performance Testing, Security Verification, and CI/CD project built for the **FixMyFlat** apartment maintenance management web application. It is designed with clean architecture, beginner-friendly Java and JavaScript code, and industry-standard reporting for B.Tech Computer Science academic evaluation.
 
 ## 2. Project Objectives
-- Validate core functional workflows across **Resident**, **Facility Manager**, and **Technician** roles using **Selenium WebDriver + TestNG + Page Object Model (POM)**.
-- Verify client-side form validation using **Cypress**.
-- Evaluate static HTTP asset delivery under Load, Stress, and Spike traffic profiles using **Apache JMeter**.
-- Produce professional QA artifacts: **Extent Reports**, **Log4j2 logs**, **failure screenshots**, **Defect Report**, **Requirement Traceability Matrix (RTM)**, **Test Case Documentation**, and a declarative **Jenkinsfile**.
+- Validate core functional workflows, Firebase Authentication, Spark plan photo-upload restrictions, and Cloud Firestore persistence using **Selenium WebDriver + TestNG + Page Object Model (POM)**.
+- Verify negative validation, authentication error handling, role-escalation blocks, and end-to-end workflows using **Cypress**.
+- Verify role-based **Firestore Security Rules** (`firestore.rules`) against the Firebase Local Emulator (`@firebase/rules-unit-testing`).
+- Evaluate **Firebase Hosting static HTTP asset delivery** under Load, Stress, and Spike traffic profiles using **Apache JMeter**.
+- Produce complete QA artifacts: **Extent Reports**, **Log4j2 logs**, **failure screenshots**, **Defect Report**, **Requirement Traceability Matrix (RTM)**, **Test Case Documentation**, and a declarative **Jenkinsfile**.
 
-## 3. Application Overview
-FixMyFlat simulates apartment maintenance operations for **Greenwood Palms Residential Estate (3,600 flats)**:
-- **Resident** raises maintenance requests (`Plumbing`, `Electrical`, `Lifts`, `Housekeeping`), tracks status timelines, and rates closed jobs.
-- **Facility Manager** filters requests, assigns available technicians, handles SLA escalations, and closes completed jobs.
-- **Technician** views assigned work orders and transitions statuses through `Assigned` → `Accepted` → `In Progress` → `Completed`.
-- **Client-Side State:** Data is stored in browser `localStorage` (`fixmyflat_requests_v1`, `fixmyflat_techs_v1`, `fixmyflat_notifs_v1`, `fixmyflat_user_v1`).
+## 3. Application Overview & Firebase Spark Architecture
+FixMyFlat simulates apartment maintenance operations for **Greenwood Palms Residential Estate (3,600 flats)** deployed at `https://fixmyflat-76a9a.web.app/`:
+- **Resident:** Registers/signs in with Email & Password, raises maintenance requests (`Plumbing`, `Electrical`, `Lifts`, `Housekeeping`), tracks timelines persisted in Cloud Firestore, and rates closed jobs.
+- **Facility Manager:** Views all estate requests, filters/searches, assigns available technicians, handles escalations, and closes completed jobs.
+- **Technician:** Views assigned work orders and steps statuses through `Assigned` → `Accepted` → `In Progress` → `Completed`.
+- **Security & Spark Plan Design:**
+  - Public browser Create Account is strictly locked to the `Resident` role (`[data-testid="signup-role-policy"]`); elevated `Manager`, `Technician`, and `Committee` accounts require trusted Firebase Auth Custom Claims (`role`) provisioned via `FixMyFlat-Software/scripts/provision-role.js` (`firebase-admin`).
+  - Operating strictly on the **Firebase Spark (Free) Plan**, Firebase Storage is not provisioned and Base64 images are blocked from Firestore (`noCloudPhoto` rule); the UI disables persistent photo uploading with a friendly informational notice.
 
-## 4. Live Vercel URL
-- **Primary AUT URL:** https://fixmyflat-software.vercel.app/
-
-## 5. GitHub Repositories
-- **Application Under Test (AUT):** https://github.com/Vrutti88/fixmyflat-software.git
+## 4. Live Application URL & Repositories
+- **Primary AUT URL:** https://fixmyflat-76a9a.web.app/
+- **Application Source Repository:** https://github.com/Vrutti88/fixmyflat-software.git
 - **Testing Framework Repository:** https://github.com/Vrutti88/Software-Testing-Project.git
 
-## 6. Technology Stack
+## 5. Technology Stack
 | Category | Tools & Versions |
 |---|---|
 | **Selenium Automation** | Java 21 (`OpenJDK 21.0.13.1`), Selenium WebDriver `4.38.0`, TestNG `7.11.0`, Maven `3.10.1`, POM |
-| **Cypress Automation** | Node.js `v24.10.0`, npm `11.6.0`, Cypress `^14.3.0`, JavaScript |
-| **Performance Testing** | Apache JMeter (`5.6.3` compatible `.jmx` plans) |
-| **Reporting & Logging** | Extent Reports `5.1.2`, Log4j2 `2.25.2`, Selenium PNG Screenshots, JMeter HTML Dashboard |
-| **CI/CD** | Jenkins Declarative Pipeline (`Jenkinsfile`, Jenkins LTS `2.580.2`) |
-| **Documentation** | Microsoft Excel (`.xlsx` via `openpyxl`), Markdown (`.md`) |
+| **Cypress Automation** | Node.js `v24.10.0`, npm `11.6.0`, Cypress `14.5.4`, Mocha JUnit Reporter `2.2.1` |
+| **Security Testing** | `@firebase/rules-unit-testing`, Firebase Firestore Emulator, `node --test` |
+| **Performance Testing** | Apache JMeter `5.6.3` (non-GUI CLI + HTML Dashboard) |
+| **Reporting & Logging** | Extent Reports `5.1.2`, Log4j2 `2.25.2`, PNG Screenshots |
+| **CI/CD** | Jenkins Declarative Pipeline (`Jenkinsfile`, portable Linux/macOS support) |
+| **Documentation** | Microsoft Excel (`.xlsx`), Markdown (`.md`), PDF (`.pdf`) |
 
-## 7. Project Architecture
+## 6. Project Architecture
 ```text
 FixMyFlat-Software-Testing/
 ├── selenium-automation/
 │   ├── src/test/java/
 │   │   ├── base/BaseTest.java
-│   │   ├── pages/
-│   │   │   ├── BasePage.java
-│   │   │   ├── LoginPage.java
-│   │   │   ├── ResidentDashboardPage.java
-│   │   │   ├── MaintenanceRequestPage.java
-│   │   │   ├── ManagerDashboardPage.java
-│   │   │   └── TechnicianDashboardPage.java
+│   │   ├── pages/{BasePage,LoginPage,ResidentDashboardPage,MaintenanceRequestPage,ManagerDashboardPage,TechnicianDashboardPage}.java
 │   │   ├── tests/FixMyFlatTest.java
-│   │   └── utilities/
-│   │       ├── DriverFactory.java
-│   │       ├── ExtentManager.java
-│   │       ├── ScreenshotUtility.java
-│   │       └── LoggerUtility.java
-│   ├── src/test/resources/
-│   │   ├── testng.xml
-│   │   └── log4j2.xml
+│   │   └── utilities/{DriverFactory,ExtentManager,ScreenshotUtility,LoggerUtility}.java
+│   ├── src/test/resources/{testng.xml,log4j2.xml}
 │   └── pom.xml
 ├── cypress-automation/
-│   ├── cypress/
-│   │   ├── e2e/maintenance-request.cy.js
-│   │   ├── fixtures/validationMessages.json
-│   │   └── support/{commands.js,e2e.js}
+│   ├── cypress/e2e/maintenance-request.cy.js   (CYP-001 to CYP-008)
+│   ├── cypress/fixtures/validationMessages.json
+│   ├── cypress/support/{commands,e2e}.js
 │   ├── cypress.config.js
 │   └── package.json
 ├── jmeter/
@@ -74,6 +63,7 @@ FixMyFlat-Software-Testing/
 │   ├── Test_Case_Documentation.xlsx
 │   ├── Test_Execution_Summary.md
 │   ├── Performance_Test_Report.md
+│   ├── FixMyFlat_Software_Testing_Documentation.pdf
 │   └── evidence/BUG-001_toast_click_intercepted.png
 ├── reports/
 │   ├── extent-reports/FixMyFlat_ExtentReport.html
@@ -85,100 +75,63 @@ FixMyFlat-Software-Testing/
 └── README.md
 ```
 
-## 8. Selenium Page Object Model (POM) Explanation
-- **`BasePage.java`**: Centralizes explicit `WebDriverWait` helpers, safe clicks/typing, toast dismissal handling, and demo role-switch/logout actions.
-- **`LoginPage.java`**: Handles opening the URL, verifying the demo role-selection screen, selecting a role (`resident`, `manager`, `technician`), submitting login, and validating the logged-in user card.
-- **`ResidentDashboardPage.java`**: Verifies Resident dashboard KPIs, Resident sidebar links, absence of Manager/Technician elements, and active request cards.
-- **`MaintenanceRequestPage.java`**: Fills or clears mandatory fields (`#req-category`, `#req-title`, `#req-location`, `#req-desc`), checks inline error alerts, submits forms, and captures the generated `#FMF-XXXX` ID.
-- **`ManagerDashboardPage.java`**: Navigates to Request Management, searches by Request ID, opens the Technician assignment modal, selects a Technician (`TECH-1`), and verifies row status updates.
-- **`TechnicianDashboardPage.java`**: Opens assigned job details and steps through supported transitions (`Assigned` → `Accepted` → `In Progress` → `Completed`).
+## 7. Selenium Test Scenarios (`SEL-001` – `SEL-006`)
+1. **`SEL-001` – Verify User Login:** Registers a Resident account via Firebase Authentication, signs out, signs back in with Email/Password, and verifies the confirmation toast & Resident dashboard (**PASS**).
+2. **`SEL-002` – Verify Resident Role Selection:** Confirms Create Account locks public registration to Resident, Manager/Technician/Committee radios are blocked, and Resident dashboard hides elevated views (**PASS**).
+3. **`SEL-003` – Verify Empty Maintenance Request Submission:** Confirms Spark photo restriction (`#file-photo-input` disabled + notice), submits with mandatory fields cleared, verifies all 4 inline errors + toast, and confirms request count stays unchanged (**PASS**).
+4. **`SEL-004` – Verify Maintenance Request Creation:** Creates a unique Plumbing request without photo, verifies `#FMF-XXXX`, refreshes the browser, and confirms Cloud Firestore persistence (**PASS**).
+5. **`SEL-005` – Verify Manager Technician Assignment:** Uses `FMF_MANAGER_EMAIL` / `FMF_MANAGER_PASSWORD` (provisioned via `scripts/provision-role.js`) to assign a technician; cleanly marks **SKIP** when unprovisioned.
+6. **`SEL-006` – Verify Technician Status Update:** Uses `FMF_MANAGER_*` & `FMF_TECH_*` to step `Assigned -> Accepted -> In Progress -> Completed` and verify persistence; cleanly marks **SKIP** when unprovisioned.
 
-## 9. Six Selenium Test Scenarios
-1. **`SEL-001` – Verify User Login:** Logs in via the demo role-selection form and verifies Resident dashboard access.
-2. **`SEL-002` – Verify Resident Role Selection:** Verifies Resident navigation links and ensures Manager/Technician views are not exposed.
-3. **`SEL-003` – Verify Empty Maintenance Request Submission:** Clears all mandatory fields (including pre-filled `#req-location`), submits, verifies all 4 inline errors + toast, and confirms request count stays unchanged.
-4. **`SEL-004` – Verify Maintenance Request Creation:** Creates a unique Plumbing request, verifies `FMF-XXXX` ID and card display, refreshes the browser, and confirms `localStorage` persistence.
-5. **`SEL-005` – Verify Manager Technician Assignment:** Creates a request as Resident, signs in as Manager, assigns Rahul Verma (`TECH-1`), and verifies `Assigned` status.
-6. **`SEL-006` – Verify Technician Status Update:** Prepares an assigned request, signs in as Technician, updates status `Assigned` → `Accepted` → `In Progress` → `Completed`, refreshes, and confirms persistence.
+## 8. Cypress E2E Scenarios (`CYP-001` – `CYP-008`)
+- **`CYP-001`:** Empty Maintenance Request Validation & Spark Photo Restriction (**PASS**)
+- **`CYP-002`:** Successful Resident Registration and Email/Password Login (**PASS**)
+- **`CYP-003`:** Successful Maintenance Request Creation without Photo (**PASS**)
+- **`CYP-004`:** Maintenance Request Persistence in Cloud Firestore After Refresh (**PASS**)
+- **`CYP-005`:** Unauthorized Resident Access & Role Escalation Restrictions (**PASS**)
+- **`CYP-006`:** Manager Technician Assignment (**SKIP / Pending** without `CYPRESS_FMF_MANAGER_*`)
+- **`CYP-007`:** Technician Status Update (**SKIP / Pending** without `CYPRESS_FMF_MANAGER_*` & `CYPRESS_FMF_TECH_*`)
+- **`CYP-008`:** Firebase Authentication & Cloud Error Handling (**PASS**)
 
-## 10. Cypress Automation Scenario
-- **`CYP-001` (`cypress/e2e/maintenance-request.cy.js`)**: Uses `beforeEach()`, `cy.visit()`, `cy.get()`, `cy.contains()`, `cy.click()`, and `cy.should()` to log in as Resident, open the Maintenance Request form, leave mandatory fields empty, submit, verify all inline validation messages + toast, and confirm no request is created. Failure screenshots are enabled in `cypress.config.js`.
+## 9. JMeter Performance Scenarios (`PERF-001` – `PERF-003`)
+All three plans evaluate **Firebase Hosting static HTTP resource delivery** (15 static HTML/CSS/JS files from `https://fixmyflat-76a9a.web.app/`):
+1. **`PERF-001` (Load):** 10 users, 60s → `729` HTTP samples, `250.4 ms` avg, `12.36 req/s`, `0.00%` errors (**PASS**).
+2. **`PERF-002` (Stress):** 10 → 25 → 50 → 100 users → `3,411` HTTP samples, `182.8 ms` avg, `49.55 req/s`, `0.00%` errors (**PASS**).
+3. **`PERF-003` (Spike):** 5 → 60 → 5 users → `2,679` HTTP samples, `46.65 ms` avg, `60.62 req/s`, `0.00%` errors (**PASS**).
 
-## 11. Three JMeter Performance Scenarios
-All three plans target the 13 actual static HTML/CSS/JS assets served from `https://fixmyflat-software.vercel.app/` (no backend API exists):
-1. **`PERF-001` (`FixMyFlat_LoadTest.jmx`)**: 10 virtual users, 10s ramp-up, 60s duration.
-2. **`PERF-002` (`FixMyFlat_StressTest.jmx`)**: Stepped sequential concurrency across 10 → 25 → 50 → 100 virtual users.
-3. **`PERF-003` (`FixMyFlat_SpikeTest.jmx`)**: 5 baseline users → sharp 60-user spike (2s ramp-up) → 5 recovery users.
+## 10. Execution Commands
+### Firestore Security Rules Unit Tests (inside `FixMyFlat-Software/tests/security`)
+```bash
+cd ../FixMyFlat-Software/tests/security
+npm install
+npm test
+```
 
-## 12. Extent Reports
-`ExtentManager.java` configures `ExtentSparkReporter` (Extent Reports 5.1.2) to output `reports/extent-reports/FixMyFlat_ExtentReport.html` with PASS/FAIL/SKIP counts, descriptions, timestamps, step logs, environment metadata, and embedded failure screenshots.
-
-## 13. Screenshot Implementation
-- **Selenium:** `ScreenshotUtility.java` captures PNG screenshots on test failure (`<testName>_<timestamp>.png`) inside `reports/screenshots/` without masking original exceptions, and attaches them to Extent Reports.
-- **Cypress:** `screenshotOnRunFailure: true` in `cypress.config.js` saves failure screenshots inside `cypress-automation/cypress/screenshots/`.
-
-## 14. Logging Implementation
-`log4j2.xml` + `LoggerUtility.java` log browser initialization, navigation, login, role selection, form submission, technician assignment, status updates, and errors to both console and `reports/logs/fixmyflat-automation.log`.
-
-## 15. Defect Report
-`documentation/Defect_Report.xlsx` documents **1 genuine defect (`BUG-001`)** observed during live Selenium testing (toast notification overlapping top-right CTA buttons for ~3.4s, with screenshot evidence `documentation/evidence/BUG-001_toast_click_intercepted.png`) and separates architectural limitations (`LIM-001`) and local environment issues (`ENV-001`, `ENV-002`) onto a dedicated sheet.
-
-## 16. Traceability Matrix & Test Case Documentation
-- `documentation/Traceability_Matrix.xlsx`: Maps `REQ-01`–`REQ-10` to `SEL-001`–`SEL-006`, `CYP-001`, and `PERF-001`–`PERF-003` with actual execution statuses.
-- `documentation/Test_Case_Documentation.xlsx`: Complete step-by-step documentation for all 10 test cases.
-
-## 17. Jenkins Pipeline (`Jenkinsfile`)
-Declarative 8-stage Jenkinsfile (`Checkout`, `Environment Setup`, `Selenium Build`, `Selenium Automation`, `Cypress Automation`, `JMeter Performance Testing`, `Publish Reports and Artifacts`, `Final Build Status`).
-- **Required Jenkins Plugins:** `Pipeline`, `Git`, `JUnit` (built-in / standard), `Timestamper` (optional if `timestamps()` option is used).
-- Ensures any suite failure marks the overall build as `FAILURE` while still archiving all reports and artifacts via `post { always { archiveArtifacts ... } }`.
-- Includes macOS Homebrew `openjdk@21` fallback and `unset ELECTRON_RUN_AS_NODE` in Stage 5 for reliable Cypress execution.
-
-## 18. Installation Instructions
-1. Install **Java 21**, **Maven 3.8+**, **Node.js 20+**, **Google Chrome**, and **Apache JMeter 5.6.3**.
-2. On macOS with Homebrew OpenJDK 21:
-   ```bash
-   export JAVA_HOME=/opt/homebrew/opt/openjdk@21
-   export PATH="$JAVA_HOME/bin:$PATH"
-   ```
-
-## 19. Execution Commands
-### Selenium
+### Selenium (TestNG + POM)
 ```bash
 cd selenium-automation
-mvn clean test
+mvn clean test -Dheadless=true
+# Optional elevated staff tests after provisioning custom claims:
+# FMF_MANAGER_EMAIL=... FMF_MANAGER_PASSWORD=... FMF_TECH_EMAIL=... FMF_TECH_PASSWORD=... mvn clean test -Dheadless=true
 ```
-*(Runs with a visible Chrome browser window by default so you can watch the test steps live. Use `mvn clean test -Dheadless=true` for headless CI execution.)*
 
 ### Cypress
 ```bash
 cd cypress-automation
 npm install
-npm test
+npm run cy:run:headless
+# Interactive UI: npm run cy:open | Visible slow-motion Chrome: npm test
 ```
-*(Runs visibly in Chrome via `--headed --browser chrome`. Use `npm run cy:open` for the interactive Cypress Test Runner UI, or `npm run cy:run:headless` / `npx cypress run` for headless execution.)*
 
 ### JMeter (Non-GUI with HTML Dashboards)
 ```bash
-jmeter -n -t jmeter/FixMyFlat_LoadTest.jmx -l jmeter/results/load-results.jtl -e -o jmeter/results/load-report
-jmeter -n -t jmeter/FixMyFlat_StressTest.jmx -l jmeter/results/stress-results.jtl -e -o jmeter/results/stress-report
-jmeter -n -t jmeter/FixMyFlat_SpikeTest.jmx -l jmeter/results/spike-results.jtl -e -o jmeter/results/spike-report
+jmeter -n -t jmeter/FixMyFlat_LoadTest.jmx -j reports/logs/jmeter.log -l jmeter/results/load-results.jtl -e -o jmeter/results/load-report
+jmeter -n -t jmeter/FixMyFlat_StressTest.jmx -j reports/logs/jmeter.log -l jmeter/results/stress-results.jtl -e -o jmeter/results/stress-report
+jmeter -n -t jmeter/FixMyFlat_SpikeTest.jmx -j reports/logs/jmeter.log -l jmeter/results/spike-results.jtl -e -o jmeter/results/spike-report
 ```
 
-## 20. Report Locations
-- **Extent Report:** `reports/extent-reports/FixMyFlat_ExtentReport.html`
-- **Selenium Logs:** `reports/logs/fixmyflat-automation.log`
-- **Selenium Failure Screenshots:** `reports/screenshots/` (plus `documentation/evidence/BUG-001_toast_click_intercepted.png`)
-- **Cypress Results & Screenshots:** `reports/cypress-reports/` and `cypress-automation/cypress/screenshots/`
-- **JMeter Results & HTML Dashboards:** `jmeter/results/` and `reports/jmeter-reports/`
-- **Excel & Markdown QA Docs:** `documentation/`
-
-## 21. Known Limitations
-1. **Client-Side `localStorage` Only:** Data does not synchronize across independent browser sessions; multi-role workflows (`SEL-005`, `SEL-006`) prepare and transition data within an isolated Chrome session.
-2. **Static Hosting Performance Scope:** JMeter tests evaluate Vercel static HTTP asset delivery rather than backend API or database concurrency.
-3. **Jenkins Execution Status:** `jenkins-lts` (`2.580.2`) was configured at `http://localhost:8080` (`FixMyFlat-QA-Pipeline`) and executed across all 8 stages, archiving reports and test results in Jenkins.
-
-## 22. Final Test Execution Summary
-- **Selenium:** **6 / 6 Passed** (`0` Failed, `0` Skipped) against `https://fixmyflat-software.vercel.app/` (`SEL-001` to `SEL-006`, `45.85 s`).
-- **Cypress:** **1 / 1 Passed** (`0` Failed, `0` Skipped) against `https://fixmyflat-software.vercel.app/` (`CYP-001`, `5 s`).
-- **JMeter:** **3 / 3 Passed** (`PERF-001`: 921 samples / 94.90 ms avg / 0% err; `PERF-002`: 4,030 samples / 77.05 ms avg / 0% err; `PERF-003`: 2,627 samples / 53.71 ms avg / 0% err).
-- **Defects Found:** `1` (`BUG-001` – Toast notification overlaps top-right CTA buttons).
+## 11. Known Limitations & Execution Summary
+- **Spark Plan Photo Restriction (`LIM-001`):** Firebase Storage is excluded on the free Spark plan; persistent cloud photo uploads are disabled with a user-friendly notice.
+- **Admin Custom-Claim Provisioning (`LIM-002`):** Browser self-registration cannot assign Manager/Technician/Committee roles; elevated E2E scenarios require Admin SDK-provisioned credentials (`scripts/provision-role.js`) and skip cleanly otherwise.
+- **JMeter Static Scope (`LIM-003`):** HTTP samplers benchmark Firebase Hosting static files only, not Cloud Firestore or Firebase Auth RPCs.
+- **Latest Execution Summary:** Firestore Security Rules **6/6 Passed**, Selenium **4 Passed / 2 Skipped / 0 Failed** (`37.973 s`), Cypress **6 Passed / 2 Pending / 0 Failed** (`56.652 s`), JMeter **3/3 Passed** (`0.00%` errors), Jenkins **Implemented – Execution Pending**, Genuine UI Defect **`BUG-001`** Open with evidence screenshot.

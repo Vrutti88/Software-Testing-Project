@@ -31,6 +31,8 @@ public class MaintenanceRequestPage extends BasePage {
     private static final By SUCCESS_CARD = By.cssSelector("[data-testid='request-success-card']");
     private static final By CREATED_REQUEST_ID = By.cssSelector("[data-testid='created-request-id']");
     private static final By RETURN_DASHBOARD_BTN = By.id("btn-return-home");
+    private static final By PHOTO_UNAVAILABLE_BOX = By.cssSelector("[data-testid='photo-upload-unavailable']");
+    private static final By PHOTO_FILE_INPUT = By.id("file-photo-input");
 
     public MaintenanceRequestPage(WebDriver driver) {
         super(driver);
@@ -46,6 +48,12 @@ public class MaintenanceRequestPage extends BasePage {
                 && isElementVisible(SUBMIT_BTN)
                 && waitForVisible(SUBMIT_BTN).isEnabled()
                 && waitForVisible(TITLE_INPUT).isEnabled();
+    }
+
+    public boolean isPhotoUploadUnavailableNoticeDisplayed() {
+        return isElementVisible(PHOTO_UNAVAILABLE_BOX)
+                && getText(PHOTO_UNAVAILABLE_BOX).contains("Photo uploads are currently unavailable")
+                && !driver.findElement(PHOTO_FILE_INPUT).isEnabled();
     }
 
     public void selectCategory(String category) {
@@ -129,6 +137,7 @@ public class MaintenanceRequestPage extends BasePage {
 
     public boolean isSuccessCardDisplayed() {
         waitForVisible(SUCCESS_CARD);
+        waitForCloudSync();
         return isElementVisible(SUCCESS_CARD);
     }
 

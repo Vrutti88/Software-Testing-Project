@@ -60,15 +60,35 @@ public class ManagerDashboardPage extends BasePage {
         new Select(selectEl).selectByValue(technicianId);
     }
 
+    public void selectTechnicianByName(String technicianName) {
+        LoggerUtility.info(ManagerDashboardPage.class, "Selecting technician by name: " + technicianName);
+        WebElement selectEl = waitForVisible(ASSIGN_TECH_SELECT);
+        Select select = new Select(selectEl);
+        for (WebElement option : select.getOptions()) {
+            if (option.getText().contains(technicianName)) {
+                select.selectByValue(option.getAttribute("value"));
+                return;
+            }
+        }
+        throw new IllegalStateException("Technician option not found in dropdown: " + technicianName);
+    }
+
     public void confirmTechnicianAssignment() {
         LoggerUtility.info(ManagerDashboardPage.class, "Confirming technician assignment.");
         click(CONFIRM_ASSIGN_BTN);
         waitForInvisible(MODAL_BACKDROP);
+        waitForCloudSync();
     }
 
     public void assignTechnicianToRequest(String requestId, String technicianId) {
         openAssignModalForRequest(requestId);
         selectTechnicianById(technicianId);
+        confirmTechnicianAssignment();
+    }
+
+    public void assignTechnicianToRequestByName(String requestId, String technicianName) {
+        openAssignModalForRequest(requestId);
+        selectTechnicianByName(technicianName);
         confirmTechnicianAssignment();
     }
 

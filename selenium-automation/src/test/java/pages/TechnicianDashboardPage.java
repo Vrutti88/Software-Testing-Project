@@ -58,12 +58,14 @@ public class TechnicianDashboardPage extends BasePage {
         LoggerUtility.info(TechnicianDashboardPage.class, "Updating request status: Assigned -> Accepted.");
         click(ACCEPT_BTN);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(DETAIL_STATUS_BADGE, "Accepted"));
+        waitForCloudSync();
     }
 
     public void startWork() {
         LoggerUtility.info(TechnicianDashboardPage.class, "Updating request status: Accepted -> In Progress.");
         click(START_BTN);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(DETAIL_STATUS_BADGE, "In Progress"));
+        waitForCloudSync();
     }
 
     public void markCompleted() {
@@ -72,6 +74,7 @@ public class TechnicianDashboardPage extends BasePage {
         click(CONFIRM_COMPLETE_BTN);
         waitForInvisible(MODAL_BACKDROP);
         wait.until(ExpectedConditions.textToBePresentInElementLocated(DETAIL_STATUS_BADGE, "Completed"));
+        waitForCloudSync();
     }
 
     public void returnToWorkspace() {

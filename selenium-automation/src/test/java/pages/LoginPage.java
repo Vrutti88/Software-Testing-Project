@@ -3,19 +3,36 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 import utilities.LoggerUtility;
 
 /**
- * Page Object representing the FixMyFlat Welcome, Demo Login, and Role Selection screen.
+ * Page Object representing the FixMyFlat Firebase Authentication (Sign In / Create Account) screen.
  */
 public class LoginPage extends BasePage {
 
     private static final By LOGIN_SCREEN = By.id("login-screen-view");
-    private static final By LOGIN_FORM = By.id("login-demo-form");
-    private static final By CONTACT_INPUT = By.id("login-contact");
-    private static final By CONTACT_ERROR = By.id("login-contact-error");
-    private static final By ROLE_ERROR = By.id("login-role-error");
+    private static final By BACKEND_BANNER = By.cssSelector("[data-testid='auth-backend-banner']");
+    private static final By SIGNIN_TAB = By.id("tab-signin");
+    private static final By SIGNUP_TAB = By.id("tab-signup");
+
+    private static final By LOGIN_AUTH_FORM = By.id("login-auth-form");
+    private static final By LOGIN_EMAIL_INPUT = By.id("login-email");
+    private static final By LOGIN_PASSWORD_INPUT = By.id("login-password");
     private static final By LOGIN_SUBMIT_BTN = By.id("btn-login-submit");
+    private static final By LOGIN_EMAIL_ERROR = By.id("login-email-error");
+    private static final By LOGIN_PASSWORD_ERROR = By.id("login-password-error");
+    private static final By AUTH_SERVER_ERROR = By.id("auth-server-error");
+
+    private static final By SIGNUP_AUTH_FORM = By.id("signup-auth-form");
+    private static final By SIGNUP_NAME_INPUT = By.id("signup-name");
+    private static final By SIGNUP_EMAIL_INPUT = By.id("signup-email");
+    private static final By SIGNUP_PASSWORD_INPUT = By.id("signup-password");
+    private static final By SIGNUP_FLAT_INPUT = By.id("signup-flat");
+    private static final By SIGNUP_TOWER_INPUT = By.id("signup-tower");
+    private static final By SIGNUP_SPECIALTY_SELECT = By.id("signup-specialty");
+    private static final By SIGNUP_SUBMIT_BTN = By.id("btn-signup-submit");
+    private static final By SIGNUP_ROLE_POLICY = By.cssSelector("[data-testid='signup-role-policy']");
 
     private static final By APP_MAIN_LAYOUT = By.id("app-main-layout");
     private static final By SIDEBAR_USER_ROLE = By.cssSelector(".sidebar-user-card .current-user-role");
@@ -28,20 +45,50 @@ public class LoginPage extends BasePage {
     public void openApplication(String url) {
         LoggerUtility.info(LoginPage.class, "Opening FixMyFlat application URL: " + url);
         driver.get(url);
-        waitForVisible(LOGIN_FORM);
+        waitForVisible(LOGIN_AUTH_FORM);
     }
 
     public boolean isLoginScreenDisplayed() {
         WebElement loginSection = waitForVisible(LOGIN_SCREEN);
         String classes = loginSection.getAttribute("class");
         boolean notHidden = classes == null || !classes.contains("hidden");
-        return notHidden && isElementVisible(LOGIN_FORM);
+        return notHidden && (isElementVisible(LOGIN_AUTH_FORM) || isElementVisible(SIGNUP_AUTH_FORM));
+    }
+
+    public String getBackendBannerText() {
+        return getText(BACKEND_BANNER);
+    }
+
+    public boolean isSignupRolePolicyDisplayed() {
+        openSignUpTab();
+        return isElementVisible(SIGNUP_ROLE_POLICY);
+    }
+
+    public boolean areElevatedRolesBlockedInSignup() {
+        openSignUpTab();
+        return !isElementVisible(By.id("role-option-manager"))
+                && !isElementVisible(By.id("role-option-technician"))
+                && !isElementVisible(By.id("role-option-committee"));
+    }
+
+    public void openSignInTab() {
+        if (!isElementVisible(LOGIN_AUTH_FORM)) {
+            click(SIGNIN_TAB);
+            waitForVisible(LOGIN_AUTH_FORM);
+        }
+    }
+
+    public void openSignUpTab() {
+        if (!isElementVisible(SIGNUP_AUTH_FORM)) {
+            click(SIGNUP_TAB);
+            waitForVisible(SIGNUP_AUTH_FORM);
+        }
     }
 
     public void selectRole(String roleKey) {
-        LoggerUtility.info(LoginPage.class, "Selecting demo role: " + roleKey);
-        By roleOption = By.id("role-option-" + roleKey);
-        click(roleOption);
+        LoggerUtility.info(LoginPage.class, "Selecting account role on Create Account tab: " + roleKey);
+        openSignUpTab();
+        click(By.id("role-option-" + roleKey));
     }
 
     public boolean isRoleSelected(String roleKey) {
@@ -49,28 +96,44 @@ public class LoginPage extends BasePage {
         return driver.findElement(radio).isSelected();
     }
 
-    public String getContactValue() {
-        return waitForVisible(CONTACT_INPUT).getAttribute("value");
-    }
-
-    public void enterContact(String contact) {
-        clearAndType(CONTACT_INPUT, contact);
+    public void enterSignInCredentials(String email, String password) {
+        openSignInTab();
+        clearAndType(LOGIN_EMAIL_INPUT, email);
+        clearAndType(LOGIN_PASSWORD_INPUT, password);
     }
 
     public void clickLoginSubmit() {
-        LoggerUtility.info(LoginPage.class, "Clicking Continue to Dashboard submit button.");
+        LoggerUtility.info(LoginPage.class, "Clicking Sign In submit button.");
         click(LOGIN_SUBMIT_BTN);
     }
 
-    /**
-     * Completes the demo login flow for the specified role key ("resident", "manager", "technician", "committee").
-     */
-    public void loginAsRole(String roleKey) {
-        waitForVisible(LOGIN_FORM);
-        selectRole(roleKey);
+    public void loginWithEmail(String email, String password) {
+        LoggerUtility.info(LoginPage.class, "Signing in with Firebase email account.");
+        enterSignInCredentials(email, password);
         clickLoginSubmit();
         waitForVisible(APP_MAIN_LAYOUT);
-        LoggerUtility.info(LoginPage.class, "Logged in successfully as role: " + roleKey);
+        waitForCloudSync();
+    }
+
+    public void signUpAsRole(String name, String email, String password, String roleKey, String flatOrSpecialty) {
+        LoggerUtility.info(LoginPage.class, "Registering new Firebase account for role: " + roleKey);
+        openSignUpTab();
+        clearAndType(SIGNUP_NAME_INPUT, name);
+        clearAndType(SIGNUP_EMAIL_INPUT, email);
+        clearAndType(SIGNUP_PASSWORD_INPUT, password);
+        selectRole(roleKey);
+
+        if ("resident".equalsIgnoreCase(roleKey) && flatOrSpecialty != null && !flatOrSpecialty.isEmpty()) {
+            clearAndType(SIGNUP_FLAT_INPUT, flatOrSpecialty);
+            clearAndType(SIGNUP_TOWER_INPUT, "Tower A");
+        } else if ("technician".equalsIgnoreCase(roleKey) && flatOrSpecialty != null && !flatOrSpecialty.isEmpty()) {
+            WebElement selectEl = waitForVisible(SIGNUP_SPECIALTY_SELECT);
+            new Select(selectEl).selectByValue(flatOrSpecialty);
+        }
+
+        click(SIGNUP_SUBMIT_BTN);
+        waitForVisible(APP_MAIN_LAYOUT);
+        waitForCloudSync();
     }
 
     public boolean isApplicationShellDisplayed() {
@@ -87,11 +150,15 @@ public class LoginPage extends BasePage {
         return getText(SIDEBAR_USER_NAME);
     }
 
-    public String getContactValidationError() {
-        return isElementVisible(CONTACT_ERROR) ? getText(CONTACT_ERROR) : "";
+    public String getAuthServerError() {
+        return isElementVisible(AUTH_SERVER_ERROR) ? getText(AUTH_SERVER_ERROR) : "";
     }
 
-    public String getRoleValidationError() {
-        return isElementVisible(ROLE_ERROR) ? getText(ROLE_ERROR) : "";
+    public String getLoginEmailError() {
+        return isElementVisible(LOGIN_EMAIL_ERROR) ? getText(LOGIN_EMAIL_ERROR) : "";
+    }
+
+    public String getLoginPasswordError() {
+        return isElementVisible(LOGIN_PASSWORD_ERROR) ? getText(LOGIN_PASSWORD_ERROR) : "";
     }
 }

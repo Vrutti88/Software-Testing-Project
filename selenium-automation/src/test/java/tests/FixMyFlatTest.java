@@ -3,6 +3,7 @@ package tests;
 import base.BaseTest;
 import com.aventstack.extentreports.Status;
 import org.testng.Assert;
+import org.testng.SkipException;
 import org.testng.annotations.Test;
 import pages.LoginPage;
 import pages.MaintenanceRequestPage;
@@ -13,12 +14,22 @@ import utilities.ExtentManager;
 import utilities.LoggerUtility;
 
 /**
- * End-to-End Selenium TestNG Suite covering the 6 mandatory FixMyFlat scenarios (SEL-001 to SEL-006).
+ * End-to-End Selenium TestNG Suite covering the 6 mandatory FixMyFlat scenarios (SEL-001 to SEL-006)
+ * against the Firebase Authentication + Cloud Firestore application under least-privilege security rules.
+ *
+ * Elevated-role workflows (SEL-005 Manager, SEL-006 Technician) require pre-provisioned Custom Claim
+ * accounts via environment variables or Maven properties (never hardcoded in source):
+ *   FMF_MANAGER_EMAIL / FMF_MANAGER_PASSWORD  (-Dmanager.email=... -Dmanager.password=...)
+ *   FMF_TECH_EMAIL    / FMF_TECH_PASSWORD     (-Dtech.email=...    -Dtech.password=...)
  */
 public class FixMyFlatTest extends BaseTest {
 
-    private static final String TECH_RAHUL_VERMA_ID = "TECH-1";
-    private static final String TECH_RAHUL_VERMA_NAME = "Rahul Verma";
+    private static final String RUN_ID = String.valueOf(System.currentTimeMillis());
+    private static final String RES_NAME = "QA Resident";
+    private static final String RES_EMAIL = "fmf.res." + RUN_ID + "@example.com";
+    private static final String RES_PASS = "FixMyFlat#" + RUN_ID.substring(Math.max(0, RUN_ID.length() - 6));
+
+    private static boolean residentCreated = false;
 
     private void logStep(String message) {
         LoggerUtility.info(FixMyFlatTest.class, message);
@@ -27,12 +38,29 @@ public class FixMyFlatTest extends BaseTest {
         }
     }
 
+    private String resolveConfig(String sysProp, String envVar) {
+        String val = System.getProperty(sysProp);
+        if (val == null || val.trim().isEmpty()) {
+            val = System.getenv(envVar);
+        }
+        return val != null ? val.trim() : "";
+    }
+
+    private void ensureResidentLoggedIn(LoginPage loginPage) {
+        if (!residentCreated) {
+            loginPage.signUpAsRole(RES_NAME, RES_EMAIL, RES_PASS, "resident", "A-1204");
+            residentCreated = true;
+        } else {
+            loginPage.loginWithEmail(RES_EMAIL, RES_PASS);
+        }
+    }
+
     /**
      * Reusable helper to create a unique Resident maintenance request for downstream tests.
      */
     private String prepareUniqueMaintenanceRequest(String category, String titlePrefix) {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginAsRole("resident");
+        ensureResidentLoggedIn(loginPage);
 
         ResidentDashboardPage residentDashboard = new ResidentDashboardPage(driver);
         Assert.assertTrue(residentDashboard.isResidentDashboardDisplayed(),
@@ -44,7 +72,7 @@ public class FixMyFlatTest extends BaseTest {
                 category,
                 uniqueTitle,
                 "A-1204",
-                "Automated test maintenance request created for workflow verification.",
+                "Automated test maintenance request created for Cloud Firestore workflow verification.",
                 "Normal"
         );
         requestPage.clickSubmit();
@@ -57,29 +85,26 @@ public class FixMyFlatTest extends BaseTest {
         return requestId;
     }
 
-    @Test(priority = 1, description = "SEL-001: Verify User Login using FixMyFlat demo role-selection mechanism")
+    @Test(priority = 1, description = "SEL-001: Verify User Login using Firebase Email/Password Authentication")
     public void SEL_001_verifyUserLogin() {
         LoginPage loginPage = new LoginPage(driver);
 
-        logStep("Verifying FixMyFlat login and role-selection screen is displayed.");
+        logStep("Verifying FixMyFlat authentication screen and Firebase Cloud connection banner.");
         Assert.assertTrue(loginPage.isLoginScreenDisplayed(),
-                "Login / demo role-selection screen should be visible on initial load.");
+                "Authentication screen should be visible on initial load.");
+        Assert.assertTrue(loginPage.getBackendBannerText().contains("Firebase Cloud Connected"),
+                "Backend status banner should confirm Firebase Cloud Connected.");
 
-        logStep("Selecting Resident demo role and verifying pre-filled demo contact.");
-        loginPage.selectRole("resident");
-        Assert.assertTrue(loginPage.isRoleSelected("resident"),
-                "Resident role radio button should be selected.");
-        Assert.assertFalse(loginPage.getContactValue().isEmpty(),
-                "Demo contact identifier should be populated for the selected role.");
-
-        logStep("Submitting demo login form.");
-        loginPage.clickLoginSubmit();
+        logStep("Registering Resident account and verifying Email/Password Sign In.");
+        ensureResidentLoggedIn(loginPage);
+        loginPage.logout();
+        loginPage.loginWithEmail(RES_EMAIL, RES_PASS);
 
         Assert.assertTrue(loginPage.isApplicationShellDisplayed(),
-                "Main application layout should appear after login.");
+                "Main application layout should appear after Firebase Sign In.");
         Assert.assertEquals(loginPage.getLoggedInUserRoleText(), "Resident",
                 "Sidebar should display Resident as the active role.");
-        Assert.assertTrue(loginPage.getLatestToastMessage().contains("Signed in as"),
+        Assert.assertTrue(loginPage.waitForToastMessageContaining("Signed in as").contains("Signed in as"),
                 "Sign-in confirmation toast should appear.");
 
         ResidentDashboardPage residentDashboard = new ResidentDashboardPage(driver);
@@ -87,34 +112,47 @@ public class FixMyFlatTest extends BaseTest {
                 "Resident landing dashboard should be rendered after login.");
     }
 
-    @Test(priority = 2, description = "SEL-002: Verify Resident Role Selection opens Resident Dashboard and isolates other roles")
+    @Test(priority = 2, description = "SEL-002: Verify Resident Role Selection, privilege-escalation guard, and dashboard isolation")
     public void SEL_002_verifyResidentRoleSelection() {
         LoginPage loginPage = new LoginPage(driver);
         Assert.assertTrue(loginPage.isLoginScreenDisplayed(),
-                "Login screen must be visible before selecting a role.");
+                "Authentication screen must be visible before selecting a role.");
 
-        logStep("Selecting Resident role and logging in.");
-        loginPage.loginAsRole("resident");
+        logStep("Verifying public Create Account restricts registration to Resident role only.");
+        loginPage.selectRole("resident");
+        Assert.assertTrue(loginPage.isRoleSelected("resident"),
+                "Resident role radio button should be selected.");
+        Assert.assertTrue(loginPage.isSignupRolePolicyDisplayed(),
+                "Public sign-up policy message restricting self-registration to Resident must be visible.");
+        Assert.assertTrue(loginPage.areElevatedRolesBlockedInSignup(),
+                "Elevated Manager, Technician, and Committee roles must NOT be available in public sign-up.");
+
+        logStep("Signing in as Resident and verifying dashboard isolation.");
+        loginPage.openSignInTab();
+        ensureResidentLoggedIn(loginPage);
 
         ResidentDashboardPage residentDashboard = new ResidentDashboardPage(driver);
         Assert.assertTrue(residentDashboard.isResidentDashboardDisplayed(),
-                "Resident dashboard should open after selecting Resident.");
+                "Resident dashboard should open after signing in as Resident.");
         Assert.assertTrue(residentDashboard.areResidentNavigationLinksDisplayed(),
                 "Resident-specific sidebar navigation links must be visible.");
         Assert.assertTrue(residentDashboard.isManagerOrTechnicianContentHidden(),
                 "Manager and Technician dashboards and navigation must NOT be displayed for Resident.");
     }
 
-    @Test(priority = 3, description = "SEL-003: Verify Empty Maintenance Request Submission is prevented with validation errors")
+    @Test(priority = 3, description = "SEL-003: Verify Empty Maintenance Request Validation and Spark photo-upload restriction")
     public void SEL_003_verifyEmptyMaintenanceRequestSubmission() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginAsRole("resident");
+        ensureResidentLoggedIn(loginPage);
 
         ResidentDashboardPage residentDashboard = new ResidentDashboardPage(driver);
         int initialRequestCount = residentDashboard.getTotalRequestsStat();
         logStep("Initial Resident total request count: " + initialRequestCount);
 
         MaintenanceRequestPage requestPage = residentDashboard.openNewMaintenanceRequestForm();
+        Assert.assertTrue(requestPage.isPhotoUploadUnavailableNoticeDisplayed(),
+                "Spark photo upload unavailability message must be shown and file upload input disabled.");
+
         logStep("Clearing all mandatory fields and clicking Submit.");
         requestPage.submitEmptyForm();
 
@@ -141,10 +179,10 @@ public class FixMyFlatTest extends BaseTest {
                 "Total request count must remain unchanged when empty submission is rejected.");
     }
 
-    @Test(priority = 4, description = "SEL-004: Verify Maintenance Request Creation and LocalStorage persistence across refresh")
+    @Test(priority = 4, description = "SEL-004: Verify Maintenance Request Creation and Cloud Firestore persistence across refresh")
     public void SEL_004_verifyMaintenanceRequestCreation() {
         LoginPage loginPage = new LoginPage(driver);
-        loginPage.loginAsRole("resident");
+        ensureResidentLoggedIn(loginPage);
 
         ResidentDashboardPage residentDashboard = new ResidentDashboardPage(driver);
         MaintenanceRequestPage requestPage = residentDashboard.openNewMaintenanceRequestForm();
@@ -152,7 +190,7 @@ public class FixMyFlatTest extends BaseTest {
         String uniqueTitle = "Kitchen Pipe Leak SEL004 " + System.currentTimeMillis();
         String description = "Water dripping steadily beneath the kitchen sink trap.";
 
-        logStep("Filling maintenance request form with unique title: " + uniqueTitle);
+        logStep("Filling maintenance request form with unique title (without photo): " + uniqueTitle);
         requestPage.fillRequestForm("Plumbing", uniqueTitle, "A-1204", description, "Normal");
         requestPage.clickSubmit();
 
@@ -173,23 +211,32 @@ public class FixMyFlatTest extends BaseTest {
         Assert.assertEquals(residentDashboard.getRequestCardStatus(createdId), "Created",
                 "New request status must be 'Created'.");
 
-        logStep("Refreshing browser to verify LocalStorage persistence.");
+        logStep("Refreshing browser to verify Cloud Firestore persistence.");
         driver.navigate().refresh();
+        residentDashboard.waitForCloudSync();
         Assert.assertTrue(residentDashboard.isResidentDashboardDisplayed(),
                 "Resident dashboard should reload automatically after refresh.");
         Assert.assertTrue(residentDashboard.isRequestDisplayedInActiveList(createdId),
-                "Request #" + createdId + " must persist in LocalStorage after page refresh.");
+                "Request #" + createdId + " must persist in Cloud Firestore after page refresh.");
     }
 
     @Test(priority = 5, description = "SEL-005: Verify Manager can assign a Technician to a maintenance request")
     public void SEL_005_verifyManagerTechnicianAssignment() {
+        String mgrEmail = resolveConfig("manager.email", "FMF_MANAGER_EMAIL");
+        String mgrPass = resolveConfig("manager.password", "FMF_MANAGER_PASSWORD");
+        if (mgrEmail.isEmpty() || mgrPass.isEmpty()) {
+            logStep("Skipping SEL-005: Elevated Manager credentials (FMF_MANAGER_EMAIL / FMF_MANAGER_PASSWORD) are not configured.");
+            throw new SkipException(
+                    "Provision a trusted Manager account via scripts/provision-role.js and set FMF_MANAGER_EMAIL / FMF_MANAGER_PASSWORD to run SEL-005.");
+        }
+
         logStep("Preparing a new unassigned maintenance request as Resident.");
         String requestId = prepareUniqueMaintenanceRequest("Plumbing", "SEL005 Pipe Repair");
 
         LoginPage loginPage = new LoginPage(driver);
         loginPage.logout();
-        logStep("Logging in as Facility Manager.");
-        loginPage.loginAsRole("manager");
+        logStep("Signing in as provisioned Facility Manager.");
+        loginPage.loginWithEmail(mgrEmail, mgrPass);
 
         ManagerDashboardPage managerDashboard = new ManagerDashboardPage(driver);
         Assert.assertTrue(managerDashboard.isManagerDashboardDisplayed(),
@@ -200,36 +247,56 @@ public class FixMyFlatTest extends BaseTest {
         Assert.assertTrue(managerDashboard.isRequestVisibleInTable(requestId),
                 "Prepared request #" + requestId + " must be visible in Manager request table.");
 
-        logStep("Assigning Technician " + TECH_RAHUL_VERMA_NAME + " (" + TECH_RAHUL_VERMA_ID + ") to #" + requestId);
-        managerDashboard.assignTechnicianToRequest(requestId, TECH_RAHUL_VERMA_ID);
+        String techName = resolveConfig("tech.name", "FMF_TECH_NAME");
+        if (techName.isEmpty()) {
+            techName = "Rahul Verma";
+        }
+        logStep("Assigning Technician " + techName + " to #" + requestId);
+        managerDashboard.assignTechnicianToRequestByName(requestId, techName);
 
-        Assert.assertTrue(managerDashboard.getLatestToastMessage().contains(TECH_RAHUL_VERMA_NAME),
+        Assert.assertTrue(managerDashboard.getLatestToastMessage().contains(techName),
                 "Assignment confirmation toast should display assigned technician name.");
-        Assert.assertEquals(managerDashboard.getAssignedTechnicianName(requestId), TECH_RAHUL_VERMA_NAME,
+        Assert.assertEquals(managerDashboard.getAssignedTechnicianName(requestId), techName,
                 "Request row must display the assigned technician name.");
         Assert.assertEquals(managerDashboard.getRequestStatus(requestId), "Assigned",
                 "Request status must update to 'Assigned' after assignment.");
     }
 
-    @Test(priority = 6, description = "SEL-006: Verify Technician can update assigned request status and persist after refresh")
+    @Test(priority = 6, description = "SEL-006: Verify Technician can update assigned request status and persist in Cloud Firestore")
     public void SEL_006_verifyTechnicianStatusUpdate() {
-        logStep("Preparing and assigning request to Technician " + TECH_RAHUL_VERMA_NAME);
+        String mgrEmail = resolveConfig("manager.email", "FMF_MANAGER_EMAIL");
+        String mgrPass = resolveConfig("manager.password", "FMF_MANAGER_PASSWORD");
+        String techEmail = resolveConfig("tech.email", "FMF_TECH_EMAIL");
+        String techPass = resolveConfig("tech.password", "FMF_TECH_PASSWORD");
+
+        if (mgrEmail.isEmpty() || mgrPass.isEmpty() || techEmail.isEmpty() || techPass.isEmpty()) {
+            logStep("Skipping SEL-006: Elevated Manager and Technician credentials are not configured.");
+            throw new SkipException(
+                    "Provision trusted Manager and Technician accounts via scripts/provision-role.js and set FMF_MANAGER_* and FMF_TECH_* to run SEL-006.");
+        }
+
+        logStep("Preparing maintenance request as Resident.");
         String requestId = prepareUniqueMaintenanceRequest("Plumbing", "SEL006 Valve Replacement");
 
         LoginPage loginPage = new LoginPage(driver);
         loginPage.logout();
-        loginPage.loginAsRole("manager");
+        loginPage.loginWithEmail(mgrEmail, mgrPass);
+
+        String techName = resolveConfig("tech.name", "FMF_TECH_NAME");
+        if (techName.isEmpty()) {
+            techName = "Rahul Verma";
+        }
 
         ManagerDashboardPage managerDashboard = new ManagerDashboardPage(driver);
         managerDashboard.openRequestManagementScreen();
         managerDashboard.searchRequest(requestId);
-        managerDashboard.assignTechnicianToRequest(requestId, TECH_RAHUL_VERMA_ID);
+        managerDashboard.assignTechnicianToRequestByName(requestId, techName);
         Assert.assertEquals(managerDashboard.getRequestStatus(requestId), "Assigned",
                 "Precondition failed: request should be in Assigned state.");
 
-        logStep("Logging out Manager and logging in as Technician (" + TECH_RAHUL_VERMA_NAME + ").");
+        logStep("Logging out Manager and signing in as provisioned Technician.");
         loginPage.logout();
-        loginPage.loginAsRole("technician");
+        loginPage.loginWithEmail(techEmail, techPass);
 
         TechnicianDashboardPage techDashboard = new TechnicianDashboardPage(driver);
         Assert.assertTrue(techDashboard.isTechnicianDashboardDisplayed(),
@@ -254,13 +321,14 @@ public class FixMyFlatTest extends BaseTest {
         Assert.assertEquals(techDashboard.getDetailStatus(), "Completed",
                 "Status should transition to 'Completed'.");
 
-        logStep("Refreshing application to verify updated status persistence.");
+        logStep("Refreshing application to verify updated status persistence in Cloud Firestore.");
         driver.navigate().refresh();
+        techDashboard.waitForCloudSync();
         Assert.assertTrue(techDashboard.isTechnicianDashboardDisplayed(),
                 "Technician dashboard should reload after refresh.");
         Assert.assertTrue(techDashboard.isAssignedRequestVisible(requestId),
                 "Completed request #" + requestId + " should remain visible in Technician open queue until Manager closure.");
         Assert.assertEquals(techDashboard.getCardStatus(requestId), "Completed",
-                "Updated 'Completed' status must persist after page refresh.");
+                "Updated 'Completed' status must persist in Cloud Firestore after page refresh.");
     }
 }

@@ -2,7 +2,7 @@ const { defineConfig } = require("cypress");
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: "https://fixmyflat-software.vercel.app",
+    baseUrl: "https://fixmyflat-76a9a.web.app",
     specPattern: "cypress/e2e/**/*.cy.js",
     supportFile: "cypress/support/e2e.js",
     fixturesFolder: "cypress/fixtures",

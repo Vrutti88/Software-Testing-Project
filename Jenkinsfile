@@ -7,20 +7,21 @@ pipeline {
         disableConcurrentBuilds()
     }
 
-    environment {
-        APP_URL = "${params.APP_URL ?: 'https://fixmyflat-software.vercel.app/'}"
-        SELENIUM_HEADLESS = 'true'
-        JMETER_BIN = "${env.JMETER_HOME ? env.JMETER_HOME + '/bin/jmeter' : 'jmeter'}"
-        SELENIUM_STATUS = 'NOT_RUN'
-        CYPRESS_STATUS = 'NOT_RUN'
-        JMETER_STATUS = 'NOT_RUN'
-    }
-
     parameters {
         string(
             name: 'APP_URL',
-            defaultValue: 'https://fixmyflat-software.vercel.app/',
-            description: 'Deployed FixMyFlat Vercel Application URL under test'
+            defaultValue: 'https://fixmyflat-76a9a.web.app/',
+            description: 'Deployed FixMyFlat Firebase Hosting Application URL under test'
+        )
+        booleanParam(
+            name: 'RUN_JMETER',
+            defaultValue: true,
+            description: 'Execute conservative JMeter static-asset performance plans against Firebase Hosting'
+        )
+        booleanParam(
+            name: 'USE_STAFF_CREDENTIALS',
+            defaultValue: false,
+            description: 'Bind Jenkins credentials (fmf-manager-creds, fmf-tech-creds) to execute SEL-005/006 and CYP-006/007'
         )
         string(
             name: 'LOAD_THREADS',
@@ -34,13 +35,22 @@ pipeline {
         )
     }
 
+    environment {
+        APP_URL = "${params.APP_URL ?: 'https://fixmyflat-76a9a.web.app/'}"
+        SELENIUM_HEADLESS = 'true'
+        JMETER_BIN = "${env.JMETER_HOME ? env.JMETER_HOME + '/bin/jmeter' : 'jmeter'}"
+        SELENIUM_STATUS = 'NOT_RUN'
+        CYPRESS_STATUS = 'NOT_RUN'
+        JMETER_STATUS = 'NOT_RUN'
+    }
+
     stages {
         stage('Stage 1: Checkout') {
             steps {
                 checkout scm
                 sh '''
+                    set -e
                     echo "Workspace: $(pwd)"
-                    ls -la
                     test -d selenium-automation
                     test -d cypress-automation
                     test -d jmeter
@@ -53,24 +63,46 @@ pipeline {
             steps {
                 sh '''
                     set -e
-                    [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
-                    if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
-                        export JAVA_HOME=/opt/homebrew/opt/openjdk@21
-                        export PATH="$JAVA_HOME/bin:$PATH"
+                    for dir in /usr/local/bin /opt/homebrew/bin; do
+                        [ -d "$dir" ] && export PATH="$dir:$PATH"
+                    done
+
+                    if [ -z "${JAVA_HOME:-}" ] || [ ! -x "${JAVA_HOME}/bin/java" ]; then
+                        for candidate in /opt/homebrew/opt/openjdk@21 /usr/lib/jvm/java-21-openjdk-amd64 /usr/lib/jvm/temurin-21-jdk; do
+                            if [ -x "$candidate/bin/java" ]; then
+                                export JAVA_HOME="$candidate"
+                                export PATH="$JAVA_HOME/bin:$PATH"
+                                break
+                            fi
+                        done
                     fi
+
+                    CHROME_FOUND=""
+                    for browser in google-chrome chromium chromium-browser chrome; do
+                        if command -v "$browser" >/dev/null 2>&1; then
+                            CHROME_FOUND="$(command -v "$browser")"
+                            break
+                        fi
+                    done
+                    if [ -z "$CHROME_FOUND" ] && [ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]; then
+                        CHROME_FOUND="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+                    fi
+
                     echo "=== Verifying Build & Test Tools ==="
                     java -version
                     mvn -version
                     node -v
                     npm -v
-                    if command -v google-chrome >/dev/null 2>&1; then
-                        google-chrome --version
-                    elif [ -x "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" ]; then
-                        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --version
+                    if [ -n "$CHROME_FOUND" ]; then
+                        "$CHROME_FOUND" --version
                     else
-                        echo "WARNING: Chrome binary not found on standard PATH"
+                        echo "WARNING: Chrome/Chromium binary not detected on standard PATH (set CHROME_BIN if custom)"
                     fi
-                    ${JMETER_BIN} --version
+                    if command -v "${JMETER_BIN}" >/dev/null 2>&1 || [ -x "${JMETER_BIN}" ]; then
+                        "${JMETER_BIN}" --version
+                    else
+                        echo "WARNING: JMeter not found on PATH / JMETER_HOME"
+                    fi
                 '''
             }
         }
@@ -79,9 +111,12 @@ pipeline {
             steps {
                 dir('selenium-automation') {
                     sh '''
-                        [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
-                        if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
-                            export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+                        set -e
+                        for dir in /usr/local/bin /opt/homebrew/bin; do
+                            [ -d "$dir" ] && export PATH="$dir:$PATH"
+                        done
+                        if [ -z "${JAVA_HOME:-}" ] && [ -x "/opt/homebrew/opt/openjdk@21/bin/java" ]; then
+                            export JAVA_HOME="/opt/homebrew/opt/openjdk@21"
                             export PATH="$JAVA_HOME/bin:$PATH"
                         fi
                         mvn -B test-compile dependency:resolve
@@ -94,15 +129,32 @@ pipeline {
             steps {
                 script {
                     try {
-                        dir('selenium-automation') {
-                            sh """
-                                [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:\$PATH"
-                                if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
-                                    export JAVA_HOME=/opt/homebrew/opt/openjdk@21
-                                    export PATH="\$JAVA_HOME/bin:\$PATH"
-                                fi
-                                mvn -B clean test -Dapp.url=${APP_URL} -Dheadless=${SELENIUM_HEADLESS}
-                            """
+                        def runMavenTests = {
+                            dir('selenium-automation') {
+                                sh '''
+                                    set -eu
+                                    for dir in /usr/local/bin /opt/homebrew/bin; do
+                                        [ -d "$dir" ] && export PATH="$dir:$PATH"
+                                    done
+                                    if [ -z "${JAVA_HOME:-}" ] && [ -x "/opt/homebrew/opt/openjdk@21/bin/java" ]; then
+                                        export JAVA_HOME="/opt/homebrew/opt/openjdk@21"
+                                        export PATH="$JAVA_HOME/bin:$PATH"
+                                    fi
+                                    set +x
+                                    mvn -B clean test -Dapp.url="${APP_URL}" -Dheadless="${SELENIUM_HEADLESS}"
+                                '''
+                            }
+                        }
+
+                        if (params.USE_STAFF_CREDENTIALS) {
+                            withCredentials([
+                                usernamePassword(credentialsId: 'fmf-manager-creds', usernameVariable: 'FMF_MANAGER_EMAIL', passwordVariable: 'FMF_MANAGER_PASSWORD'),
+                                usernamePassword(credentialsId: 'fmf-tech-creds', usernameVariable: 'FMF_TECH_EMAIL', passwordVariable: 'FMF_TECH_PASSWORD')
+                            ]) {
+                                runMavenTests()
+                            }
+                        } else {
+                            runMavenTests()
                         }
                         env.SELENIUM_STATUS = 'PASSED'
                     } catch (err) {
@@ -118,18 +170,39 @@ pipeline {
             steps {
                 script {
                     try {
-                        dir('cypress-automation') {
-                            sh '''
-                                [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
-                                unset ELECTRON_RUN_AS_NODE
-                                if [ -f package-lock.json ]; then
-                                    npm ci
-                                else
-                                    npm install
-                                fi
-                                rm -f ../reports/cypress-reports/cypress-junit-*.xml
-                                CYPRESS_baseUrl="${APP_URL}" npx cypress run --env slowMoDelayMs=0 --reporter junit --reporter-options "mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
-                            '''
+                        def runCypressTests = {
+                            dir('cypress-automation') {
+                                sh '''
+                                    set -eu
+                                    for dir in /usr/local/bin /opt/homebrew/bin; do
+                                        [ -d "$dir" ] && export PATH="$dir:$PATH"
+                                    done
+                                    unset ELECTRON_RUN_AS_NODE
+                                    if [ -f package-lock.json ]; then
+                                        npm ci
+                                    else
+                                        npm install
+                                    fi
+                                    rm -f ../reports/cypress-reports/cypress-junit-*.xml
+                                    set +x
+                                    [ -n "${FMF_MANAGER_EMAIL:-}" ] && export CYPRESS_FMF_MANAGER_EMAIL="${FMF_MANAGER_EMAIL}"
+                                    [ -n "${FMF_MANAGER_PASSWORD:-}" ] && export CYPRESS_FMF_MANAGER_PASSWORD="${FMF_MANAGER_PASSWORD}"
+                                    [ -n "${FMF_TECH_EMAIL:-}" ] && export CYPRESS_FMF_TECH_EMAIL="${FMF_TECH_EMAIL}"
+                                    [ -n "${FMF_TECH_PASSWORD:-}" ] && export CYPRESS_FMF_TECH_PASSWORD="${FMF_TECH_PASSWORD}"
+                                    CYPRESS_baseUrl="${APP_URL}" npx cypress run --env slowMoDelayMs=0 --reporter junit --reporter-options "mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
+                                '''
+                            }
+                        }
+
+                        if (params.USE_STAFF_CREDENTIALS) {
+                            withCredentials([
+                                usernamePassword(credentialsId: 'fmf-manager-creds', usernameVariable: 'FMF_MANAGER_EMAIL', passwordVariable: 'FMF_MANAGER_PASSWORD'),
+                                usernamePassword(credentialsId: 'fmf-tech-creds', usernameVariable: 'FMF_TECH_EMAIL', passwordVariable: 'FMF_TECH_PASSWORD')
+                            ]) {
+                                runCypressTests()
+                            }
+                        } else {
+                            runCypressTests()
                         }
                         env.CYPRESS_STATUS = 'PASSED'
                     } catch (err) {
@@ -144,38 +217,43 @@ pipeline {
         stage('Stage 6: JMeter Performance Testing') {
             steps {
                 script {
+                    if (!params.RUN_JMETER) {
+                        env.JMETER_STATUS = 'SKIPPED'
+                        echo 'JMeter execution skipped because RUN_JMETER=false.'
+                        return
+                    }
                     try {
                         sh '''
                             set -e
-                            [ -d /opt/homebrew/bin ] && export PATH="/opt/homebrew/bin:$PATH"
-                            if ! java -version >/dev/null 2>&1 && [ -d /opt/homebrew/opt/openjdk@21/bin ]; then
-                                export JAVA_HOME=/opt/homebrew/opt/openjdk@21
+                            for dir in /usr/local/bin /opt/homebrew/bin; do
+                                [ -d "$dir" ] && export PATH="$dir:$PATH"
+                            done
+                            if [ -z "${JAVA_HOME:-}" ] && [ -x "/opt/homebrew/opt/openjdk@21/bin/java" ]; then
+                                export JAVA_HOME="/opt/homebrew/opt/openjdk@21"
                                 export PATH="$JAVA_HOME/bin:$PATH"
                             fi
                             rm -rf jmeter/results/load-report jmeter/results/stress-report jmeter/results/spike-report
                             rm -f jmeter/results/load-results.jtl jmeter/results/stress-results.jtl jmeter/results/spike-results.jtl
-                            mkdir -p jmeter/results reports/jmeter-reports reports/logs
+                            mkdir -p jmeter/results reports/logs
 
-                            echo "=== Executing PERF-001: Load Test ==="
-                            ${JMETER_BIN} -n -t jmeter/FixMyFlat_LoadTest.jmx \
+                            echo "=== Executing PERF-001: Load Test (Static Firebase Hosting Assets) ==="
+                            "${JMETER_BIN}" -n -t jmeter/FixMyFlat_LoadTest.jmx \
                                 -j reports/logs/jmeter.log \
-                                -Jload_threads=${LOAD_THREADS} -Jload_duration=${LOAD_DURATION} \
+                                -Jload_threads="${LOAD_THREADS}" -Jload_duration="${LOAD_DURATION}" \
                                 -l jmeter/results/load-results.jtl \
                                 -e -o jmeter/results/load-report
 
                             echo "=== Executing PERF-002: Stress Test ==="
-                            ${JMETER_BIN} -n -t jmeter/FixMyFlat_StressTest.jmx \
+                            "${JMETER_BIN}" -n -t jmeter/FixMyFlat_StressTest.jmx \
                                 -j reports/logs/jmeter.log \
                                 -l jmeter/results/stress-results.jtl \
                                 -e -o jmeter/results/stress-report
 
                             echo "=== Executing PERF-003: Spike Test ==="
-                            ${JMETER_BIN} -n -t jmeter/FixMyFlat_SpikeTest.jmx \
+                            "${JMETER_BIN}" -n -t jmeter/FixMyFlat_SpikeTest.jmx \
                                 -j reports/logs/jmeter.log \
                                 -l jmeter/results/spike-results.jtl \
                                 -e -o jmeter/results/spike-report
-
-                            cp -R jmeter/results/* reports/jmeter-reports/
                         '''
                         env.JMETER_STATUS = 'PASSED'
                     } catch (err) {
@@ -217,8 +295,8 @@ pipeline {
     }
 
     post {
-        always {
-            archiveArtifacts artifacts: 'reports/**/*,cypress-automation/cypress/screenshots/**/*,jmeter/results/**/*,documentation/**/*', allowEmptyArchive: true
+        failure {
+            archiveArtifacts artifacts: 'reports/screenshots/**/*,cypress-automation/cypress/screenshots/**/*,reports/logs/**/*', allowEmptyArchive: true
         }
     }
 }

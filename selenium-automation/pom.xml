@@ -17,7 +17,7 @@
         <testng.version>7.11.0</testng.version>
         <extentreports.version>5.1.2</extentreports.version>
         <log4j.version>2.25.2</log4j.version>
-        <app.url>https://fixmyflat-software.vercel.app/</app.url>
+        <app.url>https://fixmyflat-76a9a.web.app/</app.url>
         <headless>false</headless>
     </properties>
 
