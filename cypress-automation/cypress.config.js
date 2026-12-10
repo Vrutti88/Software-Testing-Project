@@ -14,6 +14,9 @@ module.exports = defineConfig({
     viewportHeight: 900,
     defaultCommandTimeout: 10000,
     pageLoadTimeout: 30000,
+    env: {
+      slowMoDelayMs: 800,
+    },
     setupNodeEvents(on, config) {
       // Node event listeners can be registered here if needed
       return config;

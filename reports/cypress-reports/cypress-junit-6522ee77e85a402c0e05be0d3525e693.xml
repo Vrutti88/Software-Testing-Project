@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="17.547" tests="1" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-10T12:16:18" tests="0" file="cypress/e2e/maintenance-request.cy.js" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="FixMyFlat - Maintenance Request Validation" timestamp="2026-12-10T12:16:18" tests="1" time="17.546" failures="0">
+    <testcase name="FixMyFlat - Maintenance Request Validation CYP-001: Verify Empty Maintenance Request Submission is rejected with validation messages" time="17.522" classname="CYP-001: Verify Empty Maintenance Request Submission is rejected with validation messages">
+    </testcase>
+  </testsuite>
+</testsuites>

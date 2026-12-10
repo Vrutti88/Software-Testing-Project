@@ -998,3 +998,116 @@ Session ID: 79d9bd64ba579e868e00af58326d8488
 2026-12-08 00:10:32.847 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
 2026-12-08 00:10:33.041 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
 2026-12-08 00:10:33.041 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.
+2026-12-10 17:43:41.557 [main] INFO  utilities.ExtentManager - Initialized ExtentReports at: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/reports/extent-reports/FixMyFlat_ExtentReport.html
+2026-12-10 17:43:41.558 [main] INFO  base.BaseTest - Starting FixMyFlat Selenium Suite against URL: https://fixmyflat-software.vercel.app/
+2026-12-10 17:43:41.567 [main] INFO  base.BaseTest - ===== Starting Test: SEL_001_verifyUserLogin =====
+2026-12-10 17:43:41.569 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-10 17:43:48.256 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-10 17:43:49.607 [main] INFO  tests.FixMyFlatTest - Verifying FixMyFlat login and role-selection screen is displayed.
+2026-12-10 17:43:49.650 [main] INFO  tests.FixMyFlatTest - Selecting Resident demo role and verifying pre-filled demo contact.
+2026-12-10 17:43:49.650 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-10 17:43:49.819 [main] INFO  tests.FixMyFlatTest - Submitting demo login form.
+2026-12-10 17:43:49.819 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:43:50.528 [main] INFO  base.BaseTest - PASSED: SEL_001_verifyUserLogin
+2026-12-10 17:43:50.653 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_001_verifyUserLogin
+2026-12-10 17:43:50.653 [main] INFO  base.BaseTest - ===== Finished Test: SEL_001_verifyUserLogin =====
+2026-12-10 17:43:50.655 [main] INFO  base.BaseTest - ===== Starting Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-10 17:43:50.655 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-10 17:43:52.098 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-10 17:43:54.310 [main] INFO  tests.FixMyFlatTest - Selecting Resident role and logging in.
+2026-12-10 17:43:54.317 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-10 17:43:54.353 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:43:54.411 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-10 17:43:54.493 [main] INFO  base.BaseTest - PASSED: SEL_002_verifyResidentRoleSelection
+2026-12-10 17:43:54.593 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_002_verifyResidentRoleSelection
+2026-12-10 17:43:54.594 [main] INFO  base.BaseTest - ===== Finished Test: SEL_002_verifyResidentRoleSelection =====
+2026-12-10 17:43:54.595 [main] INFO  base.BaseTest - ===== Starting Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-10 17:43:54.595 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-10 17:43:55.564 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-10 17:43:56.676 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-10 17:43:56.713 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:43:56.765 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-10 17:43:56.783 [main] INFO  tests.FixMyFlatTest - Initial Resident total request count: 5
+2026-12-10 17:43:56.784 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-10 17:44:00.509 [main] INFO  tests.FixMyFlatTest - Clearing all mandatory fields and clicking Submit.
+2026-12-10 17:44:00.510 [main] INFO  pages.MaintenanceRequestPage - Clearing all mandatory maintenance request form fields.
+2026-12-10 17:44:00.588 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-10 17:44:00.818 [main] INFO  tests.FixMyFlatTest - Returning to Resident dashboard to verify no empty request was created.
+2026-12-10 17:44:00.818 [main] INFO  pages.MaintenanceRequestPage - Cancelling maintenance request form.
+2026-12-10 17:44:00.919 [main] INFO  base.BaseTest - PASSED: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-10 17:44:01.024 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_003_verifyEmptyMaintenanceRequestSubmission
+2026-12-10 17:44:01.025 [main] INFO  base.BaseTest - ===== Finished Test: SEL_003_verifyEmptyMaintenanceRequestSubmission =====
+2026-12-10 17:44:01.025 [main] INFO  base.BaseTest - ===== Starting Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-10 17:44:01.025 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-10 17:44:02.135 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-10 17:44:02.603 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-10 17:44:02.636 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:44:02.709 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-10 17:44:02.709 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-10 17:44:06.426 [main] INFO  tests.FixMyFlatTest - Filling maintenance request form with unique title: Kitchen Pipe Leak SEL004 1796904846425
+2026-12-10 17:44:06.426 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=Kitchen Pipe Leak SEL004 1796904846425).
+2026-12-10 17:44:06.717 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-10 17:44:06.827 [main] INFO  tests.FixMyFlatTest - Returning to dashboard and verifying request #FMF-1049 appears.
+2026-12-10 17:44:06.923 [main] INFO  tests.FixMyFlatTest - Refreshing browser to verify LocalStorage persistence.
+2026-12-10 17:44:07.019 [main] INFO  base.BaseTest - PASSED: SEL_004_verifyMaintenanceRequestCreation
+2026-12-10 17:44:07.114 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_004_verifyMaintenanceRequestCreation
+2026-12-10 17:44:07.115 [main] INFO  base.BaseTest - ===== Finished Test: SEL_004_verifyMaintenanceRequestCreation =====
+2026-12-10 17:44:07.116 [main] INFO  base.BaseTest - ===== Starting Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-10 17:44:07.116 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-10 17:44:08.011 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-10 17:44:08.355 [main] INFO  tests.FixMyFlatTest - Preparing a new unassigned maintenance request as Resident.
+2026-12-10 17:44:08.365 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-10 17:44:08.411 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:44:08.469 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-10 17:44:08.505 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-10 17:44:12.207 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL005 Pipe Repair 1796904852206).
+2026-12-10 17:44:12.497 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-10 17:44:12.590 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049 (SEL005 Pipe Repair 1796904852206)
+2026-12-10 17:44:12.683 [main] INFO  pages.LoginPage - Signing out of current demo session.
+2026-12-10 17:44:12.755 [main] INFO  tests.FixMyFlatTest - Logging in as Facility Manager.
+2026-12-10 17:44:12.773 [main] INFO  pages.LoginPage - Selecting demo role: manager
+2026-12-10 17:44:12.804 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:44:12.852 [main] INFO  pages.LoginPage - Logged in successfully as role: manager
+2026-12-10 17:44:12.867 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-10 17:44:16.621 [main] INFO  tests.FixMyFlatTest - Assigning Technician Rahul Verma (TECH-1) to #FMF-1049
+2026-12-10 17:44:16.623 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-1049
+2026-12-10 17:44:16.661 [main] INFO  pages.ManagerDashboardPage - Selecting technician ID: TECH-1
+2026-12-10 17:44:16.713 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-10 17:44:17.350 [main] INFO  base.BaseTest - PASSED: SEL_005_verifyManagerTechnicianAssignment
+2026-12-10 17:44:17.498 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_005_verifyManagerTechnicianAssignment
+2026-12-10 17:44:17.499 [main] INFO  base.BaseTest - ===== Finished Test: SEL_005_verifyManagerTechnicianAssignment =====
+2026-12-10 17:44:17.500 [main] INFO  base.BaseTest - ===== Starting Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-10 17:44:17.500 [main] INFO  utilities.DriverFactory - Initializing ChromeDriver (headless=false)
+2026-12-10 17:44:19.401 [main] INFO  base.BaseTest - Navigating to application URL: https://fixmyflat-software.vercel.app/
+2026-12-10 17:44:19.851 [main] INFO  tests.FixMyFlatTest - Preparing and assigning request to Technician Rahul Verma
+2026-12-10 17:44:19.860 [main] INFO  pages.LoginPage - Selecting demo role: resident
+2026-12-10 17:44:19.897 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:44:19.960 [main] INFO  pages.LoginPage - Logged in successfully as role: resident
+2026-12-10 17:44:19.983 [main] INFO  pages.ResidentDashboardPage - Opening New Maintenance Request form from Resident Dashboard.
+2026-12-10 17:44:23.676 [main] INFO  pages.MaintenanceRequestPage - Entering maintenance request details (category=Plumbing, title=SEL006 Valve Replacement 1796904863675).
+2026-12-10 17:44:23.951 [main] INFO  pages.MaintenanceRequestPage - Submitting maintenance request form.
+2026-12-10 17:44:24.062 [main] INFO  tests.FixMyFlatTest - Prepared maintenance request #FMF-1049 (SEL006 Valve Replacement 1796904863675)
+2026-12-10 17:44:24.151 [main] INFO  pages.LoginPage - Signing out of current demo session.
+2026-12-10 17:44:24.298 [main] INFO  pages.LoginPage - Selecting demo role: manager
+2026-12-10 17:44:24.326 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:44:24.363 [main] INFO  pages.LoginPage - Logged in successfully as role: manager
+2026-12-10 17:44:24.363 [main] INFO  pages.ManagerDashboardPage - Navigating to Manager Request Management screen.
+2026-12-10 17:44:28.083 [main] INFO  pages.ManagerDashboardPage - Opening Technician assignment modal for #FMF-1049
+2026-12-10 17:44:28.132 [main] INFO  pages.ManagerDashboardPage - Selecting technician ID: TECH-1
+2026-12-10 17:44:28.181 [main] INFO  pages.ManagerDashboardPage - Confirming technician assignment.
+2026-12-10 17:44:28.240 [main] INFO  tests.FixMyFlatTest - Logging out Manager and logging in as Technician (Rahul Verma).
+2026-12-10 17:44:28.240 [main] INFO  pages.LoginPage - Signing out of current demo session.
+2026-12-10 17:44:28.336 [main] INFO  pages.LoginPage - Selecting demo role: technician
+2026-12-10 17:44:28.362 [main] INFO  pages.LoginPage - Clicking Continue to Dashboard submit button.
+2026-12-10 17:44:28.412 [main] INFO  pages.LoginPage - Logged in successfully as role: technician
+2026-12-10 17:44:28.443 [main] INFO  tests.FixMyFlatTest - Opening request #FMF-1049 details and stepping through supported status transitions.
+2026-12-10 17:44:28.444 [main] INFO  pages.TechnicianDashboardPage - Opening Technician request details for #FMF-1049
+2026-12-10 17:44:28.522 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Assigned -> Accepted.
+2026-12-10 17:44:28.584 [main] INFO  pages.TechnicianDashboardPage - Updating request status: Accepted -> In Progress.
+2026-12-10 17:44:28.622 [main] INFO  pages.TechnicianDashboardPage - Updating request status: In Progress -> Completed.
+2026-12-10 17:44:28.740 [main] INFO  tests.FixMyFlatTest - Refreshing application to verify updated status persistence.
+2026-12-10 17:44:29.145 [main] INFO  base.BaseTest - PASSED: SEL_006_verifyTechnicianStatusUpdate
+2026-12-10 17:44:29.296 [main] INFO  base.BaseTest - Closed ChromeDriver for test: SEL_006_verifyTechnicianStatusUpdate
+2026-12-10 17:44:29.297 [main] INFO  base.BaseTest - ===== Finished Test: SEL_006_verifyTechnicianStatusUpdate =====
+2026-12-10 17:44:29.475 [main] INFO  utilities.ExtentManager - ExtentReports flushed successfully.
+2026-12-10 17:44:29.476 [main] INFO  base.BaseTest - FixMyFlat Selenium Suite completed.

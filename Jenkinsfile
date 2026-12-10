@@ -128,7 +128,7 @@ pipeline {
                                     npm install
                                 fi
                                 rm -f ../reports/cypress-reports/cypress-junit-*.xml
-                                CYPRESS_baseUrl="${APP_URL}" npx cypress run --reporter junit --reporter-options "mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
+                                CYPRESS_baseUrl="${APP_URL}" npx cypress run --env slowMoDelayMs=0 --reporter junit --reporter-options "mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
                             '''
                         }
                         env.CYPRESS_STATUS = 'PASSED'

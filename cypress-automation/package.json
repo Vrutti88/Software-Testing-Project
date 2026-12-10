@@ -5,7 +5,7 @@
   "scripts": {
     "cy:open": "unset ELECTRON_RUN_AS_NODE && cypress open",
     "cy:run": "unset ELECTRON_RUN_AS_NODE && cypress run --headed --browser chrome",
-    "cy:run:headless": "unset ELECTRON_RUN_AS_NODE && cypress run --reporter junit --reporter-options mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true",
+    "cy:run:headless": "unset ELECTRON_RUN_AS_NODE && cypress run --env slowMoDelayMs=0 --reporter junit --reporter-options mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true",
     "test": "unset ELECTRON_RUN_AS_NODE && cypress run --headed --browser chrome --reporter junit --reporter-options mochaFile=../reports/cypress-reports/cypress-junit-[hash].xml,toConsole=true"
   },
   "devDependencies": {
