@@ -47,7 +47,7 @@ FixMyFlat-Software-Testing/
 │   ├── src/test/resources/{testng.xml,log4j2.xml}
 │   └── pom.xml
 ├── cypress-automation/
-│   ├── cypress/e2e/maintenance-request.cy.js   (CYP-001 to CYP-008)
+│   ├── cypress/e2e/maintenance-request.cy.js   (CYP-001)
 │   ├── cypress/fixtures/validationMessages.json
 │   ├── cypress/support/{commands,e2e}.js
 │   ├── cypress.config.js
@@ -83,15 +83,8 @@ FixMyFlat-Software-Testing/
 5. **`SEL-005` – Verify Manager Technician Assignment:** Uses `FMF_MANAGER_EMAIL` / `FMF_MANAGER_PASSWORD` (provisioned via `scripts/provision-role.js`) to assign a technician; cleanly marks **SKIP** when unprovisioned.
 6. **`SEL-006` – Verify Technician Status Update:** Uses `FMF_MANAGER_*` & `FMF_TECH_*` to step `Assigned -> Accepted -> In Progress -> Completed` and verify persistence; cleanly marks **SKIP** when unprovisioned.
 
-## 8. Cypress E2E Scenarios (`CYP-001` – `CYP-008`)
-- **`CYP-001`:** Empty Maintenance Request Validation & Spark Photo Restriction (**PASS**)
-- **`CYP-002`:** Successful Resident Registration and Email/Password Login (**PASS**)
-- **`CYP-003`:** Successful Maintenance Request Creation without Photo (**PASS**)
-- **`CYP-004`:** Maintenance Request Persistence in Cloud Firestore After Refresh (**PASS**)
-- **`CYP-005`:** Unauthorized Resident Access & Role Escalation Restrictions (**PASS**)
-- **`CYP-006`:** Manager Technician Assignment (**SKIP / Pending** without `CYPRESS_FMF_MANAGER_*`)
-- **`CYP-007`:** Technician Status Update (**SKIP / Pending** without `CYPRESS_FMF_MANAGER_*` & `CYPRESS_FMF_TECH_*`)
-- **`CYP-008`:** Firebase Authentication & Cloud Error Handling (**PASS**)
+## 8. Cypress E2E Scenario (`CYP-001`)
+- **`CYP-001` – Verify Empty Maintenance Request Submission (`cypress/e2e/maintenance-request.cy.js`):** Uses `beforeEach()`, `cy.visit()`, `cy.get()`, `cy.contains()`, `cy.click()`, and `cy.should()` to register a Resident via Firebase Auth, verify the Spark photo upload unavailability notice (`#file-photo-input` disabled), clear mandatory fields, submit, verify all 4 inline validation messages + toast, and confirm total request count remains unchanged (**1/1 Passed** in `11.022 s`).
 
 ## 9. JMeter Performance Scenarios (`PERF-001` – `PERF-003`)
 All three plans evaluate **Firebase Hosting static HTTP resource delivery** (15 static HTML/CSS/JS files from `https://fixmyflat-76a9a.web.app/`):
@@ -134,4 +127,4 @@ jmeter -n -t jmeter/FixMyFlat_SpikeTest.jmx -j reports/logs/jmeter.log -l jmeter
 - **Spark Plan Photo Restriction (`LIM-001`):** Firebase Storage is excluded on the free Spark plan; persistent cloud photo uploads are disabled with a user-friendly notice.
 - **Admin Custom-Claim Provisioning (`LIM-002`):** Browser self-registration cannot assign Manager/Technician/Committee roles; elevated E2E scenarios require Admin SDK-provisioned credentials (`scripts/provision-role.js`) and skip cleanly otherwise.
 - **JMeter Static Scope (`LIM-003`):** HTTP samplers benchmark Firebase Hosting static files only, not Cloud Firestore or Firebase Auth RPCs.
-- **Latest Execution Summary:** Firestore Security Rules **6/6 Passed**, Selenium **4 Passed / 2 Skipped / 0 Failed** (`37.973 s`), Cypress **6 Passed / 2 Pending / 0 Failed** (`56.652 s`), JMeter **3/3 Passed** (`0.00%` errors), Jenkins **Implemented – Execution Pending**, Genuine UI Defect **`BUG-001`** Open with evidence screenshot.
+- **Latest Execution Summary:** Firestore Security Rules **6/6 Passed**, Selenium **4 Passed / 2 Skipped / 0 Failed** (`37.973 s`), Cypress **1/1 Passed** (`11.022 s`), JMeter **3/3 Passed** (`0.00%` errors), Jenkins **Implemented – Execution Pending**, Genuine UI Defect **`BUG-001`** Open with evidence screenshot.

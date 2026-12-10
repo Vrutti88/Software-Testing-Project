@@ -21,7 +21,7 @@ pipeline {
         booleanParam(
             name: 'USE_STAFF_CREDENTIALS',
             defaultValue: false,
-            description: 'Bind Jenkins credentials (fmf-manager-creds, fmf-tech-creds) to execute SEL-005/006 and CYP-006/007'
+            description: 'Bind Jenkins credentials (fmf-manager-creds, fmf-tech-creds) to execute SEL-005 and SEL-006'
         )
         string(
             name: 'LOAD_THREADS',

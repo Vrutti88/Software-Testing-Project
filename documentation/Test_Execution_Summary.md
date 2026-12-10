@@ -15,12 +15,12 @@
 |---|---:|---:|---:|---:|---:|---|
 | **Firestore Security Rules (`node --test`)** | 6 | 6 | 6 | 0 | 0 | `FixMyFlat-Software/tests/security/firestore.rules.test.mjs` |
 | **Selenium WebDriver + TestNG (POM)** | 6 (`SEL-001`–`SEL-006`) | 4 | 4 | 0 | 2 | `reports/extent-reports/FixMyFlat_ExtentReport.html` |
-| **Cypress (JavaScript)** | 8 (`CYP-001`–`CYP-008`) | 6 | 6 | 0 | 2 | `reports/cypress-reports/cypress-junit-0497219e342411fa1f69cd6b0a813c7e.xml` |
+| **Cypress (JavaScript)** | 1 (`CYP-001`) | 1 | 1 | 0 | 0 | `reports/cypress-reports/cypress-junit-c4d0e7eb4ce06a8868c19c507fedf1c5.xml` |
 | **Apache JMeter** | 3 (`PERF-001`–`PERF-003`) | 3 | 3 | 0 | 0 | `jmeter/results/*-report/index.html` |
-| **Total** | **23** | **19** | **19** | **0** | **4** | — |
+| **Total** | **16** | **14** | **14** | **0** | **2** | — |
 
-> **Why 4 elevated-role tests (`SEL-005`, `SEL-006`, `CYP-006`, `CYP-007`) are Skipped:**  
-> After hardening Firebase Authentication Custom Claims and `firestore.rules`, public self-registration in the browser is strictly locked to the `Resident` role. Elevated `Manager` and `Technician` accounts must be provisioned by an administrator via `FixMyFlat-Software/scripts/provision-role.js` (`firebase-admin`) and supplied through `FMF_MANAGER_*` / `FMF_TECH_*` environment variables (or Jenkins credentials). Rather than weakly faking roles or loosening security rules, those 4 tests skip cleanly when elevated credentials are not injected.
+> **Why 2 elevated-role tests (`SEL-005`, `SEL-006`) are Skipped:**  
+> After hardening Firebase Authentication Custom Claims and `firestore.rules`, public self-registration in the browser is strictly locked to the `Resident` role. Elevated `Manager` and `Technician` accounts must be provisioned by an administrator via `FixMyFlat-Software/scripts/provision-role.js` (`firebase-admin`) and supplied through `FMF_MANAGER_*` / `FMF_TECH_*` environment variables (or Jenkins credentials). Rather than weakly faking roles or loosening security rules, those 2 tests skip cleanly when elevated credentials are not injected.
 
 ---
 
@@ -55,21 +55,12 @@ Executed via `mvn -B clean test -Dheadless=true` in `selenium-automation/` again
 
 ---
 
-## 4. Cypress E2E Results (`6 Passed, 0 Failed, 2 Pending — 56.652 s`)
+## 4. Cypress E2E Results (`1 Passed, 0 Failed, 0 Skipped — 11.022 s`)
 
 Executed via `npm run cy:run:headless` in `cypress-automation/` against `https://fixmyflat-76a9a.web.app/` (Electron 130 headless):
-- **Report Location:** `reports/cypress-reports/cypress-junit-0497219e342411fa1f69cd6b0a813c7e.xml`
-
-| Scenario ID | Scenario Name | Duration | Status |
-|---|---|---:|---|
-| `CYP-001` | Empty Maintenance Request Validation & Spark Photo Restriction | `15.333 s` | **PASS** |
-| `CYP-002` | Successful Resident Registration and Email/Password Login | `11.760 s` | **PASS** |
-| `CYP-003` | Successful Maintenance Request Creation without Photo | `10.900 s` | **PASS** |
-| `CYP-004` | Maintenance Request Persistence in Cloud Firestore After Refresh | `11.989 s` | **PASS** |
-| `CYP-005` | Unauthorized Resident Access & Role Escalation Restrictions | `4.447 s` | **PASS** |
-| `CYP-006` | Manager Technician Assignment | — | **SKIP (Pending)** |
-| `CYP-007` | Technician Status Update | — | **SKIP (Pending)** |
-| `CYP-008` | Firebase Authentication & Cloud Error Handling | `1.609 s` | **PASS** |
+- **Spec:** `cypress/e2e/maintenance-request.cy.js` (`CYP-001`)
+- **Report Location:** `reports/cypress-reports/cypress-junit-c4d0e7eb4ce06a8868c19c507fedf1c5.xml`
+- **Verified Assertions:** Registers Resident via Firebase Create Account, waits for `__fmfCloudReady`, verifies the disabled Spark photo upload message (`[data-testid="photo-upload-unavailable"]`), clears mandatory fields, submits empty form, confirms all 4 inline validation messages + toast, confirms no success card appears, and verifies Resident total request count remains unchanged (`1/1` passed in `11.022 s`).
 
 ---
 
