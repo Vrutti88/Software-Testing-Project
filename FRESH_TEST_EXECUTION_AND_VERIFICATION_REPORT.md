@@ -29,13 +29,13 @@ All tools were inspected directly via terminal commands prior to running any tes
 
 ## 2. Selenium (`mvn -B clean test -Dheadless=true`)
 
-Executed cleanly against the live Firebase site (`https://fixmyflat-76a9a.web.app/`) after backing up the prior report to `reports/historical-backup/extent-reports/FixMyFlat_ExtentReport.html`.
+Executed cleanly against the live Firebase site (`https://fixmyflat-76a9a.web.app/`).
 
 - **Passed:** `4` (`SEL-001` to `SEL-004`)
 - **Failed:** `0`
 - **Skipped:** `2` (`SEL-005`, `SEL-006` — intentionally skipped when `FMF_MANAGER_*` / `FMF_TECH_*` credentials are not supplied)
 - **Total Suite Execution Time:** `67.29 s` (`TestSuite` XML total; Maven reactor `01:09 min`)
-- **Extent Report Location:** `reports/extent-reports/FixMyFlat_ExtentReport.html` (fresh copy also saved at `reports/fresh-verification/FixMyFlat_ExtentReport_fresh.html`)
+- **Extent Report Location:** `reports/extent-reports/FixMyFlat_ExtentReport.html`
 - **TestNG / Surefire XML:** `selenium-automation/target/surefire-reports/TEST-TestSuite.xml`
 - **Log4j2 Log:** `reports/logs/fixmyflat-automation.log`
 
@@ -54,14 +54,14 @@ Executed cleanly against the live Firebase site (`https://fixmyflat-76a9a.web.ap
 
 ## 3. Cypress (`npm run cy:run:headless`)
 
-Executed freshly in `cypress-automation/` using Cypress `14.5.4` (Electron `130` headless) against `https://fixmyflat-76a9a.web.app/` with `slowMoDelayMs=0`, matching the requested single mandatory test case (`CYP-001`) while preserving historical XML under `reports/historical-backup/cypress-reports/`.
+Executed freshly in `cypress-automation/` using Cypress `14.5.4` (Electron `130` headless) against `https://fixmyflat-76a9a.web.app/` with `slowMoDelayMs=0`, matching the requested single mandatory test case (`CYP-001`).
 
 - **Passed:** `1` (`CYP-001`)
 - **Failed:** `0`
 - **Skipped / Pending:** `0`
 - **Execution Time:** `11.148 s` test duration (`11.337 s` JUnit suite total)
 - **Failure Details:** None (`0` failure screenshots generated)
-- **JUnit XML Report Location:** `reports/cypress-reports/cypress-junit-836b3ae6dd954d6e383ce255312c9254.xml` (copy archived in `reports/fresh-verification/`)
+- **JUnit XML Report Location:** `reports/cypress-reports/cypress-junit-836b3ae6dd954d6e383ce255312c9254.xml`
 
 | Test Case ID | Test Case Name | Execution Status | Duration | Notes |
 |---|---|---|---|---|
@@ -71,21 +71,21 @@ Executed freshly in `cypress-automation/` using Cypress `14.5.4` (Electron `130`
 
 ---
 
-## 4. JMeter (Non-GUI Fresh Execution vs. Historical Baseline)
+## 4. JMeter (Non-GUI Execution)
 
 All three test plans target **only the 15 static HTML, CSS, and JS assets** served over HTTPS from Firebase Hosting (`https://fixmyflat-76a9a.web.app/`): `/`, `/css/{style,animations,responsive}.css`, and 11 `/js/*.js` modules. They measure CDN delivery latency, HTTP `200 OK` assertions, and concurrency scaling — **not** Firebase Auth or Cloud Firestore database writes.
 
-All counts below come directly from the **JMeter HTML Dashboard `Total` row (`statistics.json`)**, which counts HTTP sampler requests and excludes parent `TransactionController` rows. Historical baselines in `jmeter/results/` were preserved untouched; fresh outputs were written to `jmeter/fresh-results/`.
+All counts below come directly from the **JMeter HTML Dashboard `Total` row (`statistics.json`)**, which counts HTTP sampler requests and excludes parent `TransactionController` rows. Results and HTML dashboards are stored in `jmeter/results/`.
 
-### Fresh Execution Results (`jmeter/fresh-results/`)
+### Execution Results (`jmeter/results/`)
 
 | Plan ID | Thread Configuration | HTTP Samples | Avg (ms) | Median (ms) | Min (ms) | Max (ms) | P90 (ms) | P95 (ms) | Throughput | Error % | Result JTL & Dashboard |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **PERF-001 (Load)** | `10` users, `10 s` ramp, `60 s` duration | `1,034` | `31.93` | `14` | `5` | `691` | `74.0` | `102.5` | `17.39 req/s` | `0.00%` | `jmeter/fresh-results/load-results.jtl` / `load-report/index.html` |
-| **PERF-002 (Stress)** | Stepped `10 → 25 → 50 → 100` users (`15 s` each) | `4,125` | `62.22` | `37` | `4` | `1,225` | `144.0` | `190.0` | `68.77 req/s` | `0.00%` | `jmeter/fresh-results/stress-results.jtl` / `stress-report/index.html` |
-| **PERF-003 (Spike)** | `5` baseline → `60` spike (`2 s` ramp) → `5` recovery (`15 s` each) | `2,491` | `72.00` | `46` | `4` | `604` | `165.8` | `218.0` | `56.14 req/s` | `0.00%` | `jmeter/fresh-results/spike-results.jtl` / `spike-report/index.html` |
+| **PERF-001 (Load)** | `10` users, `10 s` ramp, `60 s` duration | `1,034` | `31.93` | `14` | `5` | `691` | `74.0` | `102.5` | `17.39 req/s` | `0.00%` | `jmeter/results/load-results.jtl` / `load-report/index.html` |
+| **PERF-002 (Stress)** | Stepped `10 → 25 → 50 → 100` users (`15 s` each) | `4,125` | `62.22` | `37` | `4` | `1,225` | `144.0` | `190.0` | `68.77 req/s` | `0.00%` | `jmeter/results/stress-results.jtl` / `stress-report/index.html` |
+| **PERF-003 (Spike)** | `5` baseline → `60` spike (`2 s` ramp) → `5` recovery (`15 s` each) | `2,491` | `72.00` | `46` | `4` | `604` | `165.8` | `218.0` | `56.14 req/s` | `0.00%` | `jmeter/results/spike-results.jtl` / `spike-report/index.html` |
 
-#### Fresh Per-Stage / Per-Phase HTTP Sampler Breakdown (computed from `jmeter/fresh-results/*.jtl`, excluding parent TransactionController)
+#### Per-Stage / Per-Phase HTTP Sampler Breakdown (computed from `jmeter/results/*.jtl`, excluding parent TransactionController)
 - **Stress (`PERF-002`):**
   - Stage 1 (`10` users): `281` samples, `40.51 ms` avg, `24.0 ms` med, `5 / 251 ms` min/max, `106 ms` p90, `121 ms` p95, `19.55 req/s`, `0` errors
   - Stage 2 (`25` users): `675` samples, `58.58 ms` avg, `35.0 ms` med, `5 / 256 ms` min/max, `139 ms` p90, `195 ms` p95, `46.18 req/s`, `0` errors
@@ -95,11 +95,6 @@ All counts below come directly from the **JMeter HTML Dashboard `Total` row (`st
   - Phase 1 Baseline (`5` users): `146` samples, `36.85 ms` avg, `14.0 ms` med, `5 / 403 ms` min/max, `93 ms` p90, `106 ms` p95, `9.99 req/s`, `0` errors
   - Phase 2 Spike (`60` users): `2,194` samples, `76.55 ms` avg, `52.0 ms` med, `4 / 604 ms` min/max, `173 ms` p90, `223 ms` p95, `148.00 req/s`, `0` errors
   - Phase 3 Recovery (`5` users): `151` samples, `39.82 ms` avg, `20.0 ms` med, `6 / 167 ms` min/max, `93 ms` p90, `105 ms` p95, `10.63 req/s`, `0` errors
-
-### Preserved Historical Baseline (`jmeter/results/`)
-- **PERF-001 (Load):** `729` samples, `250.40 ms` avg, `61 ms` med, `12.36 req/s`, `0.00%` error
-- **PERF-002 (Stress):** `3,411` samples, `182.80 ms` avg, `35 ms` med, `49.55 req/s`, `0.00%` error
-- **PERF-003 (Spike):** `2,679` samples, `46.65 ms` avg, `30 ms` med, `60.62 req/s`, `0.00%` error
 
 ---
 

@@ -84,13 +84,13 @@ FixMyFlat-Software-Testing/
 6. **`SEL-006` – Verify Technician Status Update:** Uses `FMF_MANAGER_*` & `FMF_TECH_*` to step `Assigned -> Accepted -> In Progress -> Completed` and verify persistence; cleanly marks **SKIP** when unprovisioned.
 
 ## 8. Cypress E2E Scenario (`CYP-001`)
-- **`CYP-001` – Verify Empty Maintenance Request Submission (`cypress/e2e/maintenance-request.cy.js`):** Uses `beforeEach()`, `cy.visit()`, `cy.get()`, `cy.contains()`, `cy.click()`, and `cy.should()` to register a Resident via Firebase Auth, verify the Spark photo upload unavailability notice (`#file-photo-input` disabled), clear mandatory fields, submit, verify all 4 inline validation messages + toast, and confirm total request count remains unchanged (**1/1 Passed** in `11.022 s`).
+- **`CYP-001` – Verify Empty Maintenance Request Submission (`cypress/e2e/maintenance-request.cy.js`):** Uses `beforeEach()`, `cy.visit()`, `cy.get()`, `cy.contains()`, `cy.click()`, and `cy.should()` to register a Resident via Firebase Auth, verify the Spark photo upload unavailability notice (`#file-photo-input` disabled), clear mandatory fields, submit, verify all 4 inline validation messages + toast, and confirm total request count remains unchanged (**1/1 Passed** in `11.148 s`).
 
 ## 9. JMeter Performance Scenarios (`PERF-001` – `PERF-003`)
 All three plans evaluate **Firebase Hosting static HTTP resource delivery** (15 static HTML/CSS/JS files from `https://fixmyflat-76a9a.web.app/`):
-1. **`PERF-001` (Load):** 10 users, 60s → `729` HTTP samples, `250.4 ms` avg, `12.36 req/s`, `0.00%` errors (**PASS**).
-2. **`PERF-002` (Stress):** 10 → 25 → 50 → 100 users → `3,411` HTTP samples, `182.8 ms` avg, `49.55 req/s`, `0.00%` errors (**PASS**).
-3. **`PERF-003` (Spike):** 5 → 60 → 5 users → `2,679` HTTP samples, `46.65 ms` avg, `60.62 req/s`, `0.00%` errors (**PASS**).
+1. **`PERF-001` (Load):** 10 users, 60s → `1,034` HTTP samples, `31.93 ms` avg, `17.39 req/s`, `0.00%` errors (**PASS**).
+2. **`PERF-002` (Stress):** 10 → 25 → 50 → 100 users → `4,125` HTTP samples, `62.22 ms` avg, `68.77 req/s`, `0.00%` errors (**PASS**).
+3. **`PERF-003` (Spike):** 5 → 60 → 5 users → `2,491` HTTP samples, `72.00 ms` avg, `56.14 req/s`, `0.00%` errors (**PASS**).
 
 ## 10. Execution Commands
 ### Firestore Security Rules Unit Tests (inside `FixMyFlat-Software/tests/security`)
@@ -127,4 +127,4 @@ jmeter -n -t jmeter/FixMyFlat_SpikeTest.jmx -j reports/logs/jmeter.log -l jmeter
 - **Spark Plan Photo Restriction (`LIM-001`):** Firebase Storage is excluded on the free Spark plan; persistent cloud photo uploads are disabled with a user-friendly notice.
 - **Admin Custom-Claim Provisioning (`LIM-002`):** Browser self-registration cannot assign Manager/Technician/Committee roles; elevated E2E scenarios require Admin SDK-provisioned credentials (`scripts/provision-role.js`) and skip cleanly otherwise.
 - **JMeter Static Scope (`LIM-003`):** HTTP samplers benchmark Firebase Hosting static files only, not Cloud Firestore or Firebase Auth RPCs.
-- **Latest Execution Summary:** Firestore Security Rules **6/6 Passed**, Selenium **4 Passed / 2 Skipped / 0 Failed** (`37.973 s`), Cypress **1/1 Passed** (`11.022 s`), JMeter **3/3 Passed** (`0.00%` errors), Jenkins **Implemented – Execution Pending**, Genuine UI Defect **`BUG-001`** Open with evidence screenshot.
+- **Latest Execution Summary:** Firestore Security Rules **6/6 Passed**, Selenium **4 Passed / 2 Skipped / 0 Failed** (`67.29 s`), Cypress **1/1 Passed** (`11.148 s`), JMeter **3/3 Passed** (`0.00%` errors), Jenkins **Implemented – Execution Pending**, Genuine UI Defect **`BUG-001`** Open with evidence screenshot.

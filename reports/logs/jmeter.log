@@ -1,296 +1,305 @@
-2026-12-10 23:00:17,620 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
-2026-12-10 23:00:17,635 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
-2026-12-10 23:00:17,635 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: Version 5.6.3
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: java.version=21.0.13.1
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: os.name=Mac OS X
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: os.arch=aarch64
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: os.version=26.6.2
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: file.encoding=UTF-8
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: java.awt.headless=true
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: Max memory     =1073741824
-2026-12-10 23:00:17,641 INFO o.a.j.JMeter: Available Processors =8
-2026-12-10 23:00:17,648 INFO o.a.j.JMeter: Default Locale=English (EN)
-2026-12-10 23:00:17,648 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
-2026-12-10 23:00:17,648 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
-2026-12-10 23:00:17,648 INFO o.a.j.JMeter: user.dir  =/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing
-2026-12-10 23:00:17,648 INFO o.a.j.JMeter: PWD       =/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing
-2026-12-10 23:00:17,651 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: Vruttis-MacBook-Air.local FullName: localhost
-2026-12-10 23:00:17,660 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/results/spike-report'
-2026-12-10 23:00:17,661 INFO o.a.j.s.FileServer: Default base='/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing'
-2026-12-10 23:00:17,662 INFO o.a.j.s.FileServer: Set new base='/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter'
-2026-12-10 23:00:17,758 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
-2026-12-10 23:00:17,778 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
-2026-12-10 23:00:17,779 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
-2026-12-10 23:00:17,780 INFO o.a.j.s.SaveService: Loading file: jmeter/FixMyFlat_SpikeTest.jmx
-2026-12-10 23:00:17,802 INFO o.a.j.p.h.c.CacheManager: Will only cache the following methods: [GET]
-2026-12-10 23:00:17,803 INFO o.a.j.p.h.c.CookieManager: Settings: Delete null: true Check: true Allow variable: true Save: false Prefix: COOKIE_
-2026-12-10 23:00:17,819 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-10 23:00:17,819 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-10 23:00:17,819 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-10 23:00:17,819 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
-2026-12-10 23:00:17,819 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
-2026-12-10 23:00:17,819 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
-2026-12-10 23:00:17,898 INFO o.a.j.JMeter: Creating summariser <summary>
-2026-12-10 23:00:17,900 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
-2026-12-10 23:00:17,900 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: jmeter/results/spike-results.jtl
-2026-12-10 23:00:17,900 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/reportgenerator.properties
-2026-12-10 23:00:17,901 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
-2026-12-10 23:00:17,903 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
-2026-12-10 23:00:17,904 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
-2026-12-10 23:00:17,904 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
-2026-12-10 23:00:17,904 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
-2026-12-10 23:00:17,904 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
-2026-12-10 23:00:17,904 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
-2026-12-10 23:00:17,904 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
-2026-12-10 23:00:17,904 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
-2026-12-10 23:00:17,905 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
-2026-12-10 23:00:17,908 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,908 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,909 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
-2026-12-10 23:00:17,910 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
-2026-12-10 23:00:17,910 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
-2026-12-10 23:00:17,910 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
-2026-12-10 23:00:17,910 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
-2026-12-10 23:00:17,910 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
-2026-12-10 23:00:17,910 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
-2026-12-10 23:00:17,919 INFO o.a.j.e.StandardJMeterEngine: Running the test!
-2026-12-10 23:00:17,919 INFO o.a.j.s.SampleEvent: List of sample_variables: []
-2026-12-10 23:00:17,919 INFO o.a.j.s.SampleEvent: List of sample_variables: []
-2026-12-10 23:00:17,921 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
-2026-12-10 23:00:17,921 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
-2026-12-10 23:00:17,961 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
-2026-12-10 23:00:18,064 INFO o.a.j.JMeter: Running test (1796923818064)
-2026-12-10 23:00:18,079 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Spike Phase 1 - Baseline Load (5 Users)
-2026-12-10 23:00:18,079 INFO o.a.j.e.StandardJMeterEngine: Starting 5 threads for group Spike Phase 1 - Baseline Load (5 Users).
-2026-12-10 23:00:18,079 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
-2026-12-10 23:00:18,079 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=5 ramp-up=5 delayedStart=false
-2026-12-10 23:00:18,084 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
-2026-12-10 23:00:18,084 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
-2026-12-10 23:00:18,084 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
-2026-12-10 23:00:18,084 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
-2026-12-10 23:00:18,089 INFO o.a.j.t.ThreadGroup: Started thread group number 1
-2026-12-10 23:00:18,089 INFO o.a.j.e.StandardJMeterEngine: Waiting for thread group: Spike Phase 1 - Baseline Load (5 Users) to finish before starting next group
-2026-12-10 23:00:18,091 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-1
-2026-12-10 23:00:18,520 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Vruttis-MacBook-Air.local
-2026-12-10 23:00:18,523 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
-2026-12-10 23:00:18,556 INFO o.a.j.p.h.s.h.LazyLayeredConnectionSocketFactory: Setting up HTTPS TrustAll Socket Factory
-2026-12-10 23:00:18,560 INFO o.a.j.u.JsseSSLManager: Using default SSL protocol: TLS
-2026-12-10 23:00:18,560 INFO o.a.j.u.JsseSSLManager: SSL session context: per-thread
-2026-12-10 23:00:18,619 INFO o.a.j.u.SSLManager: JmeterKeyStore Location:  type JKS
-2026-12-10 23:00:18,621 INFO o.a.j.u.SSLManager: KeyStore created OK
-2026-12-10 23:00:18,621 WARN o.a.j.u.SSLManager: Keystore file not found, loading empty keystore
-2026-12-10 23:00:19,091 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-2
-2026-12-10 23:00:20,091 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-3
-2026-12-10 23:00:21,089 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-4
-2026-12-10 23:00:22,090 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-5
-2026-12-10 23:00:30,033 INFO o.a.j.r.Summariser: summary +    107 in 00:00:12 =    8.9/s Avg:    43 Min:     5 Max:   305 Err:     0 (0.00%) Active: 5 Started: 5 Finished: 0
-2026-12-10 23:00:32,734 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-5
-2026-12-10 23:00:32,734 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-3
-2026-12-10 23:00:32,738 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-4
-2026-12-10 23:00:32,747 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-2
-2026-12-10 23:00:32,920 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-1
-2026-12-10 23:00:32,921 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 2 : Spike Phase 2 - Sudden Traffic Surge (60 Users)
-2026-12-10 23:00:32,921 INFO o.a.j.e.StandardJMeterEngine: Starting 60 threads for group Spike Phase 2 - Sudden Traffic Surge (60 Users).
-2026-12-10 23:00:32,921 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
-2026-12-10 23:00:32,921 INFO o.a.j.t.ThreadGroup: Starting thread group... number=2 threads=60 ramp-up=2 delayedStart=false
-2026-12-10 23:00:32,923 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-1
-2026-12-10 23:00:32,948 INFO o.a.j.t.ThreadGroup: Started thread group number 2
-2026-12-10 23:00:32,948 INFO o.a.j.e.StandardJMeterEngine: Waiting for thread group: Spike Phase 2 - Sudden Traffic Surge (60 Users) to finish before starting next group
-2026-12-10 23:00:32,958 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-2
-2026-12-10 23:00:32,992 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-3
-2026-12-10 23:00:33,027 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-4
-2026-12-10 23:00:33,055 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-5
-2026-12-10 23:00:33,093 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-6
-2026-12-10 23:00:33,126 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-7
-2026-12-10 23:00:33,156 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-8
-2026-12-10 23:00:33,189 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-9
-2026-12-10 23:00:33,225 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-10
-2026-12-10 23:00:33,258 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-11
-2026-12-10 23:00:33,289 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-12
-2026-12-10 23:00:33,324 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-13
-2026-12-10 23:00:33,352 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-14
-2026-12-10 23:00:33,389 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-15
-2026-12-10 23:00:33,424 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-16
-2026-12-10 23:00:33,453 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-17
-2026-12-10 23:00:33,488 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-18
-2026-12-10 23:00:33,520 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-19
-2026-12-10 23:00:33,553 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-20
-2026-12-10 23:00:33,584 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-21
-2026-12-10 23:00:33,619 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-22
-2026-12-10 23:00:33,653 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-23
-2026-12-10 23:00:33,686 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-24
-2026-12-10 23:00:33,718 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-25
-2026-12-10 23:00:33,749 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-26
-2026-12-10 23:00:33,785 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-27
-2026-12-10 23:00:33,818 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-28
-2026-12-10 23:00:33,851 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-29
-2026-12-10 23:00:33,884 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-30
-2026-12-10 23:00:33,916 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-31
-2026-12-10 23:00:33,944 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-32
-2026-12-10 23:00:33,979 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-33
-2026-12-10 23:00:34,012 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-34
-2026-12-10 23:00:34,048 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-35
-2026-12-10 23:00:34,082 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-36
-2026-12-10 23:00:34,114 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-37
-2026-12-10 23:00:34,148 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-38
-2026-12-10 23:00:34,181 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-39
-2026-12-10 23:00:34,210 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-40
-2026-12-10 23:00:34,243 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-41
-2026-12-10 23:00:34,276 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-42
-2026-12-10 23:00:34,311 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-43
-2026-12-10 23:00:34,345 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-44
-2026-12-10 23:00:34,378 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-45
-2026-12-10 23:00:34,412 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-46
-2026-12-10 23:00:34,445 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-47
-2026-12-10 23:00:34,477 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-48
-2026-12-10 23:00:34,510 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-49
-2026-12-10 23:00:34,544 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-50
-2026-12-10 23:00:34,576 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-51
-2026-12-10 23:00:34,609 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-52
-2026-12-10 23:00:34,643 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-53
-2026-12-10 23:00:34,676 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-54
-2026-12-10 23:00:34,707 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-55
-2026-12-10 23:00:34,742 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-56
-2026-12-10 23:00:34,770 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-57
-2026-12-10 23:00:34,807 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-58
-2026-12-10 23:00:34,837 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-59
-2026-12-10 23:00:34,870 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-60
-2026-12-10 23:00:47,663 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-12
-2026-12-10 23:00:47,794 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-50
-2026-12-10 23:00:47,797 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-38
-2026-12-10 23:00:47,797 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-41
-2026-12-10 23:00:47,798 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-25
-2026-12-10 23:00:47,798 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-30
-2026-12-10 23:00:47,798 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-23
-2026-12-10 23:00:47,798 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-31
-2026-12-10 23:00:47,800 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-10
-2026-12-10 23:00:47,800 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-24
-2026-12-10 23:00:47,808 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-57
-2026-12-10 23:00:47,808 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-20
-2026-12-10 23:00:47,808 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-42
-2026-12-10 23:00:47,812 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-55
-2026-12-10 23:00:47,812 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-4
-2026-12-10 23:00:47,812 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-2
-2026-12-10 23:00:47,817 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-46
-2026-12-10 23:00:47,825 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-40
-2026-12-10 23:00:47,825 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-51
-2026-12-10 23:00:47,825 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-43
-2026-12-10 23:00:47,825 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-27
-2026-12-10 23:00:47,830 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-22
-2026-12-10 23:00:47,830 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-58
-2026-12-10 23:00:47,833 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-17
-2026-12-10 23:00:47,833 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-39
-2026-12-10 23:00:47,833 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-35
-2026-12-10 23:00:47,833 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-28
-2026-12-10 23:00:47,833 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-21
-2026-12-10 23:00:47,846 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-8
-2026-12-10 23:00:47,846 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-16
-2026-12-10 23:00:47,859 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-52
-2026-12-10 23:00:47,859 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-59
-2026-12-10 23:00:47,860 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-47
-2026-12-10 23:00:47,862 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-33
-2026-12-10 23:00:47,864 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-32
-2026-12-10 23:00:47,864 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-9
-2026-12-10 23:00:47,867 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-1
-2026-12-10 23:00:47,870 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-34
-2026-12-10 23:00:47,870 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-37
-2026-12-10 23:00:47,871 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-36
-2026-12-10 23:00:47,879 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-56
-2026-12-10 23:00:47,881 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-29
-2026-12-10 23:00:47,881 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-15
-2026-12-10 23:00:47,885 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-49
-2026-12-10 23:00:47,886 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-19
-2026-12-10 23:00:47,896 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-48
-2026-12-10 23:00:47,916 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-14
-2026-12-10 23:00:47,916 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-44
-2026-12-10 23:00:47,916 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-54
-2026-12-10 23:00:47,916 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-18
-2026-12-10 23:00:47,920 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-45
-2026-12-10 23:00:47,926 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-60
-2026-12-10 23:00:47,926 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-53
-2026-12-10 23:00:47,930 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-26
-2026-12-10 23:00:47,939 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-11
-2026-12-10 23:00:47,939 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-13
-2026-12-10 23:00:47,939 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-11
-2026-12-10 23:00:47,939 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-13
-2026-12-10 23:00:47,939 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-5
-2026-12-10 23:00:47,939 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-5
-2026-12-10 23:00:47,975 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-3
-2026-12-10 23:00:47,975 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-3
-2026-12-10 23:00:48,012 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-7
-2026-12-10 23:00:48,012 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-7
-2026-12-10 23:00:48,016 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-6
-2026-12-10 23:00:48,016 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-6
-2026-12-10 23:00:48,016 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 3 : Spike Phase 3 - Recovery Load (5 Users)
-2026-12-10 23:00:48,017 INFO o.a.j.e.StandardJMeterEngine: Starting 5 threads for group Spike Phase 3 - Recovery Load (5 Users).
-2026-12-10 23:00:48,017 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
-2026-12-10 23:00:48,017 INFO o.a.j.t.ThreadGroup: Starting thread group... number=3 threads=5 ramp-up=3 delayedStart=false
-2026-12-10 23:00:48,018 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-1
-2026-12-10 23:00:48,019 INFO o.a.j.t.ThreadGroup: Started thread group number 3
-2026-12-10 23:00:48,019 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
-2026-12-10 23:00:48,623 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-2
-2026-12-10 23:00:49,219 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-3
-2026-12-10 23:00:49,822 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-4
-2026-12-10 23:00:50,420 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-5
-2026-12-10 23:01:00,457 INFO o.a.j.r.Summariser: summary +   2543 in 00:00:30 =   83.6/s Avg:    46 Min:     4 Max:   429 Err:     0 (0.00%) Active: 5 Started: 70 Finished: 65
-2026-12-10 23:01:00,460 INFO o.a.j.r.Summariser: summary =   2650 in 00:00:42 =   62.5/s Avg:    46 Min:     4 Max:   429 Err:     0 (0.00%)
-2026-12-10 23:01:02,716 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-3
-2026-12-10 23:01:02,716 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-4
-2026-12-10 23:01:02,740 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-1
-2026-12-10 23:01:02,740 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-2
-2026-12-10 23:01:02,740 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-5
-2026-12-10 23:01:02,741 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
-2026-12-10 23:01:02,743 INFO o.a.j.r.Summariser: summary +     29 in 00:00:02 =   12.7/s Avg:    56 Min:    11 Max:   151 Err:     0 (0.00%) Active: 0 Started: 70 Finished: 70
-2026-12-10 23:01:02,743 INFO o.a.j.r.Summariser: summary =   2679 in 00:00:45 =   60.0/s Avg:    46 Min:     4 Max:   429 Err:     0 (0.00%)
-2026-12-10 23:01:02,745 INFO o.a.j.JMeter: Generating Dashboard
-2026-12-10 23:01:02,745 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
-2026-12-10 23:01:02,768 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
-2026-12-10 23:01:02,874 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
-2026-12-10 23:01:02,874 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
-2026-12-10 23:01:02,876 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
-2026-12-10 23:01:02,876 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
-2026-12-10 23:01:02,880 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
-2026-12-10 23:01:02,881 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
-2026-12-10 23:01:02,881 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
-2026-12-10 23:01:02,881 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
-2026-12-10 23:01:02,922 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
-2026-12-10 23:01:02,923 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
-2026-12-10 23:01:02,923 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
-2026-12-10 23:01:02,923 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
-2026-12-10 23:01:02,952 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
-2026-12-10 23:01:02,953 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 18753 samples
-2026-12-10 23:01:02,953 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
-2026-12-10 23:01:02,953 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
-2026-12-10 23:01:02,953 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
-2026-12-10 23:01:02,954 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
-2026-12-10 23:01:02,954 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
-2026-12-10 23:01:02,954 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
-2026-12-10 23:01:02,960 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
-2026-12-10 23:01:02,960 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
-2026-12-10 23:01:02,960 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
-2026-12-10 23:01:02,960 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
-2026-12-10 23:01:02,960 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 42225 samples
-2026-12-10 23:01:02,960 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 8445 samples
-2026-12-10 23:01:02,960 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 2815 samples
-2026-12-10 23:01:02,961 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 2815 samples produced in 180ms on channel 0
-2026-12-10 23:01:02,961 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
-2026-12-10 23:01:03,013 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
-2026-12-10 23:01:03,013 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
-2026-12-10 23:01:03,013 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
-2026-12-10 23:01:03,013 INFO o.a.j.r.d.JsonExporter: Checking output folder
-2026-12-10 23:01:03,014 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/results/spike-report/statistics.json
-2026-12-10 23:01:03,033 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
-2026-12-10 23:01:03,034 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/results/spike-report
-2026-12-10 23:01:03,097 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/results/spike-report, creating folder structure
-2026-12-10 23:01:03,098 INFO o.a.j.r.d.TemplateVisitor: Copying folder from '/opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/report-template' to '/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/results/spike-report', got message: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/results/spike-report, found non empty folder with following content [/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/results/spike-report/statistics.json], will be ignored
-2026-12-10 23:01:03,269 INFO o.a.j.JMeter: Dashboard generated
+2026-12-11 00:19:14,574 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-12-11 00:19:14,587 INFO o.a.j.JMeter: Loading user properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/user.properties
+2026-12-11 00:19:14,587 INFO o.a.j.JMeter: Loading system properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/system.properties
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: Version 5.6.3
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: java.version=21.0.13.1
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: java.vm.name=OpenJDK 64-Bit Server VM
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: os.name=Mac OS X
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: os.arch=aarch64
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: os.version=26.6.2
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: java.awt.headless=true
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: Max memory     =1073741824
+2026-12-11 00:19:14,591 INFO o.a.j.JMeter: Available Processors =8
+2026-12-11 00:19:14,599 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-12-11 00:19:14,599 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-12-11 00:19:14,599 INFO o.a.j.JMeter: JMeterHome=/opt/homebrew/Cellar/jmeter/5.6.3/libexec
+2026-12-11 00:19:14,599 INFO o.a.j.JMeter: user.dir  =/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing
+2026-12-11 00:19:14,599 INFO o.a.j.JMeter: PWD       =/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing
+2026-12-11 00:19:14,603 INFO o.a.j.JMeter: IP: 127.0.0.1 Name: Vruttis-MacBook-Air.local FullName: localhost
+2026-12-11 00:19:14,612 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/fresh-results/spike-report'
+2026-12-11 00:19:14,613 INFO o.a.j.s.FileServer: Default base='/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing'
+2026-12-11 00:19:14,614 INFO o.a.j.s.FileServer: Set new base='/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter'
+2026-12-11 00:19:14,708 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-12-11 00:19:14,730 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-12-11 00:19:14,731 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-12-11 00:19:14,732 INFO o.a.j.s.SaveService: Loading file: jmeter/FixMyFlat_SpikeTest.jmx
+2026-12-11 00:19:14,752 INFO o.a.j.p.h.c.CacheManager: Will only cache the following methods: [GET]
+2026-12-11 00:19:14,753 INFO o.a.j.p.h.c.CookieManager: Settings: Delete null: true Check: true Allow variable: true Save: false Prefix: COOKIE_
+2026-12-11 00:19:14,767 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 00:19:14,768 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 00:19:14,768 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 00:19:14,768 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-12-11 00:19:14,768 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-12-11 00:19:14,768 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-12-11 00:19:14,796 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-12-11 00:19:14,800 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-12-11 00:19:14,800 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: jmeter/fresh-results/spike-results.jtl
+2026-12-11 00:19:14,800 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: /opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/reportgenerator.properties
+2026-12-11 00:19:14,801 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-12-11 00:19:14,803 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-12-11 00:19:14,804 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,807 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-12-11 00:19:14,808 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-11 00:19:14,808 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-12-11 00:19:14,808 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-12-11 00:19:14,808 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-12-11 00:19:14,808 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-12-11 00:19:14,808 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-12-11 00:19:14,816 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-12-11 00:19:14,816 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-11 00:19:14,816 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-12-11 00:19:14,818 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-12-11 00:19:14,818 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-12-11 00:19:14,851 INFO o.a.j.r.ClassFinder: Will scan jar /opt/homebrew/Cellar/jmeter/5.6.3/libexec/lib/ext/jmeter-plugins-manager-1.9.jar with filter ExtendsClassFilter [parents=[interface org.apache.jmeter.functions.Function], inner=false, contains=null, notContains=null]. Consider exposing JMeter plugins via META-INF/services, and add JMeter-Skip-Class-Scanning=true manifest attribute so JMeter can skip classfile scanning
+2026-12-11 00:19:14,924 INFO o.a.j.JMeter: Running test (1796928554924)
+2026-12-11 00:19:14,935 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Spike Phase 1 - Baseline Load (5 Users)
+2026-12-11 00:19:14,935 INFO o.a.j.e.StandardJMeterEngine: Starting 5 threads for group Spike Phase 1 - Baseline Load (5 Users).
+2026-12-11 00:19:14,935 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-11 00:19:14,935 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=5 ramp-up=5 delayedStart=false
+2026-12-11 00:19:14,940 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-12-11 00:19:14,940 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-12-11 00:19:14,940 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-12-11 00:19:14,940 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-12-11 00:19:14,941 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-1
+2026-12-11 00:19:14,945 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-12-11 00:19:14,945 INFO o.a.j.e.StandardJMeterEngine: Waiting for thread group: Spike Phase 1 - Baseline Load (5 Users) to finish before starting next group
+2026-12-11 00:19:15,371 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = Vruttis-MacBook-Air.local
+2026-12-11 00:19:15,376 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-12-11 00:19:15,417 INFO o.a.j.p.h.s.h.LazyLayeredConnectionSocketFactory: Setting up HTTPS TrustAll Socket Factory
+2026-12-11 00:19:15,421 INFO o.a.j.u.JsseSSLManager: Using default SSL protocol: TLS
+2026-12-11 00:19:15,421 INFO o.a.j.u.JsseSSLManager: SSL session context: per-thread
+2026-12-11 00:19:15,497 INFO o.a.j.u.SSLManager: JmeterKeyStore Location:  type JKS
+2026-12-11 00:19:15,501 INFO o.a.j.u.SSLManager: KeyStore created OK
+2026-12-11 00:19:15,501 WARN o.a.j.u.SSLManager: Keystore file not found, loading empty keystore
+2026-12-11 00:19:15,943 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-2
+2026-12-11 00:19:16,945 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-3
+2026-12-11 00:19:17,943 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-4
+2026-12-11 00:19:18,943 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 1 - Baseline Load (5 Users) 1-5
+2026-12-11 00:19:29,542 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-1
+2026-12-11 00:19:29,865 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-3
+2026-12-11 00:19:29,957 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 1 - Baseline Load (5 Users) 1-4
+2026-12-11 00:19:29,957 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-4
+2026-12-11 00:19:29,959 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 1 - Baseline Load (5 Users) 1-5
+2026-12-11 00:19:29,959 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-5
+2026-12-11 00:19:30,020 INFO o.a.j.r.Summariser: summary +    146 in 00:00:15 =    9.7/s Avg:    36 Min:     5 Max:   403 Err:     0 (0.00%) Active: 1 Started: 5 Finished: 4
+2026-12-11 00:19:30,021 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 1 - Baseline Load (5 Users) 1-2
+2026-12-11 00:19:30,021 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 1 - Baseline Load (5 Users) 1-2
+2026-12-11 00:19:30,022 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 2 : Spike Phase 2 - Sudden Traffic Surge (60 Users)
+2026-12-11 00:19:30,022 INFO o.a.j.e.StandardJMeterEngine: Starting 60 threads for group Spike Phase 2 - Sudden Traffic Surge (60 Users).
+2026-12-11 00:19:30,022 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-11 00:19:30,022 INFO o.a.j.t.ThreadGroup: Starting thread group... number=2 threads=60 ramp-up=2 delayedStart=false
+2026-12-11 00:19:30,026 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-1
+2026-12-11 00:19:30,055 INFO o.a.j.t.ThreadGroup: Started thread group number 2
+2026-12-11 00:19:30,055 INFO o.a.j.e.StandardJMeterEngine: Waiting for thread group: Spike Phase 2 - Sudden Traffic Surge (60 Users) to finish before starting next group
+2026-12-11 00:19:30,059 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-2
+2026-12-11 00:19:30,094 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-3
+2026-12-11 00:19:30,129 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-4
+2026-12-11 00:19:30,161 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-5
+2026-12-11 00:19:30,194 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-6
+2026-12-11 00:19:30,227 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-7
+2026-12-11 00:19:30,257 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-8
+2026-12-11 00:19:30,292 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-9
+2026-12-11 00:19:30,325 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-10
+2026-12-11 00:19:30,354 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-11
+2026-12-11 00:19:30,391 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-12
+2026-12-11 00:19:30,425 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-13
+2026-12-11 00:19:30,458 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-14
+2026-12-11 00:19:30,488 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-15
+2026-12-11 00:19:30,520 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-16
+2026-12-11 00:19:30,554 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-17
+2026-12-11 00:19:30,587 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-18
+2026-12-11 00:19:30,621 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-19
+2026-12-11 00:19:30,654 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-20
+2026-12-11 00:19:30,687 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-21
+2026-12-11 00:19:30,720 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-22
+2026-12-11 00:19:30,753 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-23
+2026-12-11 00:19:30,786 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-24
+2026-12-11 00:19:30,820 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-25
+2026-12-11 00:19:30,853 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-26
+2026-12-11 00:19:30,882 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-27
+2026-12-11 00:19:30,919 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-28
+2026-12-11 00:19:30,952 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-29
+2026-12-11 00:19:30,980 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-30
+2026-12-11 00:19:31,017 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-31
+2026-12-11 00:19:31,048 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-32
+2026-12-11 00:19:31,084 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-33
+2026-12-11 00:19:31,117 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-34
+2026-12-11 00:19:31,149 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-35
+2026-12-11 00:19:31,183 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-36
+2026-12-11 00:19:31,212 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-37
+2026-12-11 00:19:31,245 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-38
+2026-12-11 00:19:31,281 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-39
+2026-12-11 00:19:31,314 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-40
+2026-12-11 00:19:31,347 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-41
+2026-12-11 00:19:31,380 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-42
+2026-12-11 00:19:31,413 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-43
+2026-12-11 00:19:31,447 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-44
+2026-12-11 00:19:31,480 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-45
+2026-12-11 00:19:31,509 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-46
+2026-12-11 00:19:31,546 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-47
+2026-12-11 00:19:31,577 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-48
+2026-12-11 00:19:31,611 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-49
+2026-12-11 00:19:31,645 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-50
+2026-12-11 00:19:31,678 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-51
+2026-12-11 00:19:31,711 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-52
+2026-12-11 00:19:31,744 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-53
+2026-12-11 00:19:31,777 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-54
+2026-12-11 00:19:31,810 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-55
+2026-12-11 00:19:31,842 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-56
+2026-12-11 00:19:31,875 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-57
+2026-12-11 00:19:31,909 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-58
+2026-12-11 00:19:31,940 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-59
+2026-12-11 00:19:31,971 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-60
+2026-12-11 00:19:44,753 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-17
+2026-12-11 00:19:44,753 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-28
+2026-12-11 00:19:44,753 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-6
+2026-12-11 00:19:44,753 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-9
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-44
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-53
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-54
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-13
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-52
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-27
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-50
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-31
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-59
+2026-12-11 00:19:44,757 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-21
+2026-12-11 00:19:44,759 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-2
+2026-12-11 00:19:44,765 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-41
+2026-12-11 00:19:44,765 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-38
+2026-12-11 00:19:44,765 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-5
+2026-12-11 00:19:44,765 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-55
+2026-12-11 00:19:44,765 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-33
+2026-12-11 00:19:44,765 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-48
+2026-12-11 00:19:44,782 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-18
+2026-12-11 00:19:44,785 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-29
+2026-12-11 00:19:44,869 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-57
+2026-12-11 00:19:44,869 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-20
+2026-12-11 00:19:44,878 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-14
+2026-12-11 00:19:44,878 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-49
+2026-12-11 00:19:44,883 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-15
+2026-12-11 00:19:44,901 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-23
+2026-12-11 00:19:44,911 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-32
+2026-12-11 00:19:44,938 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-58
+2026-12-11 00:19:44,938 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-24
+2026-12-11 00:19:44,938 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-12
+2026-12-11 00:19:44,941 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-8
+2026-12-11 00:19:44,941 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-16
+2026-12-11 00:19:44,989 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-47
+2026-12-11 00:19:44,988 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-10
+2026-12-11 00:19:44,990 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-37
+2026-12-11 00:19:44,991 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-25
+2026-12-11 00:19:44,991 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-46
+2026-12-11 00:19:44,991 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-26
+2026-12-11 00:19:44,991 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-34
+2026-12-11 00:19:44,998 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-30
+2026-12-11 00:19:44,998 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-35
+2026-12-11 00:19:44,998 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-40
+2026-12-11 00:19:44,998 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-42
+2026-12-11 00:19:45,068 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-60
+2026-12-11 00:19:45,068 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-60
+2026-12-11 00:19:45,071 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-19
+2026-12-11 00:19:45,072 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-39
+2026-12-11 00:19:45,072 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-19
+2026-12-11 00:19:45,072 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-39
+2026-12-11 00:19:45,074 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-56
+2026-12-11 00:19:45,074 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-56
+2026-12-11 00:19:45,076 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-22
+2026-12-11 00:19:45,078 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-45
+2026-12-11 00:19:45,078 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-45
+2026-12-11 00:19:45,077 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-22
+2026-12-11 00:19:45,082 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-7
+2026-12-11 00:19:45,083 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-7
+2026-12-11 00:19:45,084 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-36
+2026-12-11 00:19:45,085 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-36
+2026-12-11 00:19:45,085 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-3
+2026-12-11 00:19:45,085 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-3
+2026-12-11 00:19:45,087 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-1
+2026-12-11 00:19:45,087 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-1
+2026-12-11 00:19:45,118 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-43
+2026-12-11 00:19:45,124 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-43
+2026-12-11 00:19:45,132 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-51
+2026-12-11 00:19:45,137 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-51
+2026-12-11 00:19:45,157 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-11
+2026-12-11 00:19:45,157 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-11
+2026-12-11 00:19:45,157 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-4
+2026-12-11 00:19:45,158 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 2 - Sudden Traffic Surge (60 Users) 2-4
+2026-12-11 00:19:45,158 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 3 : Spike Phase 3 - Recovery Load (5 Users)
+2026-12-11 00:19:45,159 INFO o.a.j.e.StandardJMeterEngine: Starting 5 threads for group Spike Phase 3 - Recovery Load (5 Users).
+2026-12-11 00:19:45,159 INFO o.a.j.e.StandardJMeterEngine: Thread will continue on error
+2026-12-11 00:19:45,159 INFO o.a.j.t.ThreadGroup: Starting thread group... number=3 threads=5 ramp-up=3 delayedStart=false
+2026-12-11 00:19:45,162 INFO o.a.j.t.ThreadGroup: Started thread group number 3
+2026-12-11 00:19:45,162 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-12-11 00:19:45,162 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-1
+2026-12-11 00:19:45,763 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-2
+2026-12-11 00:19:46,362 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-3
+2026-12-11 00:19:46,962 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-4
+2026-12-11 00:19:47,562 INFO o.a.j.t.JMeterThread: Thread started: Spike Phase 3 - Recovery Load (5 Users) 3-5
+2026-12-11 00:19:59,766 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-3
+2026-12-11 00:19:59,768 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-1
+2026-12-11 00:19:59,771 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-2
+2026-12-11 00:19:59,773 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-5
+2026-12-11 00:19:59,777 INFO o.a.j.t.JMeterThread: Thread finished: Spike Phase 3 - Recovery Load (5 Users) 3-4
+2026-12-11 00:19:59,778 INFO o.a.j.e.StandardJMeterEngine: Notifying test listeners of end of test
+2026-12-11 00:19:59,783 INFO o.a.j.r.Summariser: summary +   2345 in 00:00:30 =   78.8/s Avg:    74 Min:     4 Max:   604 Err:     0 (0.00%) Active: 0 Started: 70 Finished: 70
+2026-12-11 00:19:59,783 INFO o.a.j.r.Summariser: summary =   2491 in 00:00:45 =   55.5/s Avg:    71 Min:     4 Max:   604 Err:     0 (0.00%)
+2026-12-11 00:19:59,784 INFO o.a.j.JMeter: Generating Dashboard
+2026-12-11 00:19:59,785 INFO o.a.j.r.d.ReportGenerator: Flushing result collector before report Generation
+2026-12-11 00:19:59,808 INFO o.a.j.r.p.NormalizerSampleConsumer: Using format, 'ms', to parse timeStamp field
+2026-12-11 00:19:59,907 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): beginDate produced 0 samples
+2026-12-11 00:19:59,907 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.AggregateConsumer#stopProducing(): endDate produced 0 samples
+2026-12-11 00:19:59,908 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ApdexSummaryConsumer#stopProducing(): apdexSummary produced 0 samples
+2026-12-11 00:19:59,908 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.RequestsSummaryConsumer#stopProducing(): requestsSummary produced 0 samples
+2026-12-11 00:19:59,911 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.StatisticsSummaryConsumer#stopProducing(): statisticsSummary produced 0 samples
+2026-12-11 00:19:59,914 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.Top5ErrorsBySamplerConsumer#stopProducing(): top5ErrorsBySampler produced 0 samples
+2026-12-11 00:19:59,914 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.ErrorsSummaryConsumer#stopProducing(): errorsSummary produced 0 samples
+2026-12-11 00:19:59,914 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.HitsPerSecondGraphConsumer#stopProducing(): hitsPerSecond produced 0 samples
+2026-12-11 00:19:59,945 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyVSRequestGraphConsumer#stopProducing(): latencyVsRequest produced 0 samples
+2026-12-11 00:19:59,945 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.SyntheticResponseTimeDistributionGraphConsumer#stopProducing(): syntheticResponseTimeDistribution produced 0 samples
+2026-12-11 00:19:59,945 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.BytesThroughputGraphConsumer#stopProducing(): bytesThroughputOverTime produced 0 samples
+2026-12-11 00:19:59,945 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.CodesPerSecondGraphConsumer#stopProducing(): codesPerSecond produced 0 samples
+2026-12-11 00:20:00,024 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeVSRequestGraphConsumer#stopProducing(): responseTimeVsRequest produced 0 samples
+2026-12-11 00:20:00,025 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): startIntervalControlerFilter produced 17437 samples
+2026-12-11 00:20:00,025 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TotalTPSGraphConsumer#stopProducing(): totalTPS produced 0 samples
+2026-12-11 00:20:00,025 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ActiveThreadsGraphConsumer#stopProducing(): activeThreadsOverTime produced 0 samples
+2026-12-11 00:20:00,026 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TimeVSThreadGraphConsumer#stopProducing(): timeVsThreads produced 0 samples
+2026-12-11 00:20:00,026 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeDistributionGraphConsumer#stopProducing(): responseTimeDistribution produced 0 samples
+2026-12-11 00:20:00,027 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.TransactionsPerSecondGraphConsumer#stopProducing(): transactionsPerSecond produced 0 samples
+2026-12-11 00:20:00,027 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesGraphConsumer#stopProducing(): responseTimePercentiles produced 0 samples
+2026-12-11 00:20:00,036 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimePercentilesOverTimeGraphConsumer#stopProducing(): responseTimePercentilesOverTime produced 0 samples
+2026-12-11 00:20:00,046 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ResponseTimeOverTimeGraphConsumer#stopProducing(): responseTimesOverTime produced 0 samples
+2026-12-11 00:20:00,046 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.ConnectTimeOverTimeGraphConsumer#stopProducing(): connectTimeOverTime produced 0 samples
+2026-12-11 00:20:00,046 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.graph.impl.LatencyOverTimeGraphConsumer#stopProducing(): latenciesOverTime produced 0 samples
+2026-12-11 00:20:00,046 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): nameFilter produced 39420 samples
+2026-12-11 00:20:00,046 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.FilterConsumer#stopProducing(): dateRangeFilter produced 7884 samples
+2026-12-11 00:20:00,046 INFO o.a.j.r.p.AbstractSampleConsumer: class org.apache.jmeter.report.processor.NormalizerSampleConsumer#stopProducing(): normalizer produced 2628 samples
+2026-12-11 00:20:00,046 INFO o.a.j.r.p.CsvFileSampleSource: produce(): 2628 samples produced in 223ms on channel 0
+2026-12-11 00:20:00,046 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'json' of className:'org.apache.jmeter.report.dashboard.JsonExporter'
+2026-12-11 00:20:00,089 INFO o.a.j.r.d.JsonExporter: Found data for consumer statisticsSummary in context
+2026-12-11 00:20:00,089 INFO o.a.j.r.d.JsonExporter: Creating statistics for overall
+2026-12-11 00:20:00,089 INFO o.a.j.r.d.JsonExporter: Creating statistics for other transactions
+2026-12-11 00:20:00,089 INFO o.a.j.r.d.JsonExporter: Checking output folder
+2026-12-11 00:20:00,089 INFO o.a.j.r.d.JsonExporter: Writing statistics JSON to /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/fresh-results/spike-report/statistics.json
+2026-12-11 00:20:00,110 INFO o.a.j.r.d.ReportGenerator: Exporting data using exporter:'html' of className:'org.apache.jmeter.report.dashboard.HtmlTemplateExporter'
+2026-12-11 00:20:00,111 INFO o.a.j.r.d.HtmlTemplateExporter: Will generate dashboard in folder: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/fresh-results/spike-report
+2026-12-11 00:20:00,177 INFO o.a.j.r.d.HtmlTemplateExporter: Report will be generated in: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/fresh-results/spike-report, creating folder structure
+2026-12-11 00:20:00,179 INFO o.a.j.r.d.TemplateVisitor: Copying folder from '/opt/homebrew/Cellar/jmeter/5.6.3/libexec/bin/report-template' to '/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/fresh-results/spike-report', got message: /Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/fresh-results/spike-report, found non empty folder with following content [/Users/vruttipatil/Desktop/Software-Testing/FixMyFlat-Software-Testing/jmeter/fresh-results/spike-report/statistics.json], will be ignored
+2026-12-11 00:20:00,371 INFO o.a.j.JMeter: Dashboard generated
