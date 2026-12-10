@@ -111,6 +111,10 @@ public class LoginPage extends BasePage {
         LoggerUtility.info(LoginPage.class, "Signing in with Firebase email account.");
         enterSignInCredentials(email, password);
         clickLoginSubmit();
+        wait.until(d -> isElementVisible(APP_MAIN_LAYOUT) || isElementVisible(AUTH_SERVER_ERROR));
+        if (isElementVisible(AUTH_SERVER_ERROR)) {
+            throw new AssertionError("Firebase Sign-In rejected for '" + email + "': " + getAuthServerError());
+        }
         waitForVisible(APP_MAIN_LAYOUT);
         waitForCloudSync();
         waitForToastMessageContaining("Signed in as");

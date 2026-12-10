@@ -77,7 +77,10 @@ public class FixMyFlatTest extends BaseTest {
         }
         if (val != null) {
             String trimmed = val.trim();
-            if (!trimmed.startsWith("REPLACE_WITH_")) {
+            boolean isPlaceholder = trimmed.startsWith("REPLACE_WITH_")
+                    || trimmed.startsWith("YOUR_")
+                    || (trimmed.startsWith("<") && trimmed.endsWith(">"));
+            if (!isPlaceholder) {
                 return trimmed;
             }
         }
