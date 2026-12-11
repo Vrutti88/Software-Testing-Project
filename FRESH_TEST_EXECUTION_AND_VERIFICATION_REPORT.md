@@ -1,8 +1,8 @@
 # FixMyFlat – Fresh Test Execution and Verification Report
 
 **Application Under Test (AUT):** FixMyFlat (`https://fixmyflat-76a9a.web.app/`, Firebase Spark Plan)  
-**Fresh Execution Date:** 2026-12-11 (IST)  
-**Verified Source Repositories:**  
+**Verified Evidence Timestamp:** 2026-12-11 (IST)  
+**Repositories:**  
 - Application: `https://github.com/Vrutti88/fixmyflat-software.git`  
 - Testing Framework: `https://github.com/Vrutti88/Software-Testing-Project.git`
 
@@ -10,146 +10,111 @@
 
 ## 1. Environment
 
-All tools were inspected directly via terminal commands prior to running any tests (no unnecessary reinstallation or downgrade was performed):
-
 | Component | Verified Version / Status |
 |---|---|
-| **Operating System** | macOS `26.6.2` (Build `25G83`, Apple Silicon `arm64` / `aarch64`) |
-| **Java** | OpenJDK `21.0.13.1` (`/opt/homebrew/opt/openjdk@21`) |
+| **Operating System** | macOS `26.6.2` (Apple Silicon `arm64` / `aarch64`) |
+| **Java** | OpenJDK `21.0.13.1` (`/opt/homebrew/opt/openjdk@21`, bytecode target `21`) |
 | **Maven** | Apache Maven `3.10.1` |
-| **Node.js** | `v24.10.0` |
-| **npm** | `11.6.0` |
+| **Node.js / npm** | Node.js `v24.10.0` / npm `11.6.0` |
 | **Google Chrome** | `Google Chrome 158.0.8127.108` |
-| **Cypress** | Package `14.5.4` / Binary `14.5.4` (Bundled Electron `33.2.1`, Node `20.18.1`) |
+| **Cypress** | Package `14.5.4` / Binary `14.5.4` (Bundled Electron `33.2.1`) |
 | **Apache JMeter** | `5.6.3` |
-| **Jenkins** | Homebrew `jenkins-lts` installed (`/opt/homebrew/opt/jenkins-lts`, Java daemon listening on port `8080`; CLI `jenkins` binary not on PATH; pipeline build not triggered in this verification) |
-| **Live AUT Reachability** | `https://fixmyflat-76a9a.web.app/` returned `HTTP/2 200` |
+| **Jenkins** | Homebrew `jenkins-lts` installed (`/opt/homebrew/opt/jenkins-lts`); declarative `Jenkinsfile` implemented; build execution pending verification |
+| **Live AUT Reachability** | `https://fixmyflat-76a9a.web.app/` (`HTTP/2 200`) |
 
 ---
 
-## 2. Selenium (`mvn -B clean test -Dheadless=true`)
+## 2. Selenium (`mvn clean test`)
 
-Executed cleanly against the live Firebase site (`https://fixmyflat-76a9a.web.app/`).
+Verified from `selenium-automation/target/surefire-reports/testng-results.xml` (`2026-12-11T01:47:49 IST` to `01:49:48 IST`) and `reports/extent-reports/FixMyFlat_ExtentReport.html`:
 
-- **Passed:** `4` (`SEL-001` to `SEL-004`)
+- **Total Tests:** `6`
+- **Passed:** `6` (`SEL-001` to `SEL-006`)
 - **Failed:** `0`
-- **Skipped:** `2` (`SEL-005`, `SEL-006` — intentionally skipped when `FMF_MANAGER_*` / `FMF_TECH_*` credentials are not supplied)
-- **Total Suite Execution Time:** `67.29 s` (`TestSuite` XML total; Maven reactor `01:09 min`)
-- **Extent Report Location:** `reports/extent-reports/FixMyFlat_ExtentReport.html`
-- **TestNG / Surefire XML:** `selenium-automation/target/surefire-reports/TEST-TestSuite.xml`
-- **Log4j2 Log:** `reports/logs/fixmyflat-automation.log`
+- **Skipped:** `0`
+- **Total Execution Time:** `118.842 s` (`118842 ms` in `testng-results.xml`)
+- **Extent Report Location:** `reports/extent-reports/FixMyFlat_ExtentReport.html` (`12 pass-bg`, `0 fail-bg`, `0 skip-bg`)
+- **TestNG Results XML:** `selenium-automation/target/surefire-reports/testng-results.xml` & `TEST-TestSuite.xml`
 
-| Test Case ID | Test Method Name | Execution Status | Duration | Notes |
-|---|---|---|---|---|
-| `SEL-001` | `SEL_001_verifyUserLogin` | **PASS** | `21.057 s` | Verified `Firebase Cloud Connected` banner, registered Resident account (`fmf.res.<ts>@example.com`), signed out, signed in with Email/Password, verified Resident role badge & landing dashboard. |
-| `SEL-002` | `SEL_002_verifyResidentRoleSelection` | **PASS** | `2.915 s` | Verified Create Account locks signup to Resident (`[data-testid="signup-role-policy"]`), elevated role cards absent, 5 Resident nav items present, Manager/Technician views hidden. |
-| `SEL-003` | `SEL_003_verifyEmptyMaintenanceRequestSubmission` | **PASS** | `7.491 s` | Verified disabled photo notice (`[data-testid="photo-upload-unavailable"]`, `#file-photo-input` disabled), cleared mandatory fields, confirmed 4 inline errors + warning toast, request count unchanged. |
-| `SEL-004` | `SEL_004_verifyMaintenanceRequestCreation` | **PASS** | `7.456 s` | Created Plumbing request `#FMF-104999` without photo, verified card on Resident dashboard, refreshed browser, confirmed Cloud Firestore persistence. *(Re-run passed cleanly after fixing delayed login-toast race described in Section 6.)* |
-| `SEL-005` | `SEL_005_verifyManagerTechnicianAssignment` | **SKIP** | `0.000 s` | Requires pre-provisioned `FMF_MANAGER_EMAIL` / `FMF_MANAGER_PASSWORD` custom-claim credentials (`scripts/provision-role.js`). |
-| `SEL-006` | `SEL_006_verifyTechnicianStatusUpdate` | **SKIP** | `0.000 s` | Requires pre-provisioned `FMF_MANAGER_*` and `FMF_TECH_*` custom-claim credentials (`scripts/provision-role.js`). |
+| Test Case ID | Test Method Name | Status | Method Time | Extent Total | Summary |
+|---|---|---|---:|---:|---|
+| `SEL-001` | `SEL_001_verifyUserLogin` | **PASS** | `14.656 s` | `17.486 s` | Verified `Firebase Cloud Connected` banner, registered Resident account, signed out, signed back in with Email/Password, verified confirmation toast & Resident dashboard. |
+| `SEL-002` | `SEL_002_verifyResidentRoleSelection` | **PASS** | `3.388 s` | `5.836 s` | Verified Create Account locks signup to Resident (`[data-testid="signup-role-policy"]`), elevated role options blocked, 5 Resident nav items present, Manager/Technician views hidden. |
+| `SEL-003` | `SEL_003_verifyEmptyMaintenanceRequestSubmission` | **PASS** | `6.663 s` | `8.568 s` | Verified Spark photo upload unavailability notice & disabled `#file-photo-input`, cleared mandatory fields, verified 4 inline errors + toast, total request count unchanged. |
+| `SEL-004` | `SEL_004_verifyMaintenanceRequestCreation` | **PASS** | `9.354 s` | `12.324 s` | Created unique Plumbing request, verified `#FMF-XXXX` on Resident dashboard, refreshed browser, confirmed Cloud Firestore persistence. |
+| `SEL-005` | `SEL_005_verifyManagerTechnicianAssignment` | **PASS** | `20.474 s` | `22.713 s` | Prepared request as Resident, signed in as provisioned Facility Manager (`manager@greenwoodpalms.org`), located request, assigned Technician (`Rahul Verma`), verified `Assigned` status & technician display. |
+| `SEL-006` | `SEL_006_verifyTechnicianStatusUpdate` | **PASS** | `32.707 s` | `36.621 s` | Prepared & assigned request as Manager, signed in as provisioned Technician (`rahul.verma@greenwoodpalms.org`), transitioned `Assigned` → `Accepted` → `In Progress` → `Completed`, refreshed browser, verified Cloud Firestore persistence. |
 
-**Failure Details During Fresh Run:** On the initial fresh Selenium run, `SEL-004` failed (`ElementClickInterceptedException`) on `#btn-open-raise-request` before the fix in `LoginPage.java` (detailed in Sections 6 and 7). After fixing that race condition and rerunning the full suite, `SEL-001` through `SEL-004` all passed (`0` failures).
+**Failure Details:** None (`0` failures, `0` skipped in the latest verified run). *(Note: `reports/screenshots/` contains older failure PNGs from earlier credential-setup debugging runs prior to database seeding.)*
 
 ---
 
-## 3. Cypress (`npm run cy:run:headless`)
+## 3. Cypress (`CYP-001`)
 
-Executed freshly in `cypress-automation/` using Cypress `14.5.4` (Electron `130` headless) against `https://fixmyflat-76a9a.web.app/` with `slowMoDelayMs=0`, matching the requested single mandatory test case (`CYP-001`).
+Verified from `reports/cypress-reports/cypress-junit-cd01d7018a68502169c441292556ca91.xml` (`2026-12-10T20:16:57Z` / `2026-12-11T01:46:57 IST`):
 
+- **Total Tests:** `1`
 - **Passed:** `1` (`CYP-001`)
 - **Failed:** `0`
-- **Skipped / Pending:** `0`
-- **Execution Time:** `11.148 s` test duration (`11.337 s` JUnit suite total)
-- **Failure Details:** None (`0` failure screenshots generated)
-- **JUnit XML Report Location:** `reports/cypress-reports/cypress-junit-836b3ae6dd954d6e383ce255312c9254.xml`
+- **Skipped:** `0`
+- **Execution Time:** `31.722 s` (`31.753 s` JUnit suite total)
+- **Failure Details:** None (`0` screenshots generated for this run)
+- **JUnit XML Report Location:** `reports/cypress-reports/cypress-junit-cd01d7018a68502169c441292556ca91.xml`
 
-| Test Case ID | Test Case Name | Execution Status | Duration | Notes |
-|---|---|---|---|---|
-| `CYP-001` | `CYP-001: Verify Empty Maintenance Request Submission is rejected with validation messages` | **PASS** | `11.148 s` | Clears `localStorage` and `firebaseLocalStorageDb`, registers a fresh Resident, waits for `__fmfCloudReady`, verifies disabled Spark photo input, submits empty form, asserts 4 inline errors + toast + no success card + unchanged count. |
-
-*(Coverage Note: Additional end-to-end scenarios `SEL-001`–`SEL-006` live in Selenium per project division of coverage.)*
+| Test Case ID | Test Case Name | Status | Duration |
+|---|---|---|---|
+| `CYP-001` | `CYP-001: Verify Empty Maintenance Request Submission is rejected with validation messages` | **PASS** | `31.722 s` |
 
 ---
 
-## 4. JMeter (Non-GUI Execution)
+## 4. JMeter (Non-GUI Execution & Scope)
 
-All three test plans target **only the 15 static HTML, CSS, and JS assets** served over HTTPS from Firebase Hosting (`https://fixmyflat-76a9a.web.app/`): `/`, `/css/{style,animations,responsive}.css`, and 11 `/js/*.js` modules. They measure CDN delivery latency, HTTP `200 OK` assertions, and concurrency scaling — **not** Firebase Auth or Cloud Firestore database writes.
+### Scope Limitation
+All three JMeter plans target **only the 15 static HTML, CSS, and JS files** served from Firebase Hosting (`https://fixmyflat-76a9a.web.app/`): `/`, `/css/{style,animations,responsive}.css`, and 11 `/js/*.js` modules. They do **not** directly measure Cloud Firestore database throughput, Firestore read/write latency, or Firebase Authentication API performance.
 
-All counts below come directly from the **JMeter HTML Dashboard `Total` row (`statistics.json`)**, which counts HTTP sampler requests and excludes parent `TransactionController` rows. Results and HTML dashboards are stored in `jmeter/results/`.
+All metrics below are taken directly from the `Total` row of `jmeter/results/{load,stress,spike}-report/statistics.json` (which counts HTTP sampler requests and excludes parent `TransactionController` rows).
 
-### Execution Results (`jmeter/results/`)
-
-| Plan ID | Thread Configuration | HTTP Samples | Avg (ms) | Median (ms) | Min (ms) | Max (ms) | P90 (ms) | P95 (ms) | Throughput | Error % | Result JTL & Dashboard |
+| Plan ID | Profile | Samples | Errors | Avg (ms) | Median (ms) | Min (ms) | Max (ms) | P90 (ms) | P95 (ms) | Throughput | Result File & Dashboard |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **PERF-001 (Load)** | `10` users, `10 s` ramp, `60 s` duration | `1,034` | `31.93` | `14` | `5` | `691` | `74.0` | `102.5` | `17.39 req/s` | `0.00%` | `jmeter/results/load-results.jtl` / `load-report/index.html` |
-| **PERF-002 (Stress)** | Stepped `10 → 25 → 50 → 100` users (`15 s` each) | `4,125` | `62.22` | `37` | `4` | `1,225` | `144.0` | `190.0` | `68.77 req/s` | `0.00%` | `jmeter/results/stress-results.jtl` / `stress-report/index.html` |
-| **PERF-003 (Spike)** | `5` baseline → `60` spike (`2 s` ramp) → `5` recovery (`15 s` each) | `2,491` | `72.00` | `46` | `4` | `604` | `165.8` | `218.0` | `56.14 req/s` | `0.00%` | `jmeter/results/spike-results.jtl` / `spike-report/index.html` |
-
-#### Per-Stage / Per-Phase HTTP Sampler Breakdown (computed from `jmeter/results/*.jtl`, excluding parent TransactionController)
-- **Stress (`PERF-002`):**
-  - Stage 1 (`10` users): `281` samples, `40.51 ms` avg, `24.0 ms` med, `5 / 251 ms` min/max, `106 ms` p90, `121 ms` p95, `19.55 req/s`, `0` errors
-  - Stage 2 (`25` users): `675` samples, `58.58 ms` avg, `35.0 ms` med, `5 / 256 ms` min/max, `139 ms` p90, `195 ms` p95, `46.18 req/s`, `0` errors
-  - Stage 3 (`50` users): `1,075` samples, `56.99 ms` avg, `42.0 ms` med, `5 / 424 ms` min/max, `117 ms` p90, `160 ms` p95, `73.60 req/s`, `0` errors
-  - Stage 4 (`100` users): `2,094` samples, `68.99 ms` avg, `40.0 ms` med, `4 / 1225 ms` min/max, `160 ms` p90, `204 ms` p95, `138.26 req/s`, `0` errors
-- **Spike (`PERF-003`):**
-  - Phase 1 Baseline (`5` users): `146` samples, `36.85 ms` avg, `14.0 ms` med, `5 / 403 ms` min/max, `93 ms` p90, `106 ms` p95, `9.99 req/s`, `0` errors
-  - Phase 2 Spike (`60` users): `2,194` samples, `76.55 ms` avg, `52.0 ms` med, `4 / 604 ms` min/max, `173 ms` p90, `223 ms` p95, `148.00 req/s`, `0` errors
-  - Phase 3 Recovery (`5` users): `151` samples, `39.82 ms` avg, `20.0 ms` med, `6 / 167 ms` min/max, `93 ms` p90, `105 ms` p95, `10.63 req/s`, `0` errors
+| **PERF-001 (Load)** | `10` users, `10 s` ramp, `60 s` | `1,048` | `0` (`0.00%`) | `24.33` | `13` | `5` | `405` | `66.0` | `93.0` | `17.626 req/s` | `jmeter/results/load-results.jtl` / `load-report/index.html` |
+| **PERF-002 (Stress)** | `10 → 25 → 50 → 100` users (`15 s`/stage) | `4,402` | `0` (`0.00%`) | `33.79` | `17` | `4` | `348` | `84.0` | `104.0` | `73.828 req/s` | `jmeter/results/stress-results.jtl` / `stress-report/index.html` |
+| **PERF-003 (Spike)** | `5 → 60` (`2 s` ramp) → `5` users (`15 s`/phase) | `2,718` | `0` (`0.00%`) | `43.24` | `27` | `4` | `320` | `103.0` | `123.0` | `60.898 req/s` | `jmeter/results/spike-results.jtl` / `spike-report/index.html` |
 
 ---
 
 ## 5. Jenkins
 
-- **Jenkins Installation Status:** `jenkins-lts` is installed via Homebrew (`/opt/homebrew/opt/jenkins-lts`) with a running Java process on TCP port `8080`.
-- **Pipeline Validation Status:** All 6 embedded `sh` blocks in `Jenkinsfile` passed shell syntax validation (`bash -n` exited `0`). Referenced paths (`selenium-automation/target/surefire-reports/TEST-*.xml`, `reports/cypress-reports/*.xml`, `reports/**/*`, `jmeter/results/**/*`, `documentation/**/*`) match actual workspace paths.
-- **Actual Build Status:** **Not executed** in this verification run (no build triggered against `localhost:8080`).
-- **Remaining Configuration:**
-  1. Ensure Jenkins has `Pipeline` and `JUnit` plugins enabled.
-  2. Configure optional Jenkins username/password credentials `fmf-manager-creds` and `fmf-tech-creds` and enable `USE_STAFF_CREDENTIALS=true` if executing `SEL-005` / `SEL-006` inside CI.
-  3. Trigger a build manually from the Jenkins UI.
+- **Jenkins Installation Status:** `jenkins-lts` installed (`/opt/homebrew/opt/jenkins-lts`).
+- **Pipeline Implementation Status:** Complete declarative 8-stage `Jenkinsfile` (`Checkout`, `Environment Setup`, `Selenium Build`, `Selenium Automation`, `Cypress Automation`, `JMeter Performance Testing`, `Publish Reports and Artifacts`, `Final Build Status`) featuring cross-platform Java/Chrome/JMeter detection, `RUN_JMETER` boolean toggle, optional `USE_STAFF_CREDENTIALS` credential binding (`fmf-manager-creds`, `fmf-tech-creds`), JUnit `TEST-*.xml` & Cypress XML reporting, and report archiving. Shell blocks validated via `bash -n`.
+- **Actual Build Status:** **Pending Verification** — implementation is complete, and no executed Jenkins build log artifact is archived in this repository.
 
 ---
 
-## 6. Problems Found During Fresh Execution
+## 6. Firestore Security Rules Verification
 
-1. **Selenium `SEL-004` Toast Timing Race (`ElementClickInterceptedException`):**
-   - **Original Failure:** During the initial fresh Selenium run, `SEL-001`, `SEL-002`, and `SEL-003` passed, while `SEL-004` failed on `ResidentDashboardPage.openNewMaintenanceRequestForm()` clicking `#btn-open-raise-request` (`Other element would receive the click: <span class="toast-message">`).
-   - **Root Cause:** `LoginPage.loginWithEmail()` returned immediately after `waitForCloudSync()`, slightly before the asynchronous `showToast("Signed in as ...", "success")` call in `FixMyFlat-Software/js/navigation.js` appended `.toast-item` into `#toast-container`. Because `BasePage.waitForToastsToDismiss()` checked `if (!driver.findElements(TOAST_ITEM).isEmpty())` before the toast spawned, it exited immediately right before the toast appeared over the top-right header CTA (`BUG-001`).
-   - **Retest Result:** After fixing the wait in `LoginPage.java`, the entire Selenium suite passed (`4 Passed, 2 Skipped, 0 Failed`).
-
-2. **Stale Pre-Firebase Helper in Cypress Support (`cypress/support/commands.js`):**
-   - **Problem:** `cy.loginAsRole` still referenced removed demo selectors (`[data-testid="login-submit-btn"]` and `[data-testid="app-shell"]`).
-   - **Fix Applied:** Replaced with an accurate `cy.registerResident` helper matching the live Firebase Sign Up flow and re-ran Cypress (`1/1 PASS`).
-
-3. **Open Application UI Defect Preserved (`BUG-001`):**
-   - Fixed-position toast notifications at `top: 20px; right: 20px` with `pointer-events: auto` still overlap top-right CTA buttons in the live AUT (`Open` in `documentation/Defect_Report.xlsx`).
+Role-based access control, privilege-escalation blocks, cross-user request/notification isolation, Spark `noCloudPhoto` rejection of Base64 payloads, and technician state-transition rules are implemented in `FixMyFlat-Software/firestore.rules` and backed by 6 security rules tests in `FixMyFlat-Software/tests/security/firestore.rules.test.mjs` (previously verified **6 / 6 Passed** via Firebase Firestore Emulator in `1685.1 ms`).
 
 ---
 
-## 7. Fixes Applied
+## 7. Problems Found & Fixes Summary
 
-| File Modified | Change Summary | Retest Result |
+1. **Application Toast Overlap Defect (`BUG-001` — Open):** Top-right `.toast-item` overlaps CTA buttons (`#btn-open-raise-request`, `#btn-mgr-manage-all`) for ~3.4 s after login (`documentation/evidence/BUG-001_toast_click_intercepted.png`).
+2. **Framework & Provisioning Improvements Verified Prior to Final Run:** Added `LoginPage.java` fail-fast Firebase Auth error checking and toast synchronization, gitignored `test-credentials.properties` support in `FixMyFlatTest.java`, and Admin SDK seeding (`scripts/seed-mock-data.js`) for Facility Manager and Technician custom-claim test accounts, enabling all **6 / 6** Selenium scenarios to pass.
+
+---
+
+## 8. Final Verification Summary
+
+| Category | Status | Details |
 |---|---|---|
-| `selenium-automation/src/test/java/pages/LoginPage.java` | Added `waitForToastMessageContaining("Signed in as")` to `loginWithEmail()` and `waitForToastMessageContaining("Account created")` to `signUpAsRole()` so `waitForToastsToDismiss()` reliably sees and waits out auth confirmation toasts instead of racing ahead of them. | Full Selenium suite re-run: `4 PASS, 2 SKIP, 0 FAIL` (`67.29 s`). |
-| `cypress-automation/cypress/support/commands.js` | Replaced obsolete `loginAsRole` (`login-submit-btn` / `app-shell`) custom command with `registerResident` matching the live Firebase Auth UI selectors. | Fresh Cypress run: `1 PASS, 0 FAIL` (`11.148 s`). |
-
----
-
-## 8. Final Verification Status Matrix
-
-| Category | Status | Scope / Details |
-|---|---|---|
-| **Passed** | `SEL-001` to `SEL-004`, `CYP-001`, `PERF-001` to `PERF-003` | All Resident-facing UI flows, form validations, Cloud Firestore reload persistence, headless Chrome & Electron execution, and all 3 Firebase Hosting JMeter plans passed freshly with `0` failures and `0.00%` HTTP errors. |
-| **Failed** | None (`0`) | No failing checks remain after the `LoginPage.java` fix and retest. |
-| **Blocked / Skipped (Pending Credentials)** | `SEL-005`, `SEL-006` | Cleanly skipped via TestNG `SkipException` because Admin SDK-provisioned `FMF_MANAGER_*` / `FMF_TECH_*` credentials are not set in the local environment. |
-| **Not Executed (CI Controller)** | Jenkins Pipeline Build | `Jenkinsfile` shell blocks validated cleanly via `bash -n`; live job execution on Jenkins `localhost:8080` was not triggered during this verification pass. |
-| **Pending Manual Configuration** | Staff E2E Auth + Jenkins Job | Run `FixMyFlat-Software/scripts/provision-role.js` to create Manager/Technician claims if end-to-end execution of `SEL-005` / `SEL-006` is desired locally or in Jenkins. |
+| **Passed** | `SEL-001`–`SEL-006` (`6/6`), `CYP-001` (`1/1`), `PERF-001`–`PERF-003` (`3/3`), Security Rules (`6/6`) | All functional E2E tests (Resident, Manager, Technician) and JMeter HTTP static-asset tests passed with `0` failures and `0` skipped tests. |
+| **Failed** | None (`0`) | No failing checks in latest verified reports. |
+| **Implemented – Execution Pending** | Jenkins Pipeline (`Jenkinsfile`) | All 8 pipeline stages and artifact/JUnit publishers are implemented; CI controller execution remains pending verification. |
 
 ---
 
 ## 9. Remaining Limitations
 
-1. **Admin Custom-Claim Accounts Required for Staff Selenium Tests:** Public signup intentionally blocks Manager and Technician role creation (`firestore.rules`), so `SEL-005` and `SEL-006` skip unless `FMF_MANAGER_*` and `FMF_TECH_*` credentials are injected via environment variables or Jenkins credentials.
-2. **Firebase Spark Free Plan (No Photo Storage):** Cloud Storage requires the Blaze plan; persistent photo uploads remain disabled in the UI (`#file-photo-input` disabled) and rejected by `firestore.rules`.
-3. **JMeter Static Scope:** JMeter HTTP samplers measure static Firebase Hosting CDN asset delivery only; database read/write concurrency under Cloud Firestore WebChannel streams is verified functionally via Selenium and Cypress rather than JMeter load generators.
-4. **Jenkins Build Triggering:** Validated statically (`bash -n` and report path verification) without initiating a live controller build.
+1. **JMeter Scope:** Benchmarks measure Firebase Hosting static asset delivery only, not Cloud Firestore database throughput or Firebase Authentication API performance.
+2. **Firebase Spark Plan:** Cloud Storage is excluded; persistent photo uploads are intentionally disabled and validated cleanly without attachments.
+3. **Jenkins Execution Evidence:** Pipeline code is complete and validated statically; live Jenkins build output is pending manual/controller trigger.

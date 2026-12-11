@@ -9,11 +9,11 @@
 
 ## 1. Scope & Architecture Distinction
 
-FixMyFlat separates static delivery from runtime cloud data operations across three distinct layers:
+FixMyFlat separates static delivery from runtime cloud operations across three distinct layers:
 
-1. **Static Website Delivery (Measured by these JMeter Plans):** Firebase Hosting serves the 15 static assets needed to boot the SPA (`index.html`, `css/style.css`, `css/animations.css`, `css/responsive.css`, and 11 JavaScript modules under `js/` — **15 HTTP GET requests per cycle**). JMeter measures CDN response time, throughput, HTTP `200 OK` status codes, and text assertions (`FixMyFlat`).
-2. **Firebase Authentication (Not Tested by HTTP Samplers):** Email/Password sign-up, login, and ID token custom claims occur asynchronously from browser Web SDKs to Google Identity Toolkit endpoints.
-3. **Cloud Firestore Database (Not Tested by HTTP Samplers):** Request creation, technician dispatch, and real-time listeners run over authenticated Firestore WebChannel streams gated by `firestore.rules`. These static HTTP JMeter plans make **no claims** regarding Firestore database throughput or latency.
+1. **Static Website Delivery (Measured by these JMeter Plans):** Firebase Hosting serves the 15 static assets needed to boot the application (`index.html`, `css/style.css`, `css/animations.css`, `css/responsive.css`, and 11 JavaScript modules under `js/` — **15 HTTP GET requests per cycle**). JMeter measures CDN response times, throughput, HTTP `200 OK` status codes, and text assertions (`FixMyFlat`).
+2. **Firebase Authentication APIs (Not Measured by JMeter Plans):** Email/Password sign-up, login, and ID token custom claims are called by browser Web SDKs against Google Identity Toolkit endpoints rather than these static hosting samplers.
+3. **Cloud Firestore Database Throughput & Read/Write Performance (Not Measured by JMeter Plans):** Maintenance request writes, technician assignments, and status listeners run over authenticated Firestore WebChannel streams gated by `firestore.rules`. These JMeter plans do **not** directly measure Firestore database throughput or read/write performance.
 
 > **Sample Count Clarification (HTML Dashboard vs. Raw JTL):**  
 > All summary tables below use the **JMeter HTML Dashboard `Total` row** (`statistics.json`), which counts the actual **HTTP sampler requests** across those 15 static resources. Raw `.jtl` files also contain parent `TransactionController` records (`Load FixMyFlat Static App Assets`), which are excluded from dashboard HTTP request counts.
@@ -22,11 +22,11 @@ FixMyFlat separates static delivery from runtime cloud data operations across th
 
 ## 2. Executive Summary
 
-| Test ID | Scenario | Virtual User Profile | HTTP Samples | Avg (ms) | Median (ms) | Min / Max (ms) | 90th Pct (ms) | 95th Pct (ms) | Throughput | Error Rate | Status |
+| Test ID | Scenario | Virtual User Profile | Samples | Errors | Avg (ms) | Median (ms) | Min / Max (ms) | 90th Pct (ms) | 95th Pct (ms) | Throughput | Status |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| **PERF-001** | Load Test (`FixMyFlat_LoadTest.jmx`) | 10 users, 10s ramp-up, 60s duration | 1,034 | 31.93 | 14 | 5 / 691 | 74.0 | 102.5 | 17.39 req/s | 0.00% | Passed |
-| **PERF-002** | Stress Test (`FixMyFlat_StressTest.jmx`) | 4 stages: 10 → 25 → 50 → 100 users | 4,125 | 62.22 | 37 | 4 / 1225 | 144.0 | 190.0 | 68.77 req/s | 0.00% | Passed |
-| **PERF-003** | Spike Test (`FixMyFlat_SpikeTest.jmx`) | 3 phases: 5 → 60 (2s ramp) → 5 users | 2,491 | 72.00 | 46 | 4 / 604 | 165.8 | 218.0 | 56.14 req/s | 0.00% | Passed |
+| **PERF-001** | Load Test (`FixMyFlat_LoadTest.jmx`) | 10 users, 10s ramp-up, 60s duration | 1,048 | 0 (0.00%) | 24.33 | 13 | 5 / 405 | 66.0 | 93.0 | 17.626 req/s | Passed |
+| **PERF-002** | Stress Test (`FixMyFlat_StressTest.jmx`) | 4 stages: 10 → 25 → 50 → 100 users | 4,402 | 0 (0.00%) | 33.79 | 17 | 4 / 348 | 84.0 | 104.0 | 73.828 req/s | Passed |
+| **PERF-003** | Spike Test (`FixMyFlat_SpikeTest.jmx`) | 3 phases: 5 → 60 (2s ramp) → 5 users | 2,718 | 0 (0.00%) | 43.24 | 27 | 4 / 320 | 103.0 | 123.0 | 60.898 req/s | Passed |
 
 ---
 
@@ -38,14 +38,14 @@ FixMyFlat separates static delivery from runtime cloud data operations across th
 - **Raw JTL:** `jmeter/results/load-results.jtl`
 - **HTML Dashboard:** `jmeter/results/load-report/index.html`
 - **Results:**
-  - **Total HTTP Samples:** `1,034`
-  - **Average Response Time:** `31.93 ms`
-  - **Median Response Time:** `14 ms`
-  - **Min / Max Response Time:** `5 ms` / `691 ms`
-  - **90th / 95th Percentile:** `74.0 ms` / `102.5 ms`
-  - **Throughput:** `17.39 requests/second`
-  - **Error Rate:** `0.00%` (`0` errors)
-- **Assessment:** Normal concurrent load of 10 users on Firebase Hosting completed cleanly with 0% HTTP errors and a 14 ms median response time.
+  - **Total HTTP Samples:** `1,048`
+  - **Error Count / Error Rate:** `0` (`0.00%`)
+  - **Average Response Time:** `24.33 ms`
+  - **Median Response Time:** `13 ms`
+  - **Min / Max Response Time:** `5 ms` / `405 ms`
+  - **90th / 95th Percentile:** `66.0 ms` / `93.0 ms`
+  - **Throughput:** `17.626 requests/second`
+- **Assessment:** Normal concurrent load of 10 users on Firebase Hosting completed with 0% HTTP errors and a 13 ms median response time.
 
 ### 3.2 PERF-002: Stress Testing (`FixMyFlat_StressTest.jmx`)
 - **Configuration:** Sequential stepping across 4 Thread Groups (`10` → `25` → `50` → `100` virtual users, 5–10 s ramp-up, 15 s hold per stage).
@@ -53,23 +53,23 @@ FixMyFlat separates static delivery from runtime cloud data operations across th
 - **Raw JTL:** `jmeter/results/stress-results.jtl`
 - **HTML Dashboard:** `jmeter/results/stress-report/index.html`
 - **Overall Totals:**
-  - **Total HTTP Samples:** `4,125`
-  - **Average Response Time:** `62.22 ms`
-  - **Median Response Time:** `37 ms`
-  - **Min / Max Response Time:** `4 ms` / `1225 ms`
-  - **90th / 95th Percentile:** `144.0 ms` / `190.0 ms`
-  - **Throughput:** `68.77 requests/second`
-  - **Error Rate:** `0.00%` (`0` errors)
+  - **Total HTTP Samples:** `4,402`
+  - **Error Count / Error Rate:** `0` (`0.00%`)
+  - **Average Response Time:** `33.79 ms`
+  - **Median Response Time:** `17 ms`
+  - **Min / Max Response Time:** `4 ms` / `348 ms`
+  - **90th / 95th Percentile:** `84.0 ms` / `104.0 ms`
+  - **Throughput:** `73.828 requests/second`
 - **Per-Stage Breakdown (HTTP Samplers from `stress-results.jtl`):**
 
 | Stage | Users | HTTP Samples | Avg (ms) | Median (ms) | Min / Max (ms) | 90th Pct (ms) | 95th Pct (ms) | Throughput | Error Rate |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Stage 1 | 10 | 281 | 40.51 | 24.0 | 5 / 251 | 106 | 121 | 19.55 req/s | 0.00% |
-| Stage 2 | 25 | 675 | 58.58 | 35.0 | 5 / 256 | 139 | 195 | 46.18 req/s | 0.00% |
-| Stage 3 | 50 | 1,075 | 56.99 | 42.0 | 5 / 424 | 117 | 160 | 73.60 req/s | 0.00% |
-| Stage 4 | 100 | 2,094 | 68.99 | 40.0 | 4 / 1225 | 160 | 204 | 138.26 req/s | 0.00% |
+| Stage 1 | 10 | 291 | 33.79 | 17.0 | 5 / 267 | 88 | 103 | 19.97 req/s | 0.00% |
+| Stage 2 | 25 | 697 | 46.11 | 17.0 | 5 / 348 | 112 | 176 | 47.53 req/s | 0.00% |
+| Stage 3 | 50 | 1,127 | 35.74 | 20.0 | 4 / 256 | 91 | 103 | 77.14 req/s | 0.00% |
+| Stage 4 | 100 | 2,287 | 29.07 | 16.0 | 4 / 254 | 73 | 88 | 157.13 req/s | 0.00% |
 
-- **Assessment:** Latency grew moderately from `40.51 ms` at 10 users to `68.99 ms` at 100 users while throughput scaled cleanly to `138.26 req/s` with `0.00%` errors.
+- **Assessment:** Across stepped concurrency up to 100 virtual users, Firebase Hosting CDN edge caching kept average response times under `47 ms` per stage (`29.07 ms` at 100 users) and scaled throughput cleanly to `157.13 req/s` with `0.00%` HTTP errors.
 
 ### 3.3 PERF-003: Spike Testing (`FixMyFlat_SpikeTest.jmx`)
 - **Configuration:** 3 sequential Thread Groups simulating Baseline (`5` users, 15 s) → Sudden Spike (`60` users, 2 s ramp-up, 15 s) → Recovery (`5` users, 15 s).
@@ -77,25 +77,25 @@ FixMyFlat separates static delivery from runtime cloud data operations across th
 - **Raw JTL:** `jmeter/results/spike-results.jtl`
 - **HTML Dashboard:** `jmeter/results/spike-report/index.html`
 - **Overall Totals:**
-  - **Total HTTP Samples:** `2,491`
-  - **Average Response Time:** `72.00 ms`
-  - **Median Response Time:** `46 ms`
-  - **Min / Max Response Time:** `4 ms` / `604 ms`
-  - **90th / 95th Percentile:** `165.8 ms` / `218.0 ms`
-  - **Throughput:** `56.14 requests/second`
-  - **Error Rate:** `0.00%` (`0` errors)
+  - **Total HTTP Samples:** `2,718`
+  - **Error Count / Error Rate:** `0` (`0.00%`)
+  - **Average Response Time:** `43.24 ms`
+  - **Median Response Time:** `27 ms`
+  - **Min / Max Response Time:** `4 ms` / `320 ms`
+  - **90th / 95th Percentile:** `103.0 ms` / `123.0 ms`
+  - **Throughput:** `60.898 requests/second`
 - **Per-Phase Breakdown (HTTP Samplers from `spike-results.jtl`):**
 
 | Phase | Users | HTTP Samples | Avg (ms) | Median (ms) | Min / Max (ms) | 90th Pct (ms) | 95th Pct (ms) | Throughput | Error Rate |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Phase 1 (Baseline) | 5 | 146 | 36.85 | 14.0 | 5 / 403 | 93 | 106 | 9.99 req/s | 0.00% |
-| Phase 2 (Spike) | 60 | 2,194 | 76.55 | 52.0 | 4 / 604 | 173 | 223 | 148.00 req/s | 0.00% |
-| Phase 3 (Recovery) | 5 | 151 | 39.82 | 20.0 | 6 / 167 | 93 | 105 | 10.63 req/s | 0.00% |
+| Phase 1 (Baseline) | 5 | 145 | 37.08 | 17.0 | 6 / 320 | 85 | 103 | 9.99 req/s | 0.00% |
+| Phase 2 (Spike) | 60 | 2,417 | 44.11 | 29.0 | 4 / 195 | 103 | 126 | 163.30 req/s | 0.00% |
+| Phase 3 (Recovery) | 5 | 156 | 35.57 | 13.0 | 5 / 216 | 101 | 113 | 10.69 req/s | 0.00% |
 
-- **Assessment:** During the 12x sudden user spike (`5 → 60` users in 2 s), throughput surged to `148.00 req/s` (`76.55 ms` avg) and recovered cleanly back to `39.82 ms` avg in Phase 3 with `0.00%` HTTP errors.
+- **Assessment:** During the 12x sudden user spike (`5 → 60` users in 2 s), throughput surged to `163.30 req/s` (`44.11 ms` avg) and returned cleanly to `35.57 ms` avg during recovery with `0.00%` HTTP errors.
 
 ---
 
 ## 4. Conclusion
 
-Across all three non-GUI JMeter executions against `https://fixmyflat-76a9a.web.app/` (`7,650` total HTTP requests combined across Load, Stress, and Spike runs), Firebase Hosting static resource delivery achieved **0.00% HTTP errors** under normal, stepped stress, and sudden spike traffic profiles.
+Across all three non-GUI JMeter executions against `https://fixmyflat-76a9a.web.app/` (`8,168` total HTTP requests combined across Load, Stress, and Spike runs), Firebase Hosting static resource delivery achieved **0.00% HTTP errors** under normal, stepped stress, and sudden spike traffic profiles.
